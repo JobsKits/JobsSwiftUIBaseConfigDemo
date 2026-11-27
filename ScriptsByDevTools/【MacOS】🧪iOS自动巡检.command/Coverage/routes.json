@@ -131,22 +131,59 @@
     {
       "id": "home",
       "title": "Demo列表",
-      "source": "JobsSwiftUIBaseConfigDemo/MainTabView.swift",
-      "className": "MainTabView",
+      "source": "JobsSwiftUIBaseConfigDemo/DemoHomeView.swift",
+      "className": "DemoHomeView",
       "kind": "page"
     },
     {
       "id": "gallery",
       "title": "速览",
-      "source": "JobsSwiftUIBaseConfigDemo/GalleryTabView.swift",
-      "className": "GalleryTabView",
-      "kind": "page"
+      "source": "JobsSwiftUIBaseConfigDemo/DemoGalleryGrid.swift",
+      "className": "DemoGalleryGrid",
+      "kind": "page",
+      "parentRoute": "home",
+      "navigationSteps": [
+        {
+          "kind": "tap",
+          "target": "id:jobs.demo.group.toggle"
+        },
+        {
+          "kind": "tap",
+          "target": "id:jobs.demo.gallery.toggle"
+        },
+        {
+          "kind": "expect",
+          "target": "id:jobs.gallery.textImage"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "搜索",
+      "source": "JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift",
+      "className": "DemoSearchView",
+      "kind": "page",
+      "parentRoute": "home",
+      "navigationSteps": [
+        {
+          "kind": "tap",
+          "target": "id:jobs.demo.function.open"
+        },
+        {
+          "kind": "tap",
+          "target": "id:jobs.demo.search.open"
+        },
+        {
+          "kind": "expect",
+          "target": "id:jobs.demo.search.field"
+        }
+      ]
     },
     {
       "id": "about",
       "title": "关于",
-      "source": "JobsSwiftUIBaseConfigDemo/AboutTabView.swift",
-      "className": "AboutTabView",
+      "source": "JobsSwiftUIBaseConfigDemo/AppAboutView.swift",
+      "className": "AppAboutView",
       "kind": "page"
     },
     {
@@ -340,7 +377,22 @@
       "title": "全局设置",
       "source": "JobsSwiftUIBaseConfigDemo/AppSettingsView.swift",
       "className": "AppSettingsView",
-      "kind": "page"
+      "kind": "page",
+      "parentRoute": "home",
+      "navigationSteps": [
+        {
+          "kind": "tap",
+          "target": "id:jobs.demo.drawer.open"
+        },
+        {
+          "kind": "tap",
+          "target": "id:jobs.demo.settings.open"
+        },
+        {
+          "kind": "expect",
+          "target": "id:jobs.settings.appearance"
+        }
+      ]
     }
   ],
   "catalogDigests": {
@@ -356,10 +408,15 @@
     "JobsByPods/JobsSwiftUIDebugPanel@Pods/Core/JobsSwiftUIDebugSceneState/JobsSwiftUIDebugSceneState.swift": "3c43273354b8e6023780e0f29ef71483524d8b7feb9f48433d4d3a704c8bde9b",
     "JobsByPods/JobsSwiftUIDebugPanel@Pods/Core/UIImage+Make/UIImage+Make.swift": "39d78fcf6f823dc10e60a8013c4044ee31d3c6fcfccdc88407870410b0972a5a",
     "JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj": "c945cfb3a1bbda0fbf2e9b139dbe25ad26c44c8326e86050f2e20438d476da2a",
-    "JobsSwiftUIBaseConfigDemo/AboutTabView.swift": "e5788e170c5d2cc4464f7ed369990ad7f83fa3b46c6043afe907fe610343b054",
+    "JobsSwiftUIBaseConfigDemo/AppAboutView.swift": "b8f588dfa547890fe78f1ad31c75a4668bd2f9e0d556e9d623588811de774f7e",
+    "JobsSwiftUIBaseConfigDemo/AppSettingsView.swift": "c568d885dade7f201c16a715586274dd836f48a1c6b60e46281fad0a23af8668",
     "JobsSwiftUIBaseConfigDemo/DemoFeature.swift": "146f2a54b45b730e9ed426b0f24aff2a249f0b9a3bf1e675ce71f9e7f274060e",
-    "JobsSwiftUIBaseConfigDemo/DemoFeatureRow.swift": "ad447d99974ff6396dd4ac3aa1731d247bdb92ee63d0862861f361589ac5c57b",
-    "JobsSwiftUIBaseConfigDemo/DemoListView.swift": "db99cc894a3b45b6ce3df64a1973d233c3e177b7320ba6562558185500cc44ea",
+    "JobsSwiftUIBaseConfigDemo/DemoFeatureRow.swift": "d051b987623493410130f09bed4b320083b0d834670ce65ef2b7cef297a5462f",
+    "JobsSwiftUIBaseConfigDemo/DemoGalleryGrid.swift": "7558bf885066dd0d55b28545c3803c8bbe71213b5fbffa5a85ef87c9db098e4e",
+    "JobsSwiftUIBaseConfigDemo/DemoHomeView.swift": "8d271637dc99f3d786032b4876ae5c89f915f62760f3e9c69fb76d6be0a56c93",
+    "JobsSwiftUIBaseConfigDemo/DemoListView.swift": "f47fa178fcdcdeeb8df9f1bbe15bd5dcb0e545548b0fe689b893993f00a8bdf5",
+    "JobsSwiftUIBaseConfigDemo/DemoRecentListView.swift": "e79d139b51dc953d2311821612cc708bc89245d12c2d759c07e616beab43a35b",
+    "JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift": "4652656c750ccfd152a511663f225a4fb9533af3d6e0b95a012085d1666c7556",
     "JobsSwiftUIBaseConfigDemo/Demos/AlertDialogDemoView.swift": "b77c0488cb3822900045011bdb2162d0b89d94d1338b1c930970452a2bc435ba",
     "JobsSwiftUIBaseConfigDemo/Demos/AnimationDemoView.swift": "9161473572e4392c7902f88df674c01dd9020acdf3a054c1f1c8a9d76efd80c9",
     "JobsSwiftUIBaseConfigDemo/Demos/AsyncLinkShareDemoView.swift": "5b3df8906bde4110468d834d40b103d20553273644b3c0b62907a5d304bb6f60",
@@ -379,12 +436,11 @@
     "JobsSwiftUIBaseConfigDemo/Demos/TabPageDemoView.swift": "9f1e7eec2ac5abbf0e708ce2ce4d4981e52f8f0f21f8f0e6604984c5c0a3ea20",
     "JobsSwiftUIBaseConfigDemo/Demos/TextImageDemoView.swift": "b2fb8aea74a2706d553f36b010d9f03f486505820305ecf4c25ea0a5ee18d322",
     "JobsSwiftUIBaseConfigDemo/Demos/TimerDemoView.swift": "2f556b49e8407a4e2326f99dcc66ba62fc709f92f44bb70b78cf62e296a7d8d5",
-    "JobsSwiftUIBaseConfigDemo/GalleryTabView.swift": "04b468af539424f8c575caa44249be89671eb07c4984336fb24f15bba6371d50",
-    "JobsSwiftUIBaseConfigDemo/JobsSwiftUIBaseConfigDemoApp.swift": "99a279e18c8dd9e40f0929a2fd23d08a55ef2cf0fa6b5669e871ffba3be0422a",
+    "JobsSwiftUIBaseConfigDemo/JobsSwiftUIBaseConfigDemoApp.swift": "6a88076e44c36b5b111812589295b8272d2499303f3f545ccf343ad179ea7718",
     "JobsSwiftUIBaseConfigDemo/JobsSwiftUIDebugAppDelegate.swift": "9b247d7c8ec5faebb6a8a807a98cddc04c8710d7ab197fb424a49fd6077d2d52",
     "JobsSwiftUIBaseConfigDemo/JobsSwiftUIDebugNetworkEnvironment.swift": "15c5a94ab708d913bba752653b88489cab12359cdc8cbcc8c7d45075e8db0188",
-    "JobsSwiftUIBaseConfigDemo/MainTabView.swift": "a8bd93da212dad416a931a28e62620812a003aebd922f54c2d7093788f19455d",
-    "Podfile.lock": "c9f12f972ced9791136010786d488162776c428d39f7871165c40a5d4928fa77",
-    "ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/SourceAudit.json": "47d21d46e26e6ef1ac37f15eb8a6b1ddecca815bdab8348699b64201b5e2ee38"
+    "JobsSwiftUIBaseConfigDemo/Resources/AppText.json": "13a3452717b048a1241d19f8bc65a4401c2b1c6005a3da535fc02820881fe51f",
+    "Podfile.lock": "558b4a0680ece2670f7d11331a4f74af69ed205752973c165d53ef84ea039088",
+    "ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/SourceAudit.json": "fcedb77aba6d131ba0adb7e8e45fc0e471ed27eac323f031310eec8e423e9469"
   }
 }

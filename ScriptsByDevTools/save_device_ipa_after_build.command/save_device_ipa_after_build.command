@@ -225,7 +225,13 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+        printf '%s\n' \
+            'jobs_restore_prompt="本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES："' \
+            'if [ -t 2 ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ -z "${NO_COLOR+x}" ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] && ! /usr/bin/env | LC_ALL=C /usr/bin/grep -Ei "^(SOURCETREE|SOURCE_TREE)" >/dev/null; then' \
+            '    printf "\033[1;31m%s\033[0m" "$jobs_restore_prompt" >&2' \
+            'else' \
+            '    printf "%s" "$jobs_restore_prompt" >&2' \
+            'fi'
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -341,7 +347,7 @@ typeset -g BUILD_KIND=""
 
 # 自述标题红色加粗、正文蓝色常规；无彩色终端时输出纯文本。
 print_intro_line() {
-  if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" && "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+  if [[ -t 1 ]] && jobs_prompt_color_ready; then
     if [[ "$1" == title ]]; then
       printf '\033[1;31m%s\033[0m\n' "$2"
     else
@@ -350,6 +356,27 @@ print_intro_line() {
   else
     printf '%s\n' "$2"
   fi
+}
+# 按当前输入输出和终端能力决定是否可以着色。
+jobs_prompt_color_ready() {
+  [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -Ei '^(SOURCETREE|SOURCE_TREE)' >/dev/null
+}
+# 将整句染成红粗体并在读入前复位。显式的 Xcode 通道绕过日志管道。
+jobs_prompt_emit() {
+  local jobs_prompt_text="$1" jobs_prompt_fd="$2"
+  if [ -t 0 ] && jobs_prompt_color_ready; then
+    if [ -t "$jobs_prompt_fd" ]; then
+      printf '\033[1;31m%s\033[0m' "$jobs_prompt_text"
+      return $?
+    fi
+    if [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -p "/dev/fd/$jobs_prompt_fd" ] &&
+       { printf '\033[1;31m%s\033[0m' "$jobs_prompt_text" > /dev/tty; } 2>/dev/null; then
+      return 0
+    fi
+  fi
+  printf '%s' "$jobs_prompt_text"
 }
 # 展示清理范围；Xcode 自动执行，终端确认后才能进入业务。
 show_script_intro_and_wait() {
@@ -366,11 +393,11 @@ show_script_intro_and_wait() {
     print -r -- '✖ 未识别为 Xcode 构建环境且没有可交互输入，请从 Xcode 或终端运行。' >&2
     exit 1
   fi
-  if ! read -r '?👉 已了解用途和清理范围，按回车继续；按 Ctrl+C 取消：' _; then
+  if ! read -r "?$(jobs_prompt_emit '👉 已了解用途和清理范围，按回车继续；按 Ctrl+C 取消：' 2)" _; then
     exit 130
   fi
   typeset cleanup_confirmation=''
-  if ! read -r '?⚠ 打包成功将清空 build/ 全部内容；输入 YES 继续，其它输入取消：' cleanup_confirmation; then
+  if ! read -r "?$(jobs_prompt_emit '⚠ 打包成功将清空 build/ 全部内容；输入全大写 YES（区分大小写）继续，其它输入取消：' 2)" cleanup_confirmation; then
     exit 130
   fi
   if [[ "$cleanup_confirmation" != YES ]]; then

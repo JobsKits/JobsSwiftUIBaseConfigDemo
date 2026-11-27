@@ -23,6 +23,10 @@ enum AppText {
         return catalog[language]?[key] ?? catalog["en"]?[key] ?? key
     }
 
+    static func text(_ key: String, count: Int) -> String {
+        return String(format: text(key), count)
+    }
+
     static func format(_ key: String, _ values: String...) -> String {
         return String(format: text(key), arguments: values)
     }

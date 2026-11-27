@@ -96,15 +96,32 @@ struct CustomCircularGaugeView: View {
                     }
                     .position(knobCenter)
                 
+                Path { path in
+                    let needleStart = radius * 0.82
+                    path.move(to: CGPoint(
+                        x: center.x + needleStart * cos(angle.radians),
+                        y: center.y + needleStart * sin(angle.radians)
+                    ))
+                    path.addLine(to: knobCenter)
+                }
+                .stroke(.primary, style: StrokeStyle(lineWidth: max(1, side * 0.024), lineCap: .round))
+
+                Circle()
+                    .fill(.primary)
+                    .frame(width: side * 0.09, height: side * 0.09)
+                    .position(center)
+
                 VStack(spacing: 2) {
                     Text(progressText)
-                        .font(.system(size: side * 0.22, weight: .bold, design: .rounded))
+                        .font(.system(size: side * 0.20, weight: .bold, design: .rounded))
                         .monospacedDigit()
                     Text(AppText.text(title))
                         .font(.system(size: side * 0.12, weight: .semibold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
+                .foregroundStyle(.primary)
+                .position(x: center.x, y: center.y + side * 0.25)
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
             .contentShape(Rectangle())

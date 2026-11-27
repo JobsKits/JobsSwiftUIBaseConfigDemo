@@ -27,9 +27,12 @@ struct InputFieldsDemoView: View {
                     .autocorrectionDisabled()
                     .focused($focusedField, equals: .username)
                 
-                SecureField(AppText.text("密码"), text: $password)
+                SecureField(AppText.text("密码"),
+                            text: $password,
+                            prompt: Text(AppText.text("密码")).foregroundColor(Color.primary.opacity(0.72)))
                     /// SecureField 只负责遮挡显示，不等于对字符串做了加密存储。
                     .focused($focusedField, equals: .password)
+                    .accessibilityIdentifier("jobs.inputFields.password")
             }
             
             Section(AppText.text("多行输入")) {

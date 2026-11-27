@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// 复用首页导航栈；从最近页打开功能后返回这里，再返回首页时保留原搜索和列表状态。
+/// 使用同一个首页导航栈，在 Demo 详情与最近使用之间正常返回。
 struct DemoRecentListView: View {
 
     @ObservedObject private var appPreferences = AppPreferences.shared
@@ -20,14 +20,7 @@ struct DemoRecentListView: View {
     var body: some View {
         List {
             ForEach(features) { feature in
-                NavigationLink {
-                    feature.destination
-                        .navigationTitle(feature.title)
-                        .navigationBarTitleDisplayMode(.inline)
-                        .onAppear {
-                            history.record(feature.rawValue)
-                        }
-                } label: {
+                NavigationLink(value: DemoHomeRoute.feature(feature)) {
                     DemoFeatureRow(feature: feature)
                 }
                 .accessibilityIdentifier("jobs.recent.\(feature.id)")
@@ -53,15 +46,12 @@ struct DemoRecentListView: View {
         .accessibilityIdentifier("jobs.demo.recent.list")
         .navigationTitle(AppText.text("最近使用"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
+        .demoNavigation {
             if !features.isEmpty {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        history.reload()
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                    .accessibilityLabel(AppText.text("重新加载"))
+                Button {
+                    history.reload()
+                } label: {
+                    Label(AppText.text("重新加载"), systemImage: "arrow.clockwise")
                 }
             }
         }

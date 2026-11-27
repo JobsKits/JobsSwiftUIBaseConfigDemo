@@ -20,6 +20,8 @@ save_device_ipa_after_build.command/
 
 1、正常从工程构建主 App，构建阶段通过 `/bin/zsh` 调用 [脚本](./save_device_ipa_after_build.command)，并将该脚本声明为输入、工程 `build/` 目录声明为输出。识别到 `XCODE_VERSION_ACTUAL` 和 `TARGET_BUILD_DIR` 后先打印自述，再无交互执行；取消构建可终止脚本。
 
+仅作完整构建验收时，给本次 `xcodebuild` 传入 `JOBS_SKIP_BUILD_IPA=YES`。构建保留编译和资源装配，跳过 IPA 留存阶段，保护工程 `build/` 下已有的产物。
+
 2、双击 `.command` 或从本说明目录执行以下命令，会先显示用途与清理范围。按回车继续，再输入 `YES` 授权清空 `build/`；其它输入取消，`Ctrl+C` 随时终止。确认前不初始化日志或执行打包。手动入口仍需提供真实构建产物与环境变量。
 
 ```shell

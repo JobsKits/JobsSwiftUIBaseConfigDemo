@@ -16,17 +16,20 @@ struct HomeFloatingClock: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .body) private var fontSize = 18
-    @State private var point = CGPoint(x: 8, y: 48)
+    @State private var point: CGPoint?
     @State private var contentSize = CGSize.zero
     @State private var dragStart: CGPoint?
-    @State private var dockedEdge: FloatingClockGeometry.Edge? = .left
+    @State private var dockedEdge: FloatingClockGeometry.Edge? = .right
     @State private var suppressTap = false
     @GestureState private var holding = false
 
     var body: some View {
         GeometryReader { geometry in
             let area = geometry.size
-            let position = FloatingClockGeometry.position(point, size: contentSize, area: area, edge: dockedEdge)
+            let lowerRight = CGPoint(x: area.width - contentSize.width - 8,
+                                     y: area.height - contentSize.height - 8)
+            let position = FloatingClockGeometry.position(point ?? lowerRight,
+                                                          size: contentSize, area: area, edge: dockedEdge)
             Button {
                 guard !suppressTap else {
                     return
@@ -55,7 +58,7 @@ struct HomeFloatingClock: View {
                 contentSize = size
             }
             .onChange(of: holding) { previous, current in
-                if previous && !current && dragStart != nil {
+                if previous && !current, dragStart != nil, let point {
                     dockedEdge = FloatingClockGeometry.nearestEdge(point, size: contentSize, area: area)
                     dragStart = nil
                 }
@@ -136,7 +139,7 @@ struct HomeFloatingClock: View {
                 }
             }
             .onEnded { value in
-                guard case .second(true, _) = value else {
+                guard case .second(true, _) = value, let point else {
                     return
                 }
                 let edge = FloatingClockGeometry.nearestEdge(point, size: contentSize, area: area)

@@ -23,7 +23,7 @@ struct JobsSwiftUIBaseConfigDemoApp: App {
 
     /// `Scene` 描述 App 可以展示的场景。
     /// `some Scene` 是“不透明返回类型”：编译器知道这里返回的是某个确定的 Scene 类型，
-    /// 外部只需要知道它遵守 Scene 协议，不需要依赖 `WindowGroup<MainTabView>` 这类复杂具体类型。
+    /// 外部只需要知道它遵守 Scene 协议，不需要依赖 `WindowGroup<DemoHomeView>` 这类复杂具体类型。
     /// 它仍保留编译期类型信息，不等同于把不同 Scene 装进运行时容器的 `any Scene`。
     var body: some Scene {
         /// `WindowGroup` 为每个窗口会话创建一棵视图树，闭包中的 View 就是该窗口的根视图。
@@ -33,7 +33,7 @@ struct JobsSwiftUIBaseConfigDemoApp: App {
             debugRootView
                 .jobsSwiftUIDebugPanel()
 #else
-            MainTabView()
+            DemoHomeView()
 #endif
             }
                 .environmentObject(preferences)
@@ -60,7 +60,7 @@ struct JobsSwiftUIBaseConfigDemoApp: App {
                 Text(AppText.text("巡检入口缺少页面路由 ID"))
             }
         } else {
-            MainTabView()
+            DemoHomeView()
         }
     }
 
@@ -68,22 +68,23 @@ struct JobsSwiftUIBaseConfigDemoApp: App {
     private func debugCoverageDestination(_ routeID: String) -> some View {
         if let feature = DemoFeature(rawValue: routeID) {
             NavigationStack {
-                feature.destination
-                    .navigationTitle(feature.title)
-                    .navigationBarTitleDisplayMode(.inline)
+                demoFeatureDestination(feature)
                     .modifier(JobsCoverageReadyModifier(routeID: routeID))
             }
         } else if routeID == "gallery" {
-            GalleryTabView()
+            DemoHomeView(showsGallery: true)
+                .modifier(JobsCoverageReadyModifier(routeID: routeID))
+        } else if routeID == "search" {
+            DemoHomeView(initialPath: [.search])
                 .modifier(JobsCoverageReadyModifier(routeID: routeID))
         } else if routeID == "about" {
-            AboutTabView()
+            DemoHomeView(initialPath: [.about])
                 .modifier(JobsCoverageReadyModifier(routeID: routeID))
         } else if routeID == "home" {
-            MainTabView()
+            DemoHomeView()
                 .modifier(JobsCoverageReadyModifier(routeID: routeID))
         } else if routeID == "settings" {
-            AppSettingsView()
+            DemoHomeView(initialPath: [.settings])
                 .modifier(JobsCoverageReadyModifier(routeID: routeID))
         } else {
             Text(AppText.format("当前构建不包含巡检页面：%@", routeID))

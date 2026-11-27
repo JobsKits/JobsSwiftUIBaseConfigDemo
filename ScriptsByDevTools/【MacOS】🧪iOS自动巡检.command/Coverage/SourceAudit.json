@@ -77,15 +77,19 @@
     },
     {
       "id": "home",
-      "source": "JobsSwiftUIBaseConfigDemo/MainTabView.swift"
+      "source": "JobsSwiftUIBaseConfigDemo/DemoHomeView.swift"
     },
     {
       "id": "gallery",
-      "source": "JobsSwiftUIBaseConfigDemo/GalleryTabView.swift"
+      "source": "JobsSwiftUIBaseConfigDemo/DemoGalleryGrid.swift"
+    },
+    {
+      "id": "search",
+      "source": "JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift"
     },
     {
       "id": "about",
-      "source": "JobsSwiftUIBaseConfigDemo/AboutTabView.swift"
+      "source": "JobsSwiftUIBaseConfigDemo/AppAboutView.swift"
     },
     {
       "id": "navigation.push",
@@ -131,8 +135,8 @@
   "navigation": [
     {
       "source": "JobsSwiftUIBaseConfigDemo/DemoListView.swift",
-      "line": 98,
-      "call": "NavigationLink {",
+      "line": 228,
+      "call": "NavigationLink(value: DemoHomeRoute.feature(feature)) {",
       "classification": "mappedTargets",
       "sceneIDs": [
         "page.textImage",
@@ -157,9 +161,9 @@
       "reason": "实际目标及参数模式已登记；页面登记不代表每条入口边已经运行通过。"
     },
     {
-      "source": "JobsSwiftUIBaseConfigDemo/GalleryTabView.swift",
-      "line": 26,
-      "call": "NavigationLink {",
+      "source": "JobsSwiftUIBaseConfigDemo/DemoGalleryGrid.swift",
+      "line": 25,
+      "call": "openFeature(feature)",
       "classification": "mappedTargets",
       "sceneIDs": [
         "page.textImage",
@@ -256,13 +260,23 @@
         "page.directionalPush.right"
       ],
       "reason": "实际目标及参数模式已登记；页面登记不代表每条入口边已经运行通过。"
+    },
+    {
+      "source": "JobsSwiftUIBaseConfigDemo/DemoListView.swift",
+      "line": 400,
+      "call": "openHomeRoute(.search)",
+      "classification": "mappedTargets",
+      "sceneIDs": [
+        "page.search"
+      ],
+      "reason": "先展开首页功能菜单，再选择搜索 Demo，断言独立搜索页输入框出现。"
     }
   ],
   "gestures": [
     {
       "source": "JobsSwiftUIBaseConfigDemo/DemoListView.swift",
-      "line": 108,
-      "call": ".onDrop(",
+      "line": 248,
+      "call": ".onDrop(of: [UTType.text], delegate: dropDelegate(feature: feature))",
       "classification": "mappedGesture",
       "sceneIDs": [
         "gesture.demoList.reorder"
@@ -271,7 +285,7 @@
     },
     {
       "source": "JobsSwiftUIBaseConfigDemo/DemoListView.swift",
-      "line": 123,
+      "line": 254,
       "call": ".onDrag {",
       "classification": "mappedGesture",
       "sceneIDs": [
@@ -281,8 +295,8 @@
     },
     {
       "source": "JobsSwiftUIBaseConfigDemo/DemoListView.swift",
-      "line": 136,
-      "call": ".onDrop(",
+      "line": 104,
+      "call": ".onDrop(of: [UTType.text], delegate: dropDelegate(insertionIndex: 0))",
       "classification": "mappedGesture",
       "sceneIDs": [
         "gesture.demoList.reorder"
@@ -363,7 +377,7 @@
   "productionBoundary": [
     {
       "source": "JobsSwiftUIBaseConfigDemo/DemoListView.swift",
-      "reason": "原onDrop恢复在NavigationLink的label，未成功的外移尝试已局部逆转；Debug巡检保留只读原drag/drop观察与独立排序偏好，不注入排序结果。原位置的新慢速重测以本轮结果为准。"
+      "reason": "首页可拖动 Demo 行和拖入组头；行的 onDrop 仍挂在 NavigationLink 标签。Debug 巡检使用独立的排序偏好并只读观察排序事件。"
     },
     {
       "source": "JobsSwiftUIBaseConfigDemo/Demos/ProgressGaugeDemoView.swift",

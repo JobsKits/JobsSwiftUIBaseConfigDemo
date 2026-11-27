@@ -21,13 +21,6 @@ struct CoreDataDemoView: View {
 
     var body: some View {
         List {
-            Section {
-                Text(AppText.text("模型定义数据结构，SQLite 文件保存实际记录。本页仅演示本地持久化。"))
-                    .foregroundStyle(.secondary)
-            } header: {
-                Text(AppText.text("Core Data 使用说明"))
-            }
-
             if let failure = store.failureKey {
                 Section {
                     Label(AppText.text(failure), systemImage: "exclamationmark.triangle")
@@ -89,27 +82,28 @@ struct CoreDataDemoView: View {
                 Text(AppText.format("记录数量：%@", String(store.records.count)))
                     .accessibilityIdentifier("jobs.coredata.count")
             }
+            Section {
+                Button(AppText.text("重新加载")) {
+                    store.reload()
+                }
+                .accessibilityIdentifier("jobs.coredata.reload")
+                Button(AppText.text("清空数据库"), role: .destructive) {
+                    isConfirmingClear = true
+                }
+                .disabled(store.records.isEmpty)
+                .accessibilityIdentifier("jobs.coredata.clear")
+            }
+            Section {
+                Text(AppText.text("CoreData存储说明"))
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("jobs.coredata.storageInfo")
+            } header: {
+                Text("SQLite · MySQL · WCDB")
+            }
         }
         .scrollDismissesKeyboard(.interactively)
         .refreshable {
             store.reload()
-        }
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Button(AppText.text("重新加载")) {
-                        store.reload()
-                    }
-                    Button(AppText.text("清空数据库"), role: .destructive) {
-                        isConfirmingClear = true
-                    }
-                    .disabled(store.records.isEmpty)
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                }
-                .accessibilityLabel(AppText.text("数据库记录"))
-                .accessibilityIdentifier("jobs.coredata.actions")
-            }
         }
         .alert(AppText.text("重命名记录"), isPresented: $isRenaming) {
             TextField(AppText.text("记录标题"), text: $editedTitle)

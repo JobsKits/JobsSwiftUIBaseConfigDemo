@@ -20,4 +20,11 @@ enum AppPalette {
     static let success = Color(red: 0.075, green: 0.408, blue: 0.314)
     static let warm = Color(red: 0.545, green: 0.286, blue: 0.067)
     static let violet = Color(red: 0.392, green: 0.259, blue: 0.588)
+
+    static func searchHighlightBackground(for scheme: ColorScheme) -> Color {
+        if scheme == .dark {
+            return Color(white: 97.0 / 255)
+        }
+        return Color(red: 146.0 / 255, green: 112.0 / 255, blue: 0)
+    }
 }

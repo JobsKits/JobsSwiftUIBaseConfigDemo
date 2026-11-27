@@ -19,8 +19,11 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     case inputFields
     case controlValues
     case pickers
+    case voicePlayback
     case progressGauge
     case listForm
+    case avatarHistory
+    case cellContextMenu
     case navigation
     case directionalPush
     case alertDialog
@@ -29,16 +32,26 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     case tabPage
     case disclosureOutline
     case asyncLinkShare
+    case externalURL
+    case pdfPreview
+    case traitChange
     case animation
+    case constraintAnimations
     case timer
+    case countdownButton = "countdown-button"
+    case fmdb
+    case realm
     case coreData
     case rustOCR
+    case appJump
 #if DEBUG
     case debugPanel
 #endif
     
     /// rawValue 对每个 case 唯一且稳定，适合作为视图身份和持久化值。
     var id: String { rawValue }
+
+    static let databaseFeatures: [DemoFeature] = [.fmdb, .realm, .coreData]
 
     /// Swift 允许只含一个表达式的分支省略 `return`。
     var title: String {
@@ -53,10 +66,15 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .controlValues: "Toggle / Slider / Stepper"
         /// 选择控件 Demo 的列表标题。
         case .pickers: "Picker / DatePicker / ColorPicker"
+        /// 语音播放 Demo 的列表标题。
+        case .voicePlayback: AppText.text("语音消息与倍速播放")
         /// 进度与仪表盘 Demo 的列表标题。
         case .progressGauge: "ProgressView / Gauge"
         /// 列表与表单 Demo 的列表标题。
         case .listForm: "List / Form / Section"
+        /// 演示下拉放大与历史媒体头像。
+        case .avatarHistory: AppText.text("头像伸缩与历史轮播")
+        case .cellContextMenu: AppText.text("长按 Cell 菜单")
         /// 导航 Demo 的列表标题。
         case .navigation: "NavigationStack / Toolbar"
         /// 自定义方向 Push Demo 的列表标题。
@@ -73,13 +91,21 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .disclosureOutline: "DisclosureGroup / OutlineGroup"
         /// 异步图片、链接与分享 Demo 的列表标题。
         case .asyncLinkShare: "AsyncImage / Link / ShareLink"
+        case .externalURL: AppText.text("打开外部 URL")
+        case .pdfPreview: AppText.text("PDF 预览")
+        case .traitChange: AppText.text("界面环境变化")
         /// 动画 Demo 的列表标题。
         case .animation: "Animation / Transition"
+        case .constraintAnimations: AppText.text("约束动画")
         /// 计时器 Demo 的列表标题。
         case .timer: AppText.text("Timer 定时器")
+        case .countdownButton: AppText.text("倒计时按钮")
+        case .fmdb: AppText.text("FMDB 本地数据库")
+        case .realm: AppText.text("Realm 本地数据库")
         /// 使用实际 SQLite 存储的 Core Data 教学入口。
         case .coreData: AppText.text("Core Data 本地数据库")
         case .rustOCR: AppText.text("Rust OCR 离线识别")
+        case .appJump: AppText.text("应用间跳转")
 #if DEBUG
         /// Debug 专属的独立 SwiftUI 调试框架。
         case .debugPanel: AppText.text("SwiftUI Debug 调试面板")
@@ -99,10 +125,15 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .controlValues: AppText.text("开关、滑杆、步进器等数值交互")
         /// 概括选择控件页面的能力。
         case .pickers: AppText.text("分段选择、滚轮选择、日期和颜色选择")
+        /// 概括语音消息控件和倍速选择。
+        case .voicePlayback: AppText.text("录制、拖动波形、播放和倍速")
         /// 概括进度页面的能力。
         case .progressGauge: AppText.text("进度条、加载指示器和仪表盘")
         /// 概括列表和表单页面的能力。
         case .listForm: AppText.text("列表、表单、分组和只读信息行")
+        /// 概括选择历史项及媒体预览。
+        case .avatarHistory: AppText.text("下拉放大、横滑、静音播放和设置历史头像")
+        case .cellContextMenu: AppText.text("长按列表项显示对应操作")
         /// 概括导航页面的能力。
         case .navigation: AppText.text("导航推出、工具栏按钮和层级页面")
         /// 概括方向 Push 页面及其 UIKit 互操作能力。
@@ -119,13 +150,19 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .disclosureOutline: AppText.text("折叠分组和树形结构")
         /// 概括异步与系统服务页面的能力。
         case .asyncLinkShare: AppText.text("远程图片、外链打开和系统分享")
+        case .externalURL: AppText.text("通过系统打开官网或自定义网页地址")
+        case .pdfPreview: AppText.text("加载本地文档并滚动阅读")
+        case .traitChange: AppText.text("主题、布局与动态字体实时变化")
         /// 概括动画页面的能力。
         case .animation: AppText.text("状态驱动动画、转场和显隐")
+        case .constraintAnimations: AppText.text("位置移动、尺寸变化和对齐切换")
         /// 概括 Combine 计时器页面的能力。
         case .timer: AppText.text("非 UI 控件：Timer 发布器与计时器")
+        case .countdownButton: AppText.text("自定义起止秒数、前缀和后缀")
         /// 概括持久化的完整增删改查。
-        case .coreData: AppText.text("新增、查询、修改和删除，重启后保留数据")
+        case .fmdb, .realm, .coreData: AppText.text("新增、查询、修改和删除，重启后保留数据")
         case .rustOCR: AppText.text("同一 Rust 核心，图片识别完全离线")
+        case .appJump: AppText.text("打开同一设备上的其他 Demo 应用")
 #if DEBUG
         /// 环境配置、工具导航与真实网络回退示例。
         case .debugPanel: AppText.text("圆形悬浮入口、环境切换、顺序动作与真实 GET /get")
@@ -145,10 +182,15 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .controlValues: "slider.horizontal.3"
         /// 选择控件使用日期时间图标。
         case .pickers: "calendar.badge.clock"
+        /// 语音播放使用声波图标。
+        case .voicePlayback: "waveform"
         /// 进度页面使用仪表盘图标。
         case .progressGauge: "gauge.with.dots.needle.67percent"
         /// 列表和表单使用列表图标。
         case .listForm: "list.bullet.rectangle"
+        /// 头像轮播使用叠放照片图标。
+        case .avatarHistory: "photo.on.rectangle.angled"
+        case .cellContextMenu: "hand.point.up.left"
         /// 导航页面使用前进路径图标。
         case .navigation: "point.forward.to.point.capsulepath"
         /// 方向 Push 使用四方向图标。
@@ -165,13 +207,21 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .disclosureOutline: "list.triangle"
         /// 异步与链接页面使用网络图标。
         case .asyncLinkShare: "network"
+        case .externalURL: "safari"
+        case .pdfPreview: "doc.richtext"
+        case .traitChange: "circle.lefthalf.filled"
         /// 动画页面使用闪光图标。
         case .animation: "sparkles"
+        case .constraintAnimations: "rectangle.expand.vertical"
         /// 计时器页面使用计时器图标。
         case .timer: "timer"
+        case .countdownButton: "timer"
+        case .fmdb: "cylinder"
+        case .realm: "square.stack.3d.up"
         /// 数据库使用独立打包的 iconfont 矢量资源。
         case .coreData: ""
         case .rustOCR: "doc.text.viewfinder"
+        case .appJump: "arrow.up.right.square"
 #if DEBUG
         /// 此入口实际图标通过 icon 使用已打包圆形背景图。
         case .debugPanel: ""
@@ -185,7 +235,7 @@ enum DemoFeature: String, CaseIterable, Identifiable {
             Image("JobsCoreDataDatabase")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 24, height: 24)
+                .frame(width: 20, height: 20)
         } else {
 #if DEBUG
             if self == .debugPanel {
@@ -203,6 +253,7 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     }
 
     /// `@ViewBuilder` 允许不同 case 返回不同的具体 View，而对外仍统一表现为 `some View`。
+    @MainActor
     @ViewBuilder
     var destination: some View {
         switch self {
@@ -216,10 +267,15 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .controlValues: ControlValuesDemoView()
         /// 构建选择控件 Demo。
         case .pickers: PickersDemoView()
+        /// 构建共享 SwiftUI 语音播放面板的本地样例。
+        case .voicePlayback: JobsVoicePlaybackDemoView()
         /// 构建进度与仪表盘 Demo。
         case .progressGauge: ProgressGaugeDemoView()
         /// 构建列表与表单 Demo。
         case .listForm: ListFormDemoView()
+        /// 构建头像历史 Pod 的实际宿主。
+        case .avatarHistory: JobsAvatarHistoryDemoView()
+        case .cellContextMenu: CellContextMenuDemoView()
         /// 构建导航 Demo。
         case .navigation: NavigationDemoView()
         /// 构建自定义方向 Push Demo。
@@ -236,13 +292,21 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .disclosureOutline: DisclosureOutlineDemoView()
         /// 构建异步图片、链接与分享 Demo。
         case .asyncLinkShare: AsyncLinkShareDemoView()
+        case .externalURL: ExternalURLDemoView()
+        case .pdfPreview: PDFPreviewDemoView()
+        case .traitChange: TraitChangeDemoView()
         /// 构建动画 Demo。
         case .animation: AnimationDemoView()
+        case .constraintAnimations: ConstraintAnimationsDemoView()
         /// 构建计时器 Demo。
         case .timer: TimerDemoView()
+        case .countdownButton: CountdownButtonDemoView()
+        case .fmdb: LocalDatabaseDemoView(store: FMDBDemoStore(), identifier: rawValue)
+        case .realm: LocalDatabaseDemoView(store: RealmDemoStore(), identifier: rawValue)
         /// 构建真实模型与本地存储的演示页。
         case .coreData: CoreDataDemoView()
         case .rustOCR: RustOCRDemoView()
+        case .appJump: AppJumpDemoView()
 #if DEBUG
         /// 构建 SwiftUI Pod 配套网络与交互示例。
         case .debugPanel: JobsSwiftUIDebugPanelDemoView()

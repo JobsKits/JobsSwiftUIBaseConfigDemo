@@ -12,10 +12,9 @@ struct AlertDialogDemoView: View {
 
     @ObservedObject private var appPreferences = AppPreferences.shared
 
-    /// 两个 Bool 分别驱动两种弹窗；resultText 保存用户操作产生的业务结果。
+    /// 两个 Bool 分别驱动两种弹窗。
     @State private var showAlert = false
     @State private var showConfirmDialog = false
-    @State private var resultText = "尚未选择"
     
     var body: some View {
         List {
@@ -23,7 +22,7 @@ struct AlertDialogDemoView: View {
                 Button(AppText.text("显示普通 Alert")) {
                     showAlert = true
                 }
-                LabeledContent(AppText.text("结果"), value: AppText.text(resultText))
+                .accessibilityIdentifier("jobs.alertDialog.alert")
             }
             
             Section("ConfirmationDialog") {
@@ -32,27 +31,20 @@ struct AlertDialogDemoView: View {
                 } label: {
                     Label(AppText.text("显示操作确认"), systemImage: "exclamationmark.triangle")
                 }
+                .accessibilityIdentifier("jobs.alertDialog.confirmation")
             }
         }
         /// isPresented 接受 Binding；弹窗消失时系统也会把对应状态写回 false。
         .alert(AppText.text("系统 Alert"), isPresented: $showAlert) {
-            Button(AppText.text("取消"), role: .cancel) {
-                resultText = "取消"
-            }
-            Button(AppText.text("确定")) {
-                resultText = "确定"
-            }
+            Button(AppText.text("取消"), role: .cancel) {}
+            Button(AppText.text("确定")) {}
         } message: {
             Text(AppText.text("这是 SwiftUI 原生 alert 修饰符。"))
         }
         /// ConfirmationDialog 更适合一组选项，role 会影响系统的视觉和交互语义。
         .confirmationDialog(AppText.text("确认执行操作？"), isPresented: $showConfirmDialog, titleVisibility: .visible) {
-            Button(AppText.text("删除"), role: .destructive) {
-                resultText = "执行删除"
-            }
-            Button(AppText.text("取消"), role: .cancel) {
-                resultText = "取消删除"
-            }
+            Button(AppText.text("删除"), role: .destructive) {}
+            Button(AppText.text("取消"), role: .cancel) {}
         } message: {
             Text(AppText.text("ConfirmationDialog 适合动作列表和危险操作确认。"))
         }

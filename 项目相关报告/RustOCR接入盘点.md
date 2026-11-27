@@ -28,7 +28,7 @@
 
 | 资产 | 当前接线 |
 | --- | --- |
-| 入口 | 系统 UI Demo → Rust OCR 离线识别 |
+| 入口 | 实用UI@Sys → Rust OCR 离线识别 |
 | 页面源码 | `../JobsSwiftUIBaseConfigDemo/Demos/RustOCRDemoView.swift` |
 | 核心归属 | `JobsByPods/JobsRustOCR@Pods`，共享 Rust 核心的 Apple 封装 |
 | 输入 | 包内真实样例、相册照片、设备真实相机拍照；权限与真机验收见本批记录 |

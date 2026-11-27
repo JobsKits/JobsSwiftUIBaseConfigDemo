@@ -6,25 +6,41 @@
 //
 
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
-/// Demo 主列表：集中演示持久化状态、搜索、导航，以及拖拽排序的数据流。
 struct DemoListView: View {
 
-    var active = true
-    @ObservedObject private var appPreferences = AppPreferences.shared
-    @EnvironmentObject private var recentHistory: DemoRecentHistory
-    @State private var homeVisible = false
-    @State private var showingWorldClock = false
-    @State private var groupExpanded = true
-    @State private var pendingDemoReturn = false
+    private enum HomeSection: String, CaseIterable {
+        case database
+        case demos
+        case gallery
+    }
 
-    /// `@AppStorage` 把值同步到 UserDefaults；重新启动 App 后仍能读到上次排序。
+    @EnvironmentObject private var preferences: AppPreferences
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.displayScale) private var displayScale
+    @ScaledMetric(relativeTo: .headline) private var homeIconSize: CGFloat = 20
+    @ScaledMetric(relativeTo: .body) private var functionMenuFontSize: CGFloat = 16
     @AppStorage("JobsSwiftUIBaseConfigDemo.demoFeatureOrder") private var storedFeatureOrder = ""
-    /// 下面三个 `@State` 只属于当前视图生命周期，不应由父视图传入。
-    @State private var orderedFeatures = DemoFeature.allCases
+    @AppStorage("JobsSwiftUIBaseConfigDemo.homeSectionOrder") private var storedSectionOrder = ""
+    @Binding var orderedFeatures: [DemoFeature]
+    @Binding var pendingDemoReturn: Bool
+
+    @State private var showsFunctionMenu = false
+    @State private var functionMenuButtonFrame: CGRect = .zero
+    @State private var groupExpanded = true
+    @State private var galleryExpanded: Bool
     @State private var draggingFeature: DemoFeature?
-    @State private var searchText = ""
+    @State private var sectionFrames: [HomeSection: CGRect] = [:]
+    @GestureState private var sectionDropTarget: HomeSection?
+
+    private let showsGallery: Bool
+    let openMenu: () -> Void
+    let openHomeRoute: (DemoHomeRoute) -> Void
+    let openDatabase: () -> Void
+    let openFeature: (DemoFeature) -> Void
+
     #if DEBUG
     @State private var coverageDragEvent = "idle"
 
@@ -33,227 +49,74 @@ struct DemoListView: View {
         UserDefaults.standard.removeObject(forKey: key)
         return key
     }()
+
+    private static let coverageSectionStorageKey: String = {
+        let key = "JobsSwiftUIBaseConfigDemo.coverage.homeSectionOrder"
+        UserDefaults.standard.removeObject(forKey: key)
+        return key
+    }()
     #endif
 
-    init(active: Bool = true) {
-        self.active = active
+    init(orderedFeatures: Binding<[DemoFeature]>, pendingDemoReturn: Binding<Bool>,
+         showsGallery: Bool = false,
+         openMenu: @escaping () -> Void,
+         openHomeRoute: @escaping (DemoHomeRoute) -> Void,
+         openDatabase: @escaping () -> Void,
+         openFeature: @escaping (DemoFeature) -> Void) {
+        _orderedFeatures = orderedFeatures
+        _pendingDemoReturn = pendingDemoReturn
+        _galleryExpanded = State(initialValue: showsGallery)
+        self.showsGallery = showsGallery
+        self.openMenu = openMenu
+        self.openHomeRoute = openHomeRoute
+        self.openDatabase = openDatabase
+        self.openFeature = openFeature
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") {
             _storedFeatureOrder = AppStorage(wrappedValue: "", Self.coverageStorageKey)
+            _storedSectionOrder = AppStorage(wrappedValue: "", Self.coverageSectionStorageKey)
         }
         #endif
     }
 
-    /// 计算属性不额外保存状态，而是每次从当前 searchText 推导结果。
-    private var trimmedSearchText: String {
-        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    private var cardColor: Color {
+        colorScheme == .dark ? Color(red: 25.0 / 255, green: 27.0 / 255, blue: 32.0 / 255)
+            : Color(uiColor: .secondarySystemBackground)
     }
-    
-    private var isSearching: Bool {
-        !trimmedSearchText.isEmpty
-    }
-    
-    private var filteredFeatures: [DemoFeature] {
-        /// 闭包中的 `$0` 是当前遍历到的 feature；这里只过滤显示结果，不改变真实排序数组。
-        isSearching ? orderedFeatures.filter {
-            $0.title.localizedCaseInsensitiveContains(trimmedSearchText) ||
-            $0.subtitle.localizedCaseInsensitiveContains(trimmedSearchText)
-        } : orderedFeatures
-    }
-    
-    private func loadFeatureOrder() {
-        /// compactMap 同时完成字符串到枚举的转换，并丢弃已经失效的旧枚举值。
-        let savedFeatures = storedFeatureOrder
-            .split(separator: ",")
-            .compactMap { DemoFeature(rawValue: String($0)) }
-        var nextFeatures = [DemoFeature]()
-        
-        savedFeatures.forEach { feature in
-            /// 去重后恢复已保存的相对顺序。
-            if !nextFeatures.contains(feature) {
-                nextFeatures.append(feature)
-            }
-        }
-        
-        DemoFeature.allCases.forEach { feature in
-            /// 新版本增加 Demo 后，旧用户的持久化顺序里没有它，因此追加到末尾。
-            if !nextFeatures.contains(feature) {
-                nextFeatures.append(feature)
-            }
-        }
-        
-        orderedFeatures = nextFeatures
-        persistFeatureOrder(nextFeatures)
-    }
-    
-    private func persistFeatureOrder(_ features: [DemoFeature]) {
-        /// KeyPath 写法 `\.rawValue` 等价于逐项读取 feature.rawValue。
-        storedFeatureOrder = features.map(\.rawValue).joined(separator: ",")
-    }
-
-    private func observeDragEvent(_ event: String) {
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") {
-            coverageDragEvent = event
-        }
-        #endif
-    }
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    if groupExpanded || isSearching {
-                    ForEach(filteredFeatures) { feature in
-                        NavigationLink {
-                            feature.destination
-                                .navigationTitle(feature.title)
-                                .navigationBarTitleDisplayMode(.inline)
-                                .onAppear {
-                                    recentHistory.record(feature.rawValue)
-                                    pendingDemoReturn = true
-                                }
-                        } label: {
-                            DemoFeatureRow(feature: feature)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                /// 扩大命中测试区域，让行内空白处也能接收拖放。
-                                .contentShape(Rectangle())
-                                /// `$` 将 State 投影成 Binding，DropDelegate 可读写父视图中的排序状态。
-                                .onDrop(
-                                    of: [UTType.text],
-                                    delegate: DemoFeatureDropDelegate(
-                                        feature: feature,
-                                        insertionIndex: nil,
-                                        features: $orderedFeatures,
-                                        draggingFeature: $draggingFeature,
-                                        isEnabled: !isSearching,
-                                        persist: persistFeatureOrder,
-                                        observe: observeDragEvent
-                                    )
-                                )
-                        }
-                        .accessibilityIdentifier("jobs.demo.\(feature.id)")
-                        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
-                        .opacity(draggingFeature == feature ? 0.72 : 1)
-                        .onDrag {
-                            draggingFeature = feature
-                            #if DEBUG
-                            observeDragEvent("drag:\(feature.rawValue)")
-                            #endif
-                            /// 拖拽系统通过 NSItemProvider 携带数据；真正的排序依据仍是本地 State。
-                            return NSItemProvider(object: feature.rawValue as NSString)
-                        }
-                    }
-                    }
-                } header: {
-                    Button {
-                        withAnimation(.snappy) {
-                            groupExpanded.toggle()
-                        }
-                    } label: {
-                        HStack(spacing: 12) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(AppText.text("系统 UI Demo"))
-                                    .font(.headline)
-                                    .foregroundStyle(Color.primary)
-                                Text("\(filteredFeatures.count) Demo")
-                                    .font(.footnote)
-                                    .foregroundStyle(Color.primary.opacity(0.72))
-                            }
-                            Spacer(minLength: 8)
-                            Image(systemName: groupExpanded ? "chevron.down" : "chevron.right")
-                                .font(.system(size: 14, weight: .semibold))
-                                .foregroundStyle(Color.primary.opacity(0.72))
-                        }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 14)
-                        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
-                    }
-                    .buttonStyle(.plain)
-                    .textCase(nil)
-                    .accessibilityIdentifier("jobs.demo.group.toggle")
-                    .accessibilityValue(groupExpanded ? AppText.text("全部收缩") : AppText.text("全部展开"))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                        .onDrop(
-                            of: [UTType.text],
-                            delegate: DemoFeatureDropDelegate(
-                                feature: nil,
-                                insertionIndex: 0,
-                                features: $orderedFeatures,
-                                draggingFeature: $draggingFeature,
-                                isEnabled: !isSearching,
-                                persist: persistFeatureOrder,
-                                observe: observeDragEvent
-                            )
-                        )
-                }
-            }
-            .listStyle(.insetGrouped)
-            .overlay {
-                if filteredFeatures.isEmpty {
-                    ContentUnavailableView {
-                        Label(AppText.text("没有匹配的 Demo"), systemImage: "magnifyingglass")
-                    } description: {
-                        Text(AppText.text("请尝试其他关键词。"))
-                    } actions: {
-                        Button(AppText.text("清除搜索")) {
-                            searchText = ""
-                        }
+        ScrollViewReader { proxy in
+            demoList
+                .task {
+                    if showsGallery && galleryExpanded {
+                        proxy.scrollTo("demo.gallery", anchor: .top)
                     }
                 }
-            }
-            .accessibilityIdentifier("jobs.demo.list")
-            .navigationTitle(AppText.text("功能实验室"))
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(isPresented: $showingWorldClock) {
-                WorldClockView()
-            }
-            /// searchable 自动把系统搜索框接入 searchText Binding。
-            .searchable(text: $searchText, prompt: AppText.text("搜索功能名"))
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    VStack(spacing: 2) {
-                        Text(AppText.text("功能实验室"))
-                            .font(.headline)
-                            .foregroundStyle(Color.primary)
-                        Text("JobsSwiftUIBaseConfigDemo")
-                            .font(.caption2)
-                            .foregroundStyle(Color.primary.opacity(0.72))
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink {
-                        DemoRecentListView(history: recentHistory)
-                    } label: {
-                        Label(AppText.text("最近使用"), systemImage: "clock.arrow.circlepath")
-                    }
-                    .accessibilityIdentifier("jobs.demo.recent.open")
-                }
-            }
-            /// body 可能多次计算，初始化副作用放在 onAppear，而不是直接写进 body。
-            .onAppear {
-                loadFeatureOrder()
-                if pendingDemoReturn && appPreferences.collapseOnDemoReturn && !isSearching {
-                    groupExpanded = false
-                }
-                pendingDemoReturn = false
-                homeVisible = true
-            }
-            .onDisappear {
-                homeVisible = false
-            }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            homeHeader
         }
         .overlay {
-            HomeFloatingClock(active: appPreferences.showFloatingClock && homeVisible && active) {
-                showingWorldClock = true
+            if showsFunctionMenu, !functionMenuButtonFrame.isEmpty {
+                GeometryReader { proxy in
+                    let surface = proxy.frame(in: .global)
+                    let button = functionMenuButtonFrame.offsetBy(dx: -surface.minX, dy: -surface.minY)
+                    functionMenuOverlay(button: button, availableSize: proxy.size)
+                }
             }
-            .opacity(appPreferences.showFloatingClock && homeVisible && active ? 1 : 0)
-            .allowsHitTesting(appPreferences.showFloatingClock && homeVisible && active)
-            .accessibilityHidden(!appPreferences.showFloatingClock || !homeVisible || !active)
+        }
+        .navigationTitle(AppText.text("功能实验室"))
+        .toolbar(.hidden, for: .navigationBar)
+        .onDisappear {
+            showsFunctionMenu = false
+        }
+        .onAppear {
+            loadFeatureOrder()
+            if pendingDemoReturn && preferences.collapseOnDemoReturn {
+                groupExpanded = false
+                galleryExpanded = false
+            }
+            pendingDemoReturn = false
         }
         #if DEBUG
         .overlay(alignment: .topLeading) {
@@ -272,6 +135,455 @@ struct DemoListView: View {
         }
         #endif
     }
+
+    private var demoList: some View {
+        List {
+            ForEach(Array(homeSectionOrder.enumerated()), id: \.element) { index, section in
+                homeSection(section, number: index + 1)
+            }
+        }
+        .listStyle(.plain)
+        .navigationLinkIndicatorVisibility(.hidden)
+        .accessibilityIdentifier("jobs.demo.list")
+        .scrollContentBackground(.hidden)
+        .background(Color(uiColor: .systemBackground))
+    }
+
+    @ViewBuilder
+    private func homeSection(_ section: HomeSection, number: Int) -> some View {
+        switch section {
+        /// 独立数据库入口。
+        case .database:
+            Section {
+                let header = Button(action: openDatabase) {
+                    HStack(spacing: 10) {
+                        Label("\(number). \(AppText.text("数据库"))", systemImage: "cylinder.split.1x2")
+                            .font(.headline)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
+                    .padding(14)
+                    .padding(.leading, 44)
+                    .frame(minHeight: 52)
+                    .background(cardColor, in: RoundedRectangle(cornerRadius: 14))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("jobs.demo.database.open")
+                reorderableSectionHeader(header, section: section)
+                    .demoCardRow()
+            }
+        /// 可拖动 Demo 行的主分组。
+        case .demos:
+            let visibleFeatures = orderedFeatures.filter { !DemoFeature.databaseFeatures.contains($0) }
+            Section {
+                let header = groupHeader("实用UI@Sys", number: number, count: visibleFeatures.count, expanded: $groupExpanded, identifier: "jobs.demo.group.toggle")
+                    .onDrop(of: [UTType.text], delegate: dropDelegate(insertionIndex: 0))
+                reorderableSectionHeader(header, section: section)
+                    .demoCardRow()
+                if groupExpanded {
+                    ForEach(visibleFeatures) { feature in
+                        featureRow(feature)
+                    }
+                }
+            }
+        /// 组件速览。
+        case .gallery:
+            Section {
+                let header = groupHeader("组件速览", number: number, count: DemoFeature.allCases.count, expanded: $galleryExpanded, identifier: "jobs.demo.gallery.toggle")
+                reorderableSectionHeader(header, section: section)
+                    .demoCardRow()
+                    .id("demo.gallery")
+                if galleryExpanded {
+                    DemoGalleryGrid(features: DemoFeature.allCases, openFeature: openFeature)
+                        .padding(10)
+                        .frame(maxWidth: .infinity)
+                        .background(cardColor, in: UnevenRoundedRectangle(bottomLeadingRadius: 14, bottomTrailingRadius: 14))
+                        .demoCardRow()
+                }
+            }
+        }
+    }
+
+    private var homeSectionOrder: [HomeSection] {
+        let savedSections = storedSectionOrder
+            .split(separator: ",")
+            .compactMap { HomeSection(rawValue: String($0)) }
+        var seen = Set<HomeSection>()
+        return (savedSections + HomeSection.allCases).filter { seen.insert($0).inserted }
+    }
+
+    private func reorderableSectionHeader<Header: View>(_ header: Header, section: HomeSection) -> some View {
+        header
+            .overlay(alignment: .leading) {
+                Image(systemName: "line.3.horizontal")
+                    .foregroundStyle(.secondary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+                    .accessibilityLabel(AppText.text("拖动排序"))
+                    .accessibilityIdentifier("jobs.demo.section.handle.\(section.rawValue)")
+                    .accessibilityAction(named: Text(AppText.text("上移"))) {
+                        moveSection(section, step: -1)
+                    }
+                    .accessibilityAction(named: Text(AppText.text("下移"))) {
+                        moveSection(section, step: 1)
+                    }
+                    .highPriorityGesture(sectionDragGesture(section))
+            }
+            .overlay {
+                if sectionDropTarget == section {
+                    RoundedRectangle(cornerRadius: 14)
+                        .strokeBorder(Color.accentColor, lineWidth: 2)
+                        .allowsHitTesting(false)
+                }
+            }
+            .onGeometryChange(for: CGRect.self) { proxy in
+                proxy.frame(in: .global)
+            } action: { frame in
+                sectionFrames[section] = frame
+            }
+            .onDisappear {
+                sectionFrames.removeValue(forKey: section)
+            }
+    }
+
+    private func sectionDragGesture(_ source: HomeSection) -> some Gesture {
+        DragGesture(minimumDistance: 8, coordinateSpace: .global)
+            .updating($sectionDropTarget) { value, target, _ in
+                target = sectionAtDropPoint(value.location, excluding: source)
+            }
+            .onEnded { value in
+                if let destination = sectionAtDropPoint(value.location, excluding: source) {
+                    moveSection(source, to: destination)
+                }
+            }
+    }
+
+    private func sectionAtDropPoint(_ point: CGPoint, excluding source: HomeSection) -> HomeSection? {
+        homeSectionOrder.first { candidate in
+            candidate != source && sectionFrames[candidate]?.contains(point) == true
+        }
+    }
+
+    private func moveSection(_ source: HomeSection, step: Int) {
+        let order = homeSectionOrder
+        guard let index = order.firstIndex(of: source), order.indices.contains(index + step) else { return }
+        moveSection(source, to: order[index + step])
+    }
+
+    private func moveSection(_ source: HomeSection, to destination: HomeSection) {
+        var order = homeSectionOrder
+        guard source != destination,
+              let from = order.firstIndex(of: source),
+              let target = order.firstIndex(of: destination) else { return }
+
+        let insertion = from < target ? target + 1 : target
+        order.move(fromOffsets: IndexSet(integer: from), toOffset: insertion)
+        withAnimation(.snappy) {
+            storedSectionOrder = order.map(\.rawValue).joined(separator: ",")
+        }
+    }
+
+    private var homeHeader: some View {
+        ZStack(alignment: .top) {
+            VStack(spacing: 3) {
+                HStack(spacing: 6) {
+                    Image("AppHeaderIcon")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: homeIconSize, height: homeIconSize)
+                        .clipShape(RoundedRectangle(cornerRadius: homeIconSize * 0.23))
+                        .accessibilityHidden(true)
+                    Text(AppText.text("功能实验室"))
+                        .font(.headline)
+                }
+                Text("JobsSwiftUIBaseConfigDemo")
+                    .font(.caption2)
+                    .foregroundStyle(Color.primary.opacity(0.72))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+            }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 52)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+
+            HStack {
+                Button(action: openMenu) {
+                    homeActionLabel(title: AppText.text("侧滑菜单"), icon: "list.bullet")
+                }
+                .accessibilityIdentifier("jobs.demo.drawer.open")
+                Spacer(minLength: 0)
+                Button {
+                    showsFunctionMenu.toggle()
+                } label: {
+                    homeActionLabel(title: AppText.text("功能菜单"), icon: "ellipsis.circle")
+                }
+                .accessibilityIdentifier("jobs.demo.function.open")
+                .accessibilityAddTraits(showsFunctionMenu ? .isSelected : [])
+                .onGeometryChange(for: CGRect.self) { proxy in
+                    proxy.frame(in: .global)
+                } action: { frame in
+                    functionMenuButtonFrame = frame
+                }
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 8)
+        .background(Color(uiColor: .systemBackground))
+    }
+
+    private var functionMenuFoldTitle: String {
+        return AppText.text(groupExpanded || galleryExpanded ? "全部收缩" : "全部展开")
+    }
+
+    private var functionMenuRowHeight: CGFloat {
+        let font = UIFont.systemFont(ofSize: functionMenuFontSize)
+        return max(48, ceil(font.lineHeight) + 16)
+    }
+
+    private func functionMenuOverlay(button: CGRect, availableSize: CGSize) -> some View {
+        let font = UIFont.systemFont(ofSize: functionMenuFontSize)
+        let titles = [AppText.text("搜索 Demo"), functionMenuFoldTitle, AppText.text("设置")]
+        let titleWidth = titles.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+        let width = min(max(112, ceil(titleWidth) + 76), max(0, availableSize.width - 16))
+        let x = min(max(8, button.maxX - width), max(8, availableSize.width - width - 8))
+        let y = button.maxY + 4
+        let rowsHeight = functionMenuRowHeight * CGFloat(titles.count)
+        let height = min(rowsHeight, max(0, availableSize.height - y - 8))
+        let outline = RoundedRectangle(cornerRadius: 8)
+
+        return ZStack(alignment: .topLeading) {
+            Color.clear
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    showsFunctionMenu = false
+                }
+                .accessibilityHidden(true)
+            if height > 0, width > 0 {
+                Group {
+                    if height < rowsHeight {
+                        ScrollView {
+                            functionMenuRows
+                        }
+                    } else {
+                        functionMenuRows
+                    }
+                }
+                .frame(width: width, height: height)
+                .background(colorScheme == .dark
+                    ? Color(red: 35.0 / 255, green: 44.0 / 255, blue: 40.0 / 255)
+                    : Color(red: 232.0 / 255, green: 239.0 / 255, blue: 235.0 / 255))
+                .clipShape(outline)
+                .overlay {
+                    outline.strokeBorder(Color.primary.opacity(0.2), lineWidth: 1 / displayScale)
+                        .allowsHitTesting(false)
+                }
+                .shadow(color: .black.opacity(colorScheme == .dark ? 0.42 : 0.18), radius: 8, y: 4)
+                .accessibilityElement(children: .contain)
+                .accessibilityAction(.escape) {
+                    showsFunctionMenu = false
+                }
+                .offset(x: x, y: y)
+            }
+        }
+    }
+
+    private var functionMenuRows: some View {
+        VStack(spacing: 0) {
+            functionMenuRow(AppText.text("搜索 Demo"), icon: "magnifyingglass", identifier: "jobs.demo.search.open") {
+                openHomeRoute(.search)
+            }
+            functionMenuRow(functionMenuFoldTitle,
+                            icon: groupExpanded || galleryExpanded ? "rectangle.compress.vertical" : "rectangle.expand.vertical",
+                            identifier: "jobs.demo.function.fold") {
+                let expand = !(groupExpanded || galleryExpanded)
+                withAnimation(.snappy) {
+                    groupExpanded = expand
+                    galleryExpanded = expand
+                }
+            }
+            functionMenuRow(AppText.text("设置"), icon: "gearshape", identifier: "jobs.demo.function.settings") {
+                openHomeRoute(.settings)
+            }
+        }
+    }
+
+    private func functionMenuRow(_ title: String,
+                                 icon: String,
+                                 identifier: String,
+                                 action: @escaping () -> Void) -> some View {
+        return Button {
+            showsFunctionMenu = false
+            action()
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: icon)
+                    .font(.system(size: 17))
+                    .frame(width: 22)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.system(size: functionMenuFontSize))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: functionMenuRowHeight, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(FunctionMenuRowStyle(pressedColor: Color.primary.opacity(colorScheme == .dark ? 0.14 : 0.10)))
+        .accessibilityIdentifier(identifier)
+    }
+
+    private struct FunctionMenuRowStyle: ButtonStyle {
+
+        let pressedColor: Color
+
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+                .foregroundStyle(.primary)
+                .background(configuration.isPressed ? pressedColor : .clear)
+        }
+    }
+
+    private func homeActionLabel(title: String, icon: String) -> some View {
+        Image(systemName: icon)
+            .font(.body.weight(.semibold))
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+            .accessibilityLabel(title)
+    }
+
+    private func groupHeader(_ title: String, number: Int, count: Int, expanded: Binding<Bool>, identifier: String) -> some View {
+        let state = AppText.text(expanded.wrappedValue ? "%d Demo · 已展开" : "%d Demo · 点击展开", count: count)
+        let localizedTitle = AppText.text(title)
+        return Button {
+            withAnimation(.snappy) {
+                expanded.wrappedValue.toggle()
+            }
+        } label: {
+            HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text("\(number). \(localizedTitle)")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text("(\(count))")
+                            .fixedSize(horizontal: true, vertical: false)
+                            .layoutPriority(1)
+                    }
+                    .font(.body.weight(.medium))
+                    Text(state)
+                        .font(.footnote)
+                        .foregroundStyle(Color.primary.opacity(0.72))
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                Image(systemName: "chevron.right")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.primary.opacity(0.72))
+                    .frame(width: 16)
+                    .rotationEffect(.degrees(expanded.wrappedValue ? 90 : 0))
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 16)
+            .padding(.leading, 44)
+            .padding(.top, 11)
+            .padding(.bottom, 10)
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .background(cardColor, in: UnevenRoundedRectangle(
+                topLeadingRadius: 14,
+                bottomLeadingRadius: expanded.wrappedValue ? 0 : 14,
+                bottomTrailingRadius: expanded.wrappedValue ? 0 : 14,
+                topTrailingRadius: 14
+            ))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(identifier)
+        .accessibilityLabel("\(number). \(localizedTitle) (\(count))")
+        .accessibilityValue(state)
+        .padding(.top, 8)
+    }
+
+    private func featureRow(_ feature: DemoFeature) -> some View {
+        let isLast = feature == orderedFeatures.last
+        return NavigationLink(value: DemoHomeRoute.feature(feature)) {
+            HStack(spacing: 8) {
+                DemoFeatureRow(feature: feature)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.primary.opacity(0.72))
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 16)
+            .background(cardColor, in: UnevenRoundedRectangle(
+                bottomLeadingRadius: isLast ? 14 : 0,
+                bottomTrailingRadius: isLast ? 14 : 0
+            ))
+            .overlay(alignment: .bottom) {
+                if !isLast {
+                    Divider().padding(.leading, 62).padding(.trailing, 16)
+                }
+            }
+            .contentShape(Rectangle())
+            .onDrop(of: [UTType.text], delegate: dropDelegate(feature: feature))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("jobs.demo.\(feature.id)")
+        .demoCardRow()
+        .opacity(draggingFeature == feature ? 0.72 : 1)
+        .onDrag {
+            draggingFeature = feature
+            observeDragEvent("drag:\(feature.rawValue)")
+            return NSItemProvider(object: feature.rawValue as NSString)
+        }
+    }
+
+    private func dropDelegate(feature: DemoFeature? = nil, insertionIndex: Int? = nil) -> DemoFeatureDropDelegate {
+        DemoFeatureDropDelegate(
+            feature: feature,
+            insertionIndex: insertionIndex,
+            features: $orderedFeatures,
+            draggingFeature: $draggingFeature,
+            persist: persistFeatureOrder,
+            observe: observeDragEvent
+        )
+    }
+
+    private func loadFeatureOrder() {
+        let savedFeatures = storedFeatureOrder
+            .split(separator: ",")
+            .compactMap { DemoFeature(rawValue: String($0)) }
+        var seen = Set<DemoFeature>()
+        let features = (savedFeatures + DemoFeature.allCases).filter { seen.insert($0).inserted }
+        orderedFeatures = features
+        persistFeatureOrder(features)
+    }
+
+    private func persistFeatureOrder(_ features: [DemoFeature]) {
+        storedFeatureOrder = features.map(\.rawValue).joined(separator: ",")
+    }
+
+    private func observeDragEvent(_ event: String) {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--jobs-coverage-route") {
+            coverageDragEvent = event
+        }
+        #endif
+    }
+}
+
+private extension View {
+    func demoCardRow() -> some View {
+        listRowInsets(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10))
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
+    }
 }
 
 /// DropDelegate 把拖拽生命周期从 View 声明中拆出，专门负责排序规则。
@@ -282,16 +594,15 @@ private struct DemoFeatureDropDelegate: DropDelegate {
     let insertionIndex: Int?
     @Binding var features: [DemoFeature]
     @Binding var draggingFeature: DemoFeature?
-    let isEnabled: Bool
     let persist: ([DemoFeature]) -> Void
     let observe: (String) -> Void
     
     func validateDrop(info: DropInfo) -> Bool {
-        isEnabled
+        draggingFeature != nil
     }
     
     func dropUpdated(info: DropInfo) -> DropProposal? {
-        DropProposal(operation: isEnabled ? .move : .forbidden)
+        DropProposal(operation: draggingFeature == nil ? .forbidden : .move)
     }
     
     func dropEntered(info: DropInfo) {
@@ -299,8 +610,7 @@ private struct DemoFeatureDropDelegate: DropDelegate {
         observe("entered:\(feature?.rawValue ?? "header")")
         #endif
         /// guard 把不可排序的条件提前退出，使后面的核心移动逻辑保持直线结构。
-        guard isEnabled,
-              let draggingFeature,
+        guard let draggingFeature,
               let fromIndex = features.firstIndex(of: draggingFeature),
               let toOffset = toOffset(fromIndex: fromIndex) else {
             return
@@ -327,11 +637,11 @@ private struct DemoFeatureDropDelegate: DropDelegate {
     
     func performDrop(info: DropInfo) -> Bool {
         /// 放手时清理临时拖拽状态，并在排序成功后一次性持久化。
-        draggingFeature = nil
-        guard isEnabled else {
+        guard draggingFeature != nil else {
             return false
         }
-        
+        draggingFeature = nil
+
         persist(features)
         #if DEBUG
         observe("dropped")
@@ -349,6 +659,7 @@ private struct DemoFeatureDropDelegate: DropDelegate {
         guard let feature,
               let toIndex = features.firstIndex(of: feature) else {
             return nil
-        };return toIndex > fromIndex ? toIndex + 1 : toIndex
+        }
+        return toIndex > fromIndex ? toIndex + 1 : toIndex
     }
 }

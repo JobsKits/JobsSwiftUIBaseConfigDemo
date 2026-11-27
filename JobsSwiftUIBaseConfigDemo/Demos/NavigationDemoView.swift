@@ -32,17 +32,13 @@ struct NavigationDemoView: View {
                 LabeledContent(AppText.text("右侧按钮"), value: showToolbarState ? AppText.text("已点亮") : AppText.text("未点亮"))
             }
         }
-        .toolbar {
-            /// topBarTrailing 对应 UIKit 导航栏右侧区域。
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    showToolbarState.toggle()
-                } label: {
-                    Image(systemName: showToolbarState ? "star.fill" : "star")
-                }
-                .accessibilityLabel(AppText.text("右侧按钮"))
-                .accessibilityValue(AppText.text(showToolbarState ? "已点亮" : "未点亮"))
+        .demoNavigation {
+            Button {
+                showToolbarState.toggle()
+            } label: {
+                Label(AppText.text("右侧按钮"), systemImage: showToolbarState ? "star.fill" : "star")
             }
+            .accessibilityValue(AppText.text(showToolbarState ? "已点亮" : "未点亮"))
         }
     }
 }
@@ -71,6 +67,7 @@ private struct NavigationDetailView: View {
         /// 导航标题修饰目标页面本身，由外层 NavigationStack 负责实际显示。
         .navigationTitle(sample.title)
         .navigationBarTitleDisplayMode(.inline)
+        .demoNavigation()
     }
 }
 

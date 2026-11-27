@@ -1,29 +1,66 @@
 PODS:
+  - FMDB (2.7.12):
+    - FMDB/standard (= 2.7.12)
+  - FMDB/Core (2.7.12)
+  - FMDB/standard (2.7.12):
+    - FMDB/Core
   - JobsRustOCR (0.1.0):
     - JobsRustOCR/Support (= 0.1.0)
   - JobsRustOCR/Support (0.1.0):
     - JobsRustOCR/Support/JobsRustOCRPrivate (= 0.1.0)
   - JobsRustOCR/Support/JobsRustOCRPrivate (0.1.0)
+  - JobsSwiftUIAvatarHistory (0.0.1)
   - JobsSwiftUICodeGraphHook (1.0.0)
   - JobsSwiftUIDebugPanel (1.0.0)
+  - JobsSwiftUISearcher (1.0.0)
+  - JobsSwiftUISideDrawer (1.0.0)
+  - JobsSwiftUIVoicePlayback (0.0.1)
+  - Realm (20.0.6):
+    - Realm/Headers (= 20.0.6)
+  - Realm/Headers (20.0.6)
 
 DEPENDENCIES:
+  - FMDB
   - "JobsRustOCR (from `JobsByPods/JobsRustOCR@Pods`)"
+  - "JobsSwiftUIAvatarHistory (from `JobsByPods/JobsSwiftUIAvatarHistory@Pods`)"
   - JobsSwiftUICodeGraphHook (from `ScriptsByPods/JobsSwiftUICodeGraphHook`)
   - "JobsSwiftUIDebugPanel (from `JobsByPods/JobsSwiftUIDebugPanel@Pods`)"
+  - "JobsSwiftUISearcher (from `JobsByPods/JobsSwiftUISearcher@Pods`)"
+  - "JobsSwiftUISideDrawer (from `JobsByPods/JobsSwiftUISideDrawer@Pods`)"
+  - "JobsSwiftUIVoicePlayback (from `JobsByPods/JobsSwiftUIVoicePlayback@Pods`)"
+  - Realm
+
+SPEC REPOS:
+  https://github.com/CocoaPods/Specs.git:
+    - FMDB
+    - Realm
 
 EXTERNAL SOURCES:
   JobsRustOCR:
     :path: "JobsByPods/JobsRustOCR@Pods"
+  JobsSwiftUIAvatarHistory:
+    :path: "JobsByPods/JobsSwiftUIAvatarHistory@Pods"
   JobsSwiftUICodeGraphHook:
     :path: ScriptsByPods/JobsSwiftUICodeGraphHook
   JobsSwiftUIDebugPanel:
     :path: "JobsByPods/JobsSwiftUIDebugPanel@Pods"
+  JobsSwiftUISearcher:
+    :path: "JobsByPods/JobsSwiftUISearcher@Pods"
+  JobsSwiftUISideDrawer:
+    :path: "JobsByPods/JobsSwiftUISideDrawer@Pods"
+  JobsSwiftUIVoicePlayback:
+    :path: "JobsByPods/JobsSwiftUIVoicePlayback@Pods"
 
 SPEC CHECKSUMS:
+  FMDB: 728731dd336af3936ce00f91d9d8495f5718a0e6
   JobsRustOCR: 255b2491d6c4c7ae651cbc0a65655103271f3342
+  JobsSwiftUIAvatarHistory: ce93c2e2de0f1f044a6327bb6870c1efd7f7255c
   JobsSwiftUICodeGraphHook: 7b2982a2425c818c922a5f326c06f95d7e27f7fb
   JobsSwiftUIDebugPanel: 74ed20a2d45f43aca787470cd3be3a39275c3a4b
+  JobsSwiftUISearcher: 69b6f5bf6f0ce69ef6029f6693ab48e6cdde395a
+  JobsSwiftUISideDrawer: 24852ec8a211ac3615f6c86c2cd37e2ccd5a4f91
+  JobsSwiftUIVoicePlayback: 7d9c4acee1f353f2806681298065a2017fc9d487
+  Realm: e63b3586386f7ab655dc890a9d0878870ebb1837
 
 PODFILE CHECKSUM: d2c6f086a8441a939aae436381e730d6070182c1
 

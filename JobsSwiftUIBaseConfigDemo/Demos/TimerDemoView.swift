@@ -42,10 +42,16 @@ struct TimerDemoView: View {
                     .font(.system(size: 76))
                     .foregroundStyle(isRunning ? .green : .blue)
             
+                Text(AppText.text("正计时已用时"))
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("jobs.count-up.elapsed-title")
+
                 Text(timeText)
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     /// 等宽数字避免数字宽度变化时计时文本左右跳动。
                     .monospacedDigit()
+                    .accessibilityIdentifier("jobs.count-up.elapsed")
             
                 Text(isRunning ? AppText.text("计时中，每秒自动累加") : AppText.text("已暂停，点击开始继续计时"))
                     .font(.headline)

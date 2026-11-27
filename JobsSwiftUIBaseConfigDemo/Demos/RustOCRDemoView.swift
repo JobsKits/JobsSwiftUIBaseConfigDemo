@@ -58,23 +58,23 @@ struct RustOCRDemoView: View {
                 }
                 .buttonStyle(RustOCRButtonStyle())
                 .disabled(model.isRecognizing)
-                Button {
-                    if model.isRecognizing {
-                        model.cancel()
-                    } else {
+                HStack(spacing: 8) {
+                    Button {
                         model.recognize()
+                    } label: {
+                        recognitionLabel("开始离线识别", enabled: canRecognize, primary: true)
                     }
-                } label: {
-                    Text(AppText.text(model.isRecognizing ? "取消识别" : "开始离线识别"))
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 20)
-                        .frame(minHeight: 48)
-                        .background(Color(red: 21 / 255, green: 101 / 255, blue: 192 / 255), in: RoundedRectangle(cornerRadius: 10))
+                    .disabled(!canRecognize)
+                    .accessibilityIdentifier("jobs.ocr.recognize")
+                    Button {
+                        model.cancel()
+                    } label: {
+                        recognitionLabel("取消识别", enabled: model.isRecognizing, primary: false)
+                    }
+                    .disabled(!model.isRecognizing)
+                    .accessibilityIdentifier("jobs.ocr.cancel")
                 }
                 .buttonStyle(RustOCRButtonStyle())
-                .disabled(model.image == nil && !model.isRecognizing)
-                .accessibilityIdentifier(model.isRecognizing ? "jobs.ocr.cancel" : "jobs.ocr.recognize")
                 VStack(alignment: .leading, spacing: 6) {
                     if model.isRecognizing {
                         ProgressView(AppText.text(model.statusKey))
@@ -141,21 +141,6 @@ struct RustOCRDemoView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(AppText.text("Rust OCR 离线识别"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Picker(AppText.text("主题"), selection: $preferences.appearance) {
-                        Text(AppText.text("白天")).tag("light")
-                        Text(AppText.text("黑夜")).tag("dark")
-                        Text(AppText.text("跟随系统")).tag("system")
-                    }
-                } label: {
-                    Text(AppText.text("主题"))
-                        .foregroundStyle(Color(uiColor: .label))
-                }
-                .accessibilityIdentifier("jobs.ocr.theme")
-            }
-        }
         .fullScreenCover(isPresented: $cameraPresented) {
             RustOCRCameraPicker { image in
                 if let image {
@@ -214,6 +199,24 @@ struct RustOCRDemoView: View {
 
     private var secondaryTextColor: Color {
         return colorScheme == .dark ? Color(white: 0.78) : Color(white: 0.33)
+    }
+
+    private var canRecognize: Bool {
+        return !model.isRecognizing && model.image != nil && JobsOCRSDKAdapter.isAvailable
+    }
+
+    private func recognitionLabel(_ key: String, enabled: Bool, primary: Bool) -> some View {
+        let emphasized = enabled && primary
+        let foreground = enabled ? (emphasized ? Color.white : Color.primary) : Color(white: colorScheme == .dark ? 0.69 : 0.32)
+        let background = emphasized ? Color(red: 21 / 255, green: 101 / 255, blue: 192 / 255) : Color(uiColor: .systemGray5)
+
+        return Text(AppText.text(key))
+            .font(.headline)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(foreground)
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background(background, in: RoundedRectangle(cornerRadius: 10))
     }
 
     private func inputLabel(_ key: String) -> some View {

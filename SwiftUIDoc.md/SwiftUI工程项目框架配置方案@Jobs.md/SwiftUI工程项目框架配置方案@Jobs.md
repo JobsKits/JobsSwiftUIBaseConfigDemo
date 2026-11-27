@@ -34,9 +34,10 @@
 | [网络环境](../../JobsSwiftUIBaseConfigDemo/JobsSwiftUIDebugNetworkEnvironment.swift) | 宿主网络配置与环境回调连接 |
 | [Demo](../../JobsSwiftUIBaseConfigDemo/Demos/JobsSwiftUIDebugPanelDemoView.swift) | 当前环境、真实 GET 请求、失败回退和重试 |
 | [Pod README](../../JobsByPods/JobsSwiftUIDebugPanel@Pods/README.md) | 完整公开接口、内部职责与资源说明 |
-| [Podfile.deps](../../Podfile.deps) | 本地脚本锚点及 Debug 专用调试 Pod |
+| [功能实验室](../../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift) | 业务导航路径、侧滑菜单和独立搜索入口 |
+| [Podfile.deps](../../Podfile.deps) | 主工程本地依赖和 Debug 专用调试 Pod |
 
-最低系统为 iOS 17。[**CocoaPods**](https://cocoapods.org/) 只引入本地脚本锚点和 `JobsSwiftUIDebugPanel`；调试 Pod 没有其它业务 Pod 依赖。原生 UIKit 负责透明窗口、可拖动圆形 `UIButton` 入口和 SwiftUI 承载，面板页面仍使用 `List`、`NavigationStack`。
+最低系统为 iOS 17。[**CocoaPods**](https://cocoapods.org/) 引入侧滑菜单、独立搜索等本地业务依赖，`JobsSwiftUIDebugPanel` 仅供 Debug 使用。调试浮层的透明窗口、可拖动圆形 `UIButton` 及视图承载使用 UIKit，面板页面使用 SwiftUI 的 `List` 和 `NavigationStack`。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、AppDelegate 初始化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -83,16 +84,20 @@ JobsSwiftUIDebugPanel.shared
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、SwiftUI 场景绑定与导航 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-在 App 的 `WindowGroup` 内，仅对 Debug 分支添加根视图修饰符：
+App 的 `WindowGroup` 只在 Debug 分支添加调试根视图修饰符，并向两种构建注入共享偏好和最近历史。
 
 ```swift
 WindowGroup {
-    #if DEBUG
-    MainTabView()
-        .jobsSwiftUIDebugPanel()
-    #else
-    MainTabView()
-    #endif
+    Group {
+        #if DEBUG
+        debugRootView
+            .jobsSwiftUIDebugPanel()
+        #else
+        DemoHomeView()
+        #endif
+    }
+    .environmentObject(preferences)
+    .environmentObject(recentHistory)
 }
 ```
 
@@ -104,7 +109,7 @@ WindowGroup {
 
 全局语言同样只在“设置”中管理，支持跟随系统及简体中文、繁体中文、藏文、英文、日文、法文、西班牙文、德文、俄罗斯文、韩文。宿主以 `AppPreferences` 保存选择，`AppText` 从打包词库读取文案；各页面观察同一状态，切换时保留导航与表单。Pod 用 `byTextProvider` 获取文案，宿主在语言改变时重新绑定以刷新已打开的浮层；Pod 不保存第二份语言偏好。
 
-业务 Tab 的导航栈保持自己的状态。子页面通过 `@Environment(\.jobsSwiftUIDebugOpenPanel)` 获取打开行为。自定义 `byDestination` 返回任意 SwiftUI View，并获得同一环境值；`byAction` 直接执行行为，两种配置互斥，以最后配置者为准。
+功能实验室的业务导航栈保留打开调试浮层前的状态。子页面通过 `@Environment(\.jobsSwiftUIDebugOpenPanel)` 获取打开行为。自定义 `byDestination` 返回任意 SwiftUI View 并获得同一环境值。`byAction` 直接执行行为。两种配置互斥，以最后配置为准。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、顺序、隐藏与持久化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -116,7 +121,7 @@ WindowGroup {
 
 ## <span id="jobs-toc-heading-6" data-jobs-toc="v2">五、网络 Demo 与图片 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-Debug Demo 列表与速览页新增“SwiftUI Debug 调试面板”。页面进入、环境改变或点击重新请求时，使用当前 Base URL 请求 `GET /get`，超时 3 秒。先显示本地示例，服务器成功返回 JSON 后覆盖；请求失败、超时或解析失败继续显示本地示例与重试入口，后续成功请求自动恢复真数据。环境改变取消旧任务并检查 URL 快照，避免旧响应覆盖新环境。
+Debug 的「实用UI@Sys」与「组件速览」分组均可进入「SwiftUI Debug 调试面板」。页面进入、环境改变或点击重新请求时，使用当前 Base URL 请求 `GET /get`，超时 3 秒。先显示本地示例，服务器成功返回 JSON 后覆盖；请求失败、超时或解析失败继续显示本地示例与重试入口，后续成功请求自动恢复真数据。环境改变取消旧任务并检查 URL 快照，避免旧响应覆盖新环境。
 
 本地 Mock 默认地址为 `http://127.0.0.1:18080`，模拟器对应开发 Mac 的回环服务；真机需改为设备可访问的地址。未部署服务也可展示本地数据、环境切换和自定义动作。
 
