@@ -142,7 +142,7 @@ struct RustOCRDemoView: View {
         .navigationTitle(AppText.text("Rust OCR 离线识别"))
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(isPresented: $cameraPresented) {
-            RustOCRCameraPicker { image in
+            DemoCameraPicker { image in
                 if let image {
                     model.selectCameraImage(image)
                 } else {
@@ -266,49 +266,6 @@ struct RustOCRDemoView: View {
         @unknown default:
             cameraSettingsAvailable = false
             cameraNotice = true
-        }
-    }
-}
-
-private struct RustOCRCameraPicker: UIViewControllerRepresentable {
-
-    @Environment(\.dismiss) private var dismiss
-    let selected: (UIImage?) -> Void
-
-    func makeCoordinator() -> Coordinator {
-        return Coordinator(parent: self)
-    }
-
-    func makeUIViewController(context: Context) -> UIImagePickerController {
-        let picker = UIImagePickerController()
-        picker.sourceType = .camera
-        picker.cameraCaptureMode = .photo
-        picker.mediaTypes = ["public.image"]
-        picker.allowsEditing = false
-        picker.delegate = context.coordinator
-        return picker
-    }
-
-    func updateUIViewController(_ controller: UIImagePickerController, context: Context) {}
-
-    final class Coordinator: NSObject,
-                             UINavigationControllerDelegate,
-                             UIImagePickerControllerDelegate {
-
-        private let parent: RustOCRCameraPicker
-
-        init(parent: RustOCRCameraPicker) {
-            self.parent = parent
-        }
-
-        func imagePickerController(_ picker: UIImagePickerController,
-                                   didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-            parent.selected(info[.originalImage] as? UIImage)
-            parent.dismiss()
-        }
-
-        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-            parent.dismiss()
         }
     }
 }

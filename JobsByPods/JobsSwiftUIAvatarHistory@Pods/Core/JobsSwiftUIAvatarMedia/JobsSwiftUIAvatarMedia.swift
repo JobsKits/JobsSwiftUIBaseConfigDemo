@@ -17,11 +17,13 @@ public struct JobsSwiftUIAvatarMedia: UIViewRepresentable {
     private let url: URL
     private let kind: Kind
     private let playing: Bool
+    private let muted: Bool
 
-    public init(url: URL, kind: Kind, playing: Bool) {
+    public init(url: URL, kind: Kind, playing: Bool, muted: Bool = true) {
         self.url = url
         self.kind = kind
         self.playing = playing
+        self.muted = muted
     }
 
     public func makeUIView(context: Context) -> MediaView {
@@ -29,7 +31,7 @@ public struct JobsSwiftUIAvatarMedia: UIViewRepresentable {
     }
 
     public func updateUIView(_ uiView: MediaView, context: Context) {
-        uiView.display(url: url, kind: kind, playing: playing)
+        uiView.display(url: url, kind: kind, playing: playing, muted: muted)
     }
 
     public static func dismantleUIView(_ uiView: MediaView, coordinator: ()) {
@@ -43,6 +45,10 @@ public struct JobsSwiftUIAvatarMedia: UIViewRepresentable {
         private let media = CALayer()
         private let video = AVPlayerLayer()
         private var looper: AVPlayerLooper?
+        private var playerState: NSKeyValueObservation?
+        private var readyFrame: NSKeyValueObservation?
+        private var playingVideo = false
+        private let buffering = UIActivityIndicatorView(style: .large)
 
         override init(frame: CGRect = .zero) {
             super.init(frame: frame)
@@ -51,6 +57,14 @@ public struct JobsSwiftUIAvatarMedia: UIViewRepresentable {
             video.videoGravity = .resizeAspectFill
             layer.addSublayer(media)
             layer.addSublayer(video)
+            buffering.color = .white
+            buffering.backgroundColor = UIColor.black.withAlphaComponent(0.7)
+            buffering.hidesWhenStopped = true
+            buffering.layer.cornerRadius = 26
+            buffering.isUserInteractionEnabled = false
+            buffering.accessibilityIdentifier = "jobs.swiftui.avatarHistory.videoBuffering"
+            addSubview(buffering)
+            buffering.stopAnimating()
         }
 
         required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
@@ -62,24 +76,34 @@ public struct JobsSwiftUIAvatarMedia: UIViewRepresentable {
             media.frame = bounds
             video.frame = bounds
             CATransaction.commit()
+            buffering.bounds = CGRect(x: 0, y: 0, width: 52, height: 52)
+            buffering.center = CGPoint(x: bounds.midX, y: bounds.midY)
         }
 
-        fileprivate func display(url: URL, kind: Kind, playing: Bool) {
+        fileprivate func display(url: URL, kind: Kind, playing: Bool, muted: Bool) {
             if currentURL != url || currentKind != kind {
                 pause()
                 currentURL = url
                 currentKind = kind
                 gif = nil
+                playerState = nil
+                readyFrame = nil
                 looper = nil
                 video.player = nil
                 media.contents = nil
                 switch kind {
-                /// The video stays muted even if the caller's local input has an audio track.
+                /// Every new video starts muted before applying current playback state.
                 case .video:
                     let player = AVQueuePlayer()
                     player.isMuted = true
                     looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
                     video.player = player
+                    playerState = player.observe(\.timeControlStatus, options: .new) { [weak self] _, _ in
+                        Task { @MainActor in self?.updateBuffering() }
+                    }
+                    readyFrame = video.observe(\.isReadyForDisplay, options: .new) { [weak self] _, _ in
+                        Task { @MainActor in self?.updateBuffering() }
+                    }
                 /// Preserve the encoded frame timing instead of playing a uniform image sequence.
                 case .gif:
                     loadGIF(url)
@@ -90,8 +114,11 @@ public struct JobsSwiftUIAvatarMedia: UIViewRepresentable {
                     }
                 }
             }
+            video.player?.isMuted = muted || !playing
             if playing {
+                playingVideo = kind == .video
                 video.player?.play()
+                updateBuffering()
                 if let gif, media.animation(forKey: "avatarGIF") == nil {
                     media.add(gif, forKey: "avatarGIF")
                 }
@@ -101,8 +128,23 @@ public struct JobsSwiftUIAvatarMedia: UIViewRepresentable {
         }
 
         fileprivate func pause() {
+            playingVideo = false
             video.player?.pause()
             media.removeAnimation(forKey: "avatarGIF")
+            buffering.stopAnimating()
+        }
+
+        private func updateBuffering() {
+            guard playingVideo, let player = video.player,
+                  player.status != .failed, player.currentItem?.status != .failed else {
+                buffering.stopAnimating()
+                return
+            }
+            if !video.isReadyForDisplay || player.timeControlStatus == .waitingToPlayAtSpecifiedRate {
+                buffering.startAnimating()
+            } else {
+                buffering.stopAnimating()
+            }
         }
 
         private func frame(in source: CGImageSource, at index: Int) -> CGImage? {

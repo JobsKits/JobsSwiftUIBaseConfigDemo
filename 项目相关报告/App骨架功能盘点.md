@@ -28,7 +28,10 @@
 - [2026-11-26 搜索历史与首页抽屉](#ios-search-drawer-20261126)
 - [2026-11-26 Demo 首页菜单](#demo-menu-theme-20261126)
 - [十一、语音消息播放](#voice-playback-20261127)
-- [十二、头像伸缩与历史轮播](#avatar-history-20261127)
+- [十二、下拉头像为轮播图](#avatar-history-20261127)
+- [十三、联系人字母索引](#contact-index-20261128)
+- [十四、登录与注册](#app-door-20261128)
+- [十五、消息](#message-list-20261129)
 
 </details>
 <!-- jobs-toc:end -->
@@ -239,7 +242,7 @@ SwiftUI 最终 Debug arm64 模拟器构建通过并生成模拟器 IPA。iOS 27.
 
 | 条目 | 行为、默认与持久化 | 验证 | 源码 |
 | --- | --- | --- | --- |
-| SEARCH-1126 搜索历史单项删除 | 历史行尾显示红色垃圾桶图标和本地化删除文案，长关键词截断时给删除操作留出空间。删除仅移除当前记录，点按关键词提交搜索，「清空」清除全部历史。 原有滑动删除继续可用。历史默认空，沿用 `JobsSwiftUIBaseConfigDemo.demoSearchHistory` 存储，最近在前、去重且最多 20 条。输入属于当前搜索页会话。 | iPhone 13／iOS 27.2 实测两条记录、单删保留邻项、清空到空历史。截图确认垃圾桶在文案左侧并整体靠右。 | [JobsSwiftUISearcher.swift](<../JobsByPods/JobsSwiftUISearcher@Pods/Core/JobsSwiftUISearcher/JobsSwiftUISearcher.swift>) · [DemoSearchView.swift](<../JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift>) |
+| SEARCH-1126 搜索历史 | 行尾仅显示红色垃圾桶图标，VoiceOver 仍读出删除动作与关键词。点按或滑动可单删，点关键词提交搜索。清空历史需要确认，弹窗左侧「清空」、右侧「取消」。历史默认空，沿用 `JobsSwiftUIBaseConfigDemo.demoSearchHistory`，最近在前，去重且最多 20 条。输入属于当前搜索页会话。 | 2026-11-29 iPhone 17e／iOS 27.2 XCUITest 实测图标读屏名称、单删保留邻项、按钮左右位置、取消保留历史及确认后清空。 | [JobsSwiftUISearcher.swift](<../JobsByPods/JobsSwiftUISearcher@Pods/Core/JobsSwiftUISearcher/JobsSwiftUISearcher.swift>) · [DemoSearchView.swift](<../JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift>) |
 | DRAWER-1126 首页抽屉开启范围 | 功能实验室首页允许从左缘打开抽屉。推入子页、独立搜索或模态页时将边缘返回交给子页导航，抽屉展开后可点遮罩或反向拖动关闭。 `JobsSwiftUIBaseConfigDemo.sideDrawerContentMode` 保存抽屉模式，缺省使用内容跟随。抽屉显隐和待跳转目标属于当前首页。 | 使用 iPhone 13／iOS 27.2 通过首页打开抽屉、数据库两层逐级左缘返回、搜索页返回以及返回首页后再开。 | [DemoHomeView.swift](<../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift>) · [JobsSwiftUISideDrawer.swift](<../JobsByPods/JobsSwiftUISideDrawer@Pods/Core/JobsSwiftUISideDrawer.swift>) |
 
 同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
@@ -256,10 +259,46 @@ iOS 27.2 模拟器构建通过。实测三个动作、搜索输入框、连续�
 
 2026-11-27 使用 Xcode 27.2 构建完整 `.xcworkspace`。历史验收包含未签名的 `Debug-iphoneos` arm64 和 iOS 27.2 模拟器构建。本轮在 iPhone 17（iOS 27.2 模拟器）实测 1×→2×→3×→5×→1×、5×实际进度、从波形中段开播、暂停时拖拽定位、系统麦克风授权、录音回放、左滑删除后停止播放。已核对删除或退出页面后临时目录无本轮新增录音残留。本轮未进行真机操作验收。
 
-## 十二、<span id="avatar-history-20261127">头像伸缩与历史轮播</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## 十二、<span id="avatar-history-20261127">下拉头像为轮播图</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-功能实验室可搜索「头像伸缩与历史轮播」。下拉展开放大的历史画面可左右翻页，长按删除。上滑收起时把当前可见的历史项设为当前头像，应用退至后台或离开时收起。示例在单页保留变更，提供静态图、GIF 和无声 H.264，展开媒体使用矩形裁切。[SwiftUI 本地 Pod](../JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md) · [Demo](../JobsSwiftUIBaseConfigDemo/JobsAvatarHistoryDemoView/JobsAvatarHistoryDemoView.swift)
+2026-11-28 增量：组件限制下拉高度。完整数据源含视频时关闭自动翻页，当前页的视频仍可播放，纯图片轮播遵从宿主的自动翻页开关。一次展开完成触发触觉及由 Demo 注入的短促声；收起、离页、退后台停止媒体。更新后的源已随工作区编译，动作与声效交互仍待实触。
+
+功能实验室可搜索「下拉头像为轮播图」。顶部头像位于导航栏下方，点圆形头像打开底部照片来源弹层，相册和相机同组，红底白字的取消独立成组。相册使用系统照片选择器，接收照片和本地视频。照片更新当前头像，原头像加入历史。视频复制到本次会话的临时目录，置于轮播首位并展开播放，删除、离页时清理。照相使用系统相机权限。下拉展开后可左右翻页、长按删除。上滑收起时把当前可见的历史项设为当前头像，应用退至后台或离开时收起。默认提供静态图、GIF 和含 AAC 音轨的 H.264。示例变更只保留到离页，媒体展开使用矩形裁切。[SwiftUI 本地 Pod](../JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md) · [照片来源 Pod](../JobsByPods/JobsPhotoSourceSheet@Pods/README.md) · [Demo](../JobsSwiftUIBaseConfigDemo/JobsAvatarHistoryDemoView/JobsAvatarHistoryDemoView.swift)
 
 2026-11-27 从完整 `.xcworkspace` 通过 `Debug-iphoneos` arm64 与 iOS 27.2 arm64 模拟器构建。完整模拟器 App 已打包 GIF 与无声音轨的 H.264 样例。实际 Demo 路由 `avatarHistory` 的 XCUITest 验证下拉展开、横滑选中 GIF、上推恢复后当前头像为选中的 GIF，1 项通过。结果保存在本机 `DeviceFinal.xcresult` 与 `AvatarSwiftUIRealApp.xcresult`，实机交互待验。
+
+当前用 `JobsSwiftUIAvatarVideo` 接入视频页。样片首次分块复制显示实际字节进度，完整文件自动播放，右上角喇叭可开关内置音轨，默认静音。样片和播放器状态随当前 Demo 管理。切页和收起使播放器失活，离页清理缓存。公开组件和 Demo 通过类型检查及完整工作区的 Simulator arm64 构建。包内视频同时含 H.264 和 AAC。独立 iPhone 17e／iOS 27.2 的 XCUITest 已验证实际 Demo 下拉、翻至视频页、默认静音、开启与关闭声音，以及翻离视频后隐藏喇叭，1 项通过。真机听感和连接实际服务时的下载过程待验。[播放器](../JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md)
+
+隔离验收副本延长了样片的分块间隔，模拟较慢的下载。独立模拟器的 XCUITest 捕获到“下载中 33%”和对应进度条，然后验证视频开始播放与喇叭开关，1 项通过。正式 Demo 保留原有分块间隔。
+
+2026-11-29 接入本地照片来源组件，移除轮播中专门的收起操作行。播放页在首帧等待或缓冲时显示中央转圈。完整工作区 Debug arm64 构建通过。iPhone 17e／iOS 27.2 XCUITest 核对导航栏下的头像位置、分组弹层、取消、打开系统相机和相册、下拉、滑到视频、静音切换和上滑收起，两项通过。实际设备拍照权限、声音和网络缓冲待复测。
+
+2026-11-29 补齐本地视频导入和浅色文字对比。只有当前活跃且可播放的视频挂载播放层，收起保留视频封面。首页 Demo 行、抽屉安装日期、设置说明和一般站内信副标题使用 [AppPalette](../JobsSwiftUIBaseConfigDemo/AppPalette.swift) 的自适应辅助文字颜色。完整工作区构建通过。iPhone 17e／iOS 27.2 的 XCUITest 实测关合状态不显示播放层、用系统相册选中本地 MP4、展开至新增视频及切换声音，1 项通过。浅色辅助字在白底上的计算对比度为 7.23∶1。
+
+## 十三、<span id="contact-index-20261128">联系人字母索引</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+功能实验室的列表、搜索和组件速览均可进入「联系人字母索引」。SwiftUI 宿主管理导航和语言，使用共享视图控制器展示本地联系人、拼音及字母分组。列表从导航栏下方的安全区开始。右侧 A–Z / # 索引在可见区纵向居中，紧凑布排，短屏随可用高度收缩。点按或沿索引拖动会定位并显示带尖头的气泡，松手收起气泡。当前分组字形放大 15%，触摸范围按字母格保持一致。调试浮标进入此页时避开索引和气泡，离页恢复原拖动范围。
+
+每行圆形头像展示姓名的第一个完整字符，样例含字母、汉字、数字和组合 Emoji。点头像或同行任一处都会经过 `contactSelectionHandler`，Demo 用当前姓名显示两秒提示，VoiceOver 同步播报。初始显示列表开头；选区和提示由当前页面持有，提示在离页时清空，无数据持久化。[Demo](../JobsSwiftUIBaseConfigDemo/Demos/JobsContactIndexDemoView.swift) · [本地 Pod](../JobsByPods/JobsContactIndex@Pods/README.md)
+
+2026-11-29 完整 `.xcworkspace` 的 Debug arm64 模拟器构建通过。在 iPhone 17e／iOS 27.2 黑夜模式经 XCUITest 核对导航栏下方的列表与索引居中、头像点击提示及自动消失、拖动 A 到 Q、点按 # 查看数字和组合 Emoji、点按 A 返回首段。截图也确认英文和汉字圆形头像。本轮 1 项通过，实体设备待复测。
+
+## 十四、<span id="app-door-20261128">登录与注册</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+功能实验室列表、搜索与组件速览提供「登录与注册」。默认登录，支持注册和忘记密码。输入框聚焦且有内容时可清除，密码可切换可见性，点击用户名高亮建议填入样例账户。注册校验重复密码，忘记密码使用本地验证码样例，宿主负责异步提交并可返回字段错误。凭据只在当页持有，切换模式或离页清理密码及验证码，并取消未完成提交。[本地 Pod](../JobsByPods/JobsSwiftUIAppDoor@Pods/README.md) · [Demo](../JobsSwiftUIBaseConfigDemo/Demos/JobsAppDoorDemoView.swift)
+
+2026-11-28 已通过 Pods 安装、工程目标检查及完整工作区 Debug iOS Simulator 构建。已在独立 iPhone 17 Pro／iOS 27.2 模拟器打开实际认证 Demo，核对默认登录画面、各模式入口、密码眼与署名。XCUITest 覆盖空提交提示、用户名建议、录入密码、显隐、清除、注册确认框和找回密码验证码入口，1 项通过。声效及触感待真机验收。
+
+## 十五、<span id="message-list-20261129">消息</span>
+
+功能实验室列表、搜索与组件速览提供「消息」总入口。点「一般站内信消息」推入原生 SwiftUI 列表，导航栏下保留 6 pt 留白。默认 20 条本地样例，支持下拉刷新、加载至 60 条、预览详情、编辑选择、排序与批量删除。[入口和普通列表](../JobsSwiftUIBaseConfigDemo/Demos/JobsMessageListDemoView.swift)
+
+「进阶系统消息页面」通过 SwiftUI 模态承载本地 `JobsAdvancedMessageList`。宿主固定使用原生表格，加载 24 条本地样例，清空后隐藏工具栏。编辑和完成使用图标。复选框、表格／网格 Cell、侧滑和长按由组件调用方配置。当前入口启用左滑删除，长按可置顶、取消置顶与删除。删除确认左侧红底白字「删除」，右侧「取消」。数据和操作状态随当前演示窗口，关闭后重置。[本地 Pod](../JobsByPods/JobsAdvancedMessageList@Pods/README.md) · [侧滑 Pod](../JobsByPods/JobsListCellSwipeActions@Pods/README.md) · [长按菜单 Pod](../JobsByPods/JobsListCellContextMenu@Pods/README.md)
+
+首版在 iPhone 17e／iOS 27.2 通过 XCUITest，覆盖普通列表导航栏下方位置、进阶表格、编辑选中、确认按钮的左右顺序、取消保留、确认删除、关闭返回及重新打开恢复样例。当前 SwiftUI 抽屉提供最近使用、设置和关于。
+
+2026-11-29，进阶消息、联系人索引和照片来源面板同步 Swift UIKit 的随库 `Stability` 测试。三个独立 target 在 Xcode 27.2、iPhone 17 Pro／iOS 27.2 模拟器上共执行 10 项，零失败、零跳过。测试覆盖消息去重与多选、联系人分组与索引、照片来源弹层展示与按钮接线。[依赖声明](../Podfile.deps)
+
+本轮同步进阶消息、单元格侧滑和长按三个本地 Pod 及 `Stability` target。Debug arm64 模拟器工作区构建和 iPhone 17e 启动通过。三个单元测试 bundle 在模拟器内由 XCTest 直接执行，共 8 项通过。Xcode 的界面自动化在进入用例前因 `testmanagerd` 套接字缺失中断。[依赖声明](../Podfile.deps)
 
 <a id="🔚" href="#前言">返回首页</a>

@@ -14,6 +14,7 @@ public struct JobsSwiftUISearcher<Result: Identifiable, ResultRow: View>: View {
     @AppStorage private var historyData: Data
     @State private var input = ""
     @State private var didFocusOnEntry = false
+    @State private var showsClearConfirmation = false
     @FocusState private var inputFocused: Bool
     @Environment(\.locale) private var locale
 
@@ -55,6 +56,12 @@ public struct JobsSwiftUISearcher<Result: Identifiable, ResultRow: View>: View {
             }
         }
         .background(.background)
+        .accessibilityHidden(showsClearConfirmation)
+        .overlay {
+            if showsClearConfirmation {
+                clearHistoryConfirmation
+            }
+        }
         .task {
             guard !didFocusOnEntry else {
                 return
@@ -125,7 +132,8 @@ public struct JobsSwiftUISearcher<Result: Identifiable, ResultRow: View>: View {
                             Text(labels.history)
                             Spacer()
                             Button {
-                                saveHistory([])
+                                inputFocused = false
+                                showsClearConfirmation = true
                             } label: {
                                 Image(systemName: "trash")
                                     .frame(width: 44, height: 44)
@@ -161,22 +169,59 @@ public struct JobsSwiftUISearcher<Result: Identifiable, ResultRow: View>: View {
             Button(role: .destructive) {
                 saveHistory(historyItems.filter { $0 != item })
             } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "trash")
-                        .foregroundStyle(Color(uiColor: .systemRed))
-                        .accessibilityHidden(true)
-                    Text(labels.deleteHistoryItem)
-                        .foregroundStyle(.primary)
-                }
-                .font(.subheadline)
-                .fixedSize(horizontal: true, vertical: false)
-                .padding(.horizontal, 6)
-                .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
-                .contentShape(Rectangle())
+                Image(systemName: "trash")
+                    .font(.subheadline)
+                    .foregroundStyle(Color(uiColor: .systemRed))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text("\(labels.deleteHistoryItem) \(item)"))
             .accessibilityIdentifier("\(identifier).history.delete.\(index)")
+        }
+    }
+
+    private var clearHistoryConfirmation: some View {
+        ZStack {
+            Color.black.opacity(0.36)
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
+                .onTapGesture { showsClearConfirmation = false }
+            VStack(spacing: 0) {
+                Text(labels.clearHistory)
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .padding([.horizontal, .top], 20)
+                    .padding(.bottom, 16)
+                Divider()
+                HStack(spacing: 0) {
+                    Button(role: .destructive) {
+                        saveHistory([])
+                        showsClearConfirmation = false
+                    } label: {
+                        Text(labels.clearHistoryAction)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .contentShape(Rectangle())
+                            .foregroundStyle(Color(uiColor: .systemRed))
+                    }
+                    .accessibilityIdentifier("\(identifier).history.confirmClear")
+                    Divider().frame(height: 48)
+                    Button {
+                        showsClearConfirmation = false
+                    } label: {
+                        Text(labels.cancelClearHistory)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityIdentifier("\(identifier).history.cancelClear")
+                }
+                .buttonStyle(.plain)
+            }
+            .background(.background, in: RoundedRectangle(cornerRadius: 14))
+            .frame(maxWidth: 340)
+            .padding(.horizontal, 24)
+            .accessibilityElement(children: .contain)
+            .accessibilityAction(.escape) { showsClearConfirmation = false }
         }
     }
 

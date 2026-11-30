@@ -15,6 +15,8 @@ public struct JobsSwiftUISearcherLabels {
     let noResults: String
     let noResultsDescription: String
     let clearQuery: String
+    let clearHistoryAction: String
+    let cancelClearHistory: String
 
     public init(
         placeholder: String,
@@ -24,7 +26,9 @@ public struct JobsSwiftUISearcherLabels {
         deleteHistoryItem: String,
         noResults: String,
         noResultsDescription: String,
-        clearQuery: String
+        clearQuery: String,
+        clearHistoryAction: String = "Clear",
+        cancelClearHistory: String = "Cancel"
     ) {
         self.placeholder = placeholder
         self.history = history
@@ -34,5 +38,7 @@ public struct JobsSwiftUISearcherLabels {
         self.noResults = noResults
         self.noResultsDescription = noResultsDescription
         self.clearQuery = clearQuery
+        self.clearHistoryAction = clearHistoryAction
+        self.cancelClearHistory = cancelClearHistory
     }
 }

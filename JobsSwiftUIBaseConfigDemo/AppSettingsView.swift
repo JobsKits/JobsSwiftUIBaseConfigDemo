@@ -78,7 +78,7 @@ struct AppSettingsView: View {
                     .accessibilityIdentifier("jobs.settings.floatingClock")
                 Text(AppText.text("短按查看世界时钟，长按拖动"))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppPalette.secondaryText)
             }
         }
         .navigationTitle(AppText.text("设置"))

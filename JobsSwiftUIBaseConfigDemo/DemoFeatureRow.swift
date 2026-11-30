@@ -34,7 +34,7 @@ struct DemoFeatureRow: View {
                     .foregroundStyle(Color.primary)
                 Text(highlightedText(feature.subtitle))
                     .font(.caption)
-                    .foregroundStyle(Color.primary.opacity(0.72))
+                    .foregroundStyle(AppPalette.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

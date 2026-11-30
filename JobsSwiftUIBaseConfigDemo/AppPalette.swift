@@ -16,6 +16,12 @@ enum AppPalette {
         }
         return UIColor(red: 0.098, green: 0.369, blue: 0.514, alpha: 1)
     })
+    static let secondaryText = Color(UIColor { traits in
+        if traits.userInterfaceStyle == .dark {
+            return .secondaryLabel
+        }
+        return UIColor(white: 0.34, alpha: 1)
+    })
     static let accent = Color(red: 0.098, green: 0.369, blue: 0.514)
     static let success = Color(red: 0.075, green: 0.408, blue: 0.314)
     static let warm = Color(red: 0.545, green: 0.286, blue: 0.067)

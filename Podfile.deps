@@ -8,15 +8,21 @@ def jobsSwiftUIBaseConfigDemoPods
   jobs_rust_ocr_dir = File.join(__dir__, 'JobsByPods', 'JobsRustOCR@Pods')
   if File.file?(File.join(jobs_rust_ocr_dir, 'JobsRustOCR.podspec')) &&
      !Dir.glob(File.join(jobs_rust_ocr_dir, '**', '*.xcframework', 'Info.plist')).empty?
-    pod 'JobsRustOCR',            :path => 'JobsByPods/JobsRustOCR@Pods'
+    pod 'JobsRustOCR',             :path => 'JobsByPods/JobsRustOCR@Pods'
   end
   # CocoaPods 需要至少一个依赖才能完整走 install 生命周期；该本地 Pod 只作为脚本锚点，不在 App 业务代码中 import。
-  pod 'JobsSwiftUICodeGraphHook', :path => 'ScriptsByPods/JobsSwiftUICodeGraphHook'
-  pod 'JobsSwiftUISideDrawer',    :path => 'JobsByPods/JobsSwiftUISideDrawer@Pods'
-  pod 'JobsSwiftUISearcher',      :path => 'JobsByPods/JobsSwiftUISearcher@Pods'
-  pod 'JobsSwiftUIAvatarHistory', :path => 'JobsByPods/JobsSwiftUIAvatarHistory@Pods'
-  pod 'JobsSwiftUIVoicePlayback', :path => 'JobsByPods/JobsSwiftUIVoicePlayback@Pods'
-  pod 'JobsSwiftUIDebugPanel',    :path => 'JobsByPods/JobsSwiftUIDebugPanel@Pods', :configurations => ['Debug']
+  pod 'JobsSwiftUICodeGraphHook',  :path => 'ScriptsByPods/JobsSwiftUICodeGraphHook'
+  pod 'JobsSwiftUISideDrawer',     :path => 'JobsByPods/JobsSwiftUISideDrawer@Pods'
+  pod 'JobsSwiftUISearcher',       :path => 'JobsByPods/JobsSwiftUISearcher@Pods'
+  pod 'JobsSwiftUIAppDoor',        :path => 'JobsByPods/JobsSwiftUIAppDoor@Pods'
+  pod 'JobsPhotoSourceSheet',      :path => 'JobsByPods/JobsPhotoSourceSheet@Pods',      :testspecs => ['Stability']
+  pod 'JobsSwiftUIAvatarHistory',  :path => 'JobsByPods/JobsSwiftUIAvatarHistory@Pods'
+  pod 'JobsSwiftUIVoicePlayback',  :path => 'JobsByPods/JobsSwiftUIVoicePlayback@Pods'
+  pod 'JobsContactIndex',          :path => 'JobsByPods/JobsContactIndex@Pods',          :testspecs => ['Stability']
+  pod 'JobsListCellSwipeActions',  :path => 'JobsByPods/JobsListCellSwipeActions@Pods',  :testspecs => ['Stability']
+  pod 'JobsListCellContextMenu',   :path => 'JobsByPods/JobsListCellContextMenu@Pods',   :testspecs => ['Stability']
+  pod 'JobsAdvancedMessageList',   :path => 'JobsByPods/JobsAdvancedMessageList@Pods',   :testspecs => ['Stability']
+  pod 'JobsSwiftUIDebugPanel',     :path => 'JobsByPods/JobsSwiftUIDebugPanel@Pods', :configurations => ['Debug']
 end
 
 # 目标工程。

@@ -4,12 +4,28 @@ PODS:
   - FMDB/Core (2.7.12)
   - FMDB/standard (2.7.12):
     - FMDB/Core
+  - JobsAdvancedMessageList (0.0.1):
+    - JobsListCellContextMenu
+    - JobsListCellSwipeActions
+  - JobsAdvancedMessageList/Stability (0.0.1):
+    - JobsListCellContextMenu
+    - JobsListCellSwipeActions
+  - JobsContactIndex (1.0.0)
+  - JobsContactIndex/Stability (1.0.0)
+  - JobsListCellContextMenu (0.0.1)
+  - JobsListCellContextMenu/Stability (0.0.1)
+  - JobsListCellSwipeActions (0.0.1)
+  - JobsListCellSwipeActions/Stability (0.0.1)
+  - JobsPhotoSourceSheet (0.0.1)
+  - JobsPhotoSourceSheet/Stability (0.0.1)
   - JobsRustOCR (0.1.0):
     - JobsRustOCR/Support (= 0.1.0)
   - JobsRustOCR/Support (0.1.0):
     - JobsRustOCR/Support/JobsRustOCRPrivate (= 0.1.0)
   - JobsRustOCR/Support/JobsRustOCRPrivate (0.1.0)
-  - JobsSwiftUIAvatarHistory (0.0.1)
+  - JobsSwiftUIAppDoor (1.0.0)
+  - JobsSwiftUIAvatarHistory (0.0.1):
+    - JobsPhotoSourceSheet
   - JobsSwiftUICodeGraphHook (1.0.0)
   - JobsSwiftUIDebugPanel (1.0.0)
   - JobsSwiftUISearcher (1.0.0)
@@ -21,7 +37,18 @@ PODS:
 
 DEPENDENCIES:
   - FMDB
+  - "JobsAdvancedMessageList (from `JobsByPods/JobsAdvancedMessageList@Pods`)"
+  - "JobsAdvancedMessageList/Stability (from `JobsByPods/JobsAdvancedMessageList@Pods`)"
+  - "JobsContactIndex (from `JobsByPods/JobsContactIndex@Pods`)"
+  - "JobsContactIndex/Stability (from `JobsByPods/JobsContactIndex@Pods`)"
+  - "JobsListCellContextMenu (from `JobsByPods/JobsListCellContextMenu@Pods`)"
+  - "JobsListCellContextMenu/Stability (from `JobsByPods/JobsListCellContextMenu@Pods`)"
+  - "JobsListCellSwipeActions (from `JobsByPods/JobsListCellSwipeActions@Pods`)"
+  - "JobsListCellSwipeActions/Stability (from `JobsByPods/JobsListCellSwipeActions@Pods`)"
+  - "JobsPhotoSourceSheet (from `JobsByPods/JobsPhotoSourceSheet@Pods`)"
+  - "JobsPhotoSourceSheet/Stability (from `JobsByPods/JobsPhotoSourceSheet@Pods`)"
   - "JobsRustOCR (from `JobsByPods/JobsRustOCR@Pods`)"
+  - "JobsSwiftUIAppDoor (from `JobsByPods/JobsSwiftUIAppDoor@Pods`)"
   - "JobsSwiftUIAvatarHistory (from `JobsByPods/JobsSwiftUIAvatarHistory@Pods`)"
   - JobsSwiftUICodeGraphHook (from `ScriptsByPods/JobsSwiftUICodeGraphHook`)
   - "JobsSwiftUIDebugPanel (from `JobsByPods/JobsSwiftUIDebugPanel@Pods`)"
@@ -36,8 +63,20 @@ SPEC REPOS:
     - Realm
 
 EXTERNAL SOURCES:
+  JobsAdvancedMessageList:
+    :path: "JobsByPods/JobsAdvancedMessageList@Pods"
+  JobsContactIndex:
+    :path: "JobsByPods/JobsContactIndex@Pods"
+  JobsListCellContextMenu:
+    :path: "JobsByPods/JobsListCellContextMenu@Pods"
+  JobsListCellSwipeActions:
+    :path: "JobsByPods/JobsListCellSwipeActions@Pods"
+  JobsPhotoSourceSheet:
+    :path: "JobsByPods/JobsPhotoSourceSheet@Pods"
   JobsRustOCR:
     :path: "JobsByPods/JobsRustOCR@Pods"
+  JobsSwiftUIAppDoor:
+    :path: "JobsByPods/JobsSwiftUIAppDoor@Pods"
   JobsSwiftUIAvatarHistory:
     :path: "JobsByPods/JobsSwiftUIAvatarHistory@Pods"
   JobsSwiftUICodeGraphHook:
@@ -53,8 +92,14 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   FMDB: 728731dd336af3936ce00f91d9d8495f5718a0e6
+  JobsAdvancedMessageList: b4124b709288ed969d8340b52fbb342454c06661
+  JobsContactIndex: d5b67219bc4de4891ee94830916ec770e211c753
+  JobsListCellContextMenu: 1d3d95b532ec7efc54b6a8e462c507991e55665d
+  JobsListCellSwipeActions: a7c06e18805ac65898fb89ffeaa63073b6a4b40b
+  JobsPhotoSourceSheet: 46efd74afbeecef8cb0e9f00870fe87fc02ef7e3
   JobsRustOCR: 255b2491d6c4c7ae651cbc0a65655103271f3342
-  JobsSwiftUIAvatarHistory: ce93c2e2de0f1f044a6327bb6870c1efd7f7255c
+  JobsSwiftUIAppDoor: eb0b6715316b126e22151090ab460f14d74479b2
+  JobsSwiftUIAvatarHistory: 891bf0c0edfabc80c63f7f7c1cf0df61f4428087
   JobsSwiftUICodeGraphHook: 7b2982a2425c818c922a5f326c06f95d7e27f7fb
   JobsSwiftUIDebugPanel: 74ed20a2d45f43aca787470cd3be3a39275c3a4b
   JobsSwiftUISearcher: 69b6f5bf6f0ce69ef6029f6693ab48e6cdde395a

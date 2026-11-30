@@ -141,7 +141,7 @@ struct DemoHomeView: View {
             if let date = Self.installationDateText {
                 Text(date)
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppPalette.secondaryText)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                     .accessibilityIdentifier("jobs.drawer.installationDate")

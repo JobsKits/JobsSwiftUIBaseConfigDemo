@@ -13,6 +13,10 @@ public extension View {
     func jobsSwiftUIDebugPanel() -> some View {
         modifier(JobsSwiftUIDebugHostModifier())
     }
+
+    func jobsSwiftUIDebugReserveTrailingArea(_ width: CGFloat) -> some View {
+        modifier(JobsSwiftUIDebugTrailingAreaModifier(width: width))
+    }
 }
 
 public extension EnvironmentValues {
@@ -24,10 +28,30 @@ public extension EnvironmentValues {
             self[OpenPanelKey.self] = newValue
         }
     }
+
+    fileprivate var jobsSwiftUIDebugReservedTrailingWidth: (CGFloat) -> Void {
+        get { self[ReservedTrailingWidthKey.self] }
+        set { self[ReservedTrailingWidthKey.self] = newValue }
+    }
 }
 
 private struct OpenPanelKey: EnvironmentKey {
     static let defaultValue: () -> Void = {}
+}
+
+private struct ReservedTrailingWidthKey: EnvironmentKey {
+    static let defaultValue: (CGFloat) -> Void = { _ in }
+}
+
+private struct JobsSwiftUIDebugTrailingAreaModifier: ViewModifier {
+    @Environment(\.jobsSwiftUIDebugReservedTrailingWidth) private var reserveWidth
+    let width: CGFloat
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { reserveWidth(width) }
+            .onDisappear { reserveWidth(0) }
+    }
 }
 
 private struct JobsSwiftUIDebugHostModifier: ViewModifier {
@@ -45,6 +69,9 @@ private struct JobsSwiftUIDebugHostModifier: ViewModifier {
             }
             .environment(\.jobsSwiftUIDebugOpenPanel, {
                 JobsSwiftUIDebugPanel.shared.open(state)
+            })
+            .environment(\.jobsSwiftUIDebugReservedTrailingWidth, { width in
+                state.reservedTrailingWidth = width
             })
             .onChange(of: colorScheme) { _, scheme in
                 JobsSwiftUIDebugPanel.shared.synchronizeAppearance(scheme, for: state)

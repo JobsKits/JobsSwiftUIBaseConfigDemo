@@ -4,6 +4,10 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPods/JobsR
 
 本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `ScriptsByDevTools`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[ScriptsByDevTools 说明](./ScriptsByDevTools/README.md)。
 
+功能实验室的「下拉头像为轮播图」可点头像换照片，或下拉查看历史图片和视频。视频展示下载进度、缓冲状态和右上角静音开关。[组件接入](./JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#avatar-history-20261127)
+
+功能实验室的「消息」提供一般站内信与进阶系统消息。前者使用原生 SwiftUI 列表，后者以模态窗口打开可复用组件的表格布局。[进阶组件](./JobsByPods/JobsAdvancedMessageList@Pods/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#message-list-20261129)
+
 > **项目定位：** `JobsSwiftUIBaseConfigDemo`，面向 iOS 开发者的原生 SwiftUI 系统控件、导航与状态交互演示工程，用于学习与验证纯 SwiftUI 页面组织。
 >
 > **状态与维护：** 维护中（本地提交历史见统计章节）；负责人 Jobs，未登记独立维护团队。运行 / 硬件 / 生产功能须按对应证据验收。
@@ -76,6 +80,8 @@ Demo 首页统一为“功能实验室”，副标题标明 `JobsSwiftUIBaseConf
 
 在「功能实验室 → 实用UI@Sys → 应用间跳转」选择 OC、Swift 或 Flutter 项目。请将要跳转的 Demo App 安装到同一设备。SwiftUI 的入口地址为 `jobsswiftuidemo://launch`。桌面可添加「功能实验室」小组件，轻点小组件会打开 SwiftUI App 的功能实验室首页。
 
+功能实验室可搜索「联系人字母索引」。SwiftUI 导航内使用本地组件展示字母分组，按住或滑动右侧字母条可定位，松手隐藏放大提示。当前分组的字形随系统字号放大 15%。[本地 Pod](./JobsByPods/JobsContactIndex@Pods/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#contact-index-20261128)
+
 本批90项生产模型／计时／纯几何断言通过，实际UI测量接线另验。共享iPhone18Pro／iOS27.2的最终真实用例26.814秒、0失败：物理中心短按导航、12／24小时轨道切换及返回保留、静止长按不push、左右／底／导航顶部四向拖动与安全吸边、导航区域中心再次可点及返回保位均已验，结束恢复24h。冷启动格式、十语三主题完整画面与其它设备／极端字号仍待验，详见上述资产表。
 
 浮钟位于 `NavigationStack` 上方，按当前安全区和按钮实际尺寸计算拖动边界，进入首页时默认停靠右下角。长按开始拖动后抑制该次短按。侧滑菜单打开或离开首页时隐藏浮钟。模型与实屏验证见 [骨架世界时钟](./项目相关报告/App骨架功能盘点.md#world-clock-requirement)。
@@ -116,6 +122,7 @@ Demo 列表的“Core Data 本地数据库”使用 `JobsSwiftUIBaseConfigDemo.x
 | 脚本锚点 Pod | `./ScriptsByPods/JobsSwiftUICodeGraphHook/` |
 | 侧滑菜单 Pod | [JobsSwiftUISideDrawer](./JobsByPods/JobsSwiftUISideDrawer@Pods/) |
 | 搜索 Pod | [JobsSwiftUISearcher](./JobsByPods/JobsSwiftUISearcher@Pods/) |
+| 认证卡片 Pod | [JobsSwiftUIAppDoor](./JobsByPods/JobsSwiftUIAppDoor@Pods/README.md) |
 | Debug 调试 Pod | [JobsSwiftUIDebugPanel](./JobsByPods/JobsSwiftUIDebugPanel@Pods/README.md) |
 | 框架配置说明 | [SwiftUI 工程项目框架配置方案](./SwiftUIDoc.md/SwiftUI工程项目框架配置方案@Jobs.md/SwiftUI工程项目框架配置方案@Jobs.md) |
 | Bundle ID | `com.jobs.jobsswiftuibaseconfigdemo` |

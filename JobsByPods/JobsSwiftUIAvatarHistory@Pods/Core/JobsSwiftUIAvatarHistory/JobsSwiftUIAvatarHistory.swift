@@ -6,10 +6,15 @@
 //
 
 import SwiftUI
+import UIKit
 
 @MainActor
 public struct JobsSwiftUIAvatarHistory<Avatar: View, History: View, Content: View>: View {
     private let history: [String]
+    private let allowsAutomaticPaging: Bool
+    private let hasVideo: Bool
+    private let onSuccessfulExpansion: () -> Void
+    private let requestedHistoryID: String?
     private let onEdit: () -> Void
     private let onSelect: (String) -> Void
     private let onDelete: (String) -> Void
@@ -24,18 +29,27 @@ public struct JobsSwiftUIAvatarHistory<Avatar: View, History: View, Content: Vie
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var scrollSpace
     @State private var selected = ""
+    @State private var revealedHistoryID: String?
     @State private var expanded = false
     @State private var atTop = true
     @State private var candidatePull = false
     @State private var distance: CGFloat = 0
+    @State private var topOffset: CGFloat = 0
     @GestureState private var dragging = false
 
     public init(history: [String], editLabel: String, expandLabel: String, collapseLabel: String, deleteLabel: String,
                 onEdit: @escaping () -> Void, onSelect: @escaping (String) -> Void,
-                onDelete: @escaping (String) -> Void, @ViewBuilder avatar: @escaping () -> Avatar,
+                onDelete: @escaping (String) -> Void,
+                currentID: String? = nil, videoIDs: Set<String> = [], allowsAutomaticPaging: Bool = true,
+                requestedHistoryID: String? = nil,
+                onSuccessfulExpansion: @escaping () -> Void = {}, @ViewBuilder avatar: @escaping () -> Avatar,
                 @ViewBuilder page: @escaping (String, Bool) -> History,
                 @ViewBuilder content: @escaping () -> Content) {
         self.history = history
+        self.allowsAutomaticPaging = allowsAutomaticPaging
+        self.hasVideo = !videoIDs.isDisjoint(with: history + (currentID.map { [$0] } ?? []))
+        self.onSuccessfulExpansion = onSuccessfulExpansion
+        self.requestedHistoryID = requestedHistoryID
         self.editLabel = editLabel
         self.expandLabel = expandLabel
         self.collapseLabel = collapseLabel
@@ -59,17 +73,33 @@ public struct JobsSwiftUIAvatarHistory<Avatar: View, History: View, Content: Vie
                                                        value: proxy.frame(in: .named(scrollSpace)).minY)
                             }
                         }
-                    header { collapse(using: reader) }
-                    content()
+                    VStack(spacing: 0) {
+                        header { collapse(using: reader) }
+                        content()
+                    }
+                    .offset(y: -max(topOffset - 84, 0))
                 }
             }
             .coordinateSpace(name: scrollSpace)
-            .onPreferenceChange(AvatarTopKey.self) { atTop = $0 >= -12 }
+            .onPreferenceChange(AvatarTopKey.self) {
+                atTop = $0 >= -12
+                topOffset = $0
+            }
             .simultaneousGesture(pullGesture(using: reader))
             .onChange(of: history) { items in
                 if !items.contains(selected) {
                     selected = items.first ?? ""
                 }
+            }
+            .task(id: scenePhase == .active ? requestedHistoryID : nil) {
+                guard scenePhase == .active, let id = requestedHistoryID,
+                      id != revealedHistoryID, history.contains(id) else {
+                    return
+                }
+                revealedHistoryID = id
+                reader.scrollTo("AvatarHistoryTop", anchor: .top)
+                selected = id
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.22)) { expanded = true }
             }
             .onChange(of: scenePhase) { phase in
                 if phase == .background {
@@ -94,18 +124,19 @@ public struct JobsSwiftUIAvatarHistory<Avatar: View, History: View, Content: Vie
     }
 
     private var autoPlay: Bool {
-        return expanded && history.count > 1 && scenePhase == .active && !dragging && !reduceMotion
+        return allowsAutomaticPaging && !hasVideo && expanded && history.count > 1
+            && scenePhase == .active && !dragging && !reduceMotion
     }
 
     @ViewBuilder private func header(collapse: @escaping () -> Void) -> some View {
         if expanded {
-            VStack(spacing: 0) {
+            Group {
                 if history.isEmpty {
                     avatar().frame(maxWidth: .infinity).frame(height: 254).clipped()
                 } else {
                     TabView(selection: $selected) {
                         ForEach(history, id: \.self) { id in
-                            page(id, selected == id && scenePhase == .active)
+                            page(id, selected == id && scenePhase == .active && !dragging)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .clipped()
                                 .tag(id)
@@ -120,21 +151,20 @@ public struct JobsSwiftUIAvatarHistory<Avatar: View, History: View, Content: Vie
                     .frame(height: 254)
                     .accessibilityIdentifier("jobs.swiftui.avatarHistory.gallery")
                 }
-                Button(action: collapse) {
-                    Image(systemName: "chevron.up").frame(maxWidth: .infinity, minHeight: 44)
-                }.accessibilityLabel(collapseLabel)
             }
+            .accessibilityAction(named: Text(collapseLabel), collapse)
         } else {
             Button(action: onEdit) {
                 avatar()
-                    .frame(width: 84 + distance * 0.8, height: 84 + distance * 0.8)
+                    .frame(width: min(254, 84 + distance * 2.03), height: min(254, 84 + distance * 2.03))
                     .clipShape(Circle())
-                    .frame(maxWidth: .infinity, minHeight: 104)
+                    .contentShape(Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(editLabel)
             .accessibilityIdentifier("jobs.swiftui.avatarHistory.edit")
             .accessibilityAction(named: Text(expandLabel)) { expand() }
+            .frame(maxWidth: .infinity, minHeight: 104)
         }
     }
 
@@ -166,8 +196,11 @@ public struct JobsSwiftUIAvatarHistory<Avatar: View, History: View, Content: Vie
     }
 
     private func expand() {
+        guard !expanded else { return }
         selected = history.first ?? ""
         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.22)) { expanded = true }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        onSuccessfulExpansion()
     }
 
     private func collapse(using reader: ScrollViewProxy) {

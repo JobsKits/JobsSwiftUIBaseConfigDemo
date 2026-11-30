@@ -744,7 +744,7 @@
 				INFOPLIST_FILE = JobsSwiftUIBaseConfigDemo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JobsSwiftUIBaseConfigDemo;
 				INFOPLIST_KEY_LSRequiresIPhoneOS = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access is used to photograph text for on-device recognition.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo for your avatar or text recognition. Images are processed on this device.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record a temporary voice message in the voice playback demo.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -783,7 +783,7 @@
 				INFOPLIST_FILE = JobsSwiftUIBaseConfigDemo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JobsSwiftUIBaseConfigDemo;
 				INFOPLIST_KEY_LSRequiresIPhoneOS = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access is used to photograph text for on-device recognition.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo for your avatar or text recognition. Images are processed on this device.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record a temporary voice message in the voice playback demo.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

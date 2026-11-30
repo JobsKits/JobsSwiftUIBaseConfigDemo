@@ -22,7 +22,10 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     case voicePlayback
     case progressGauge
     case listForm
+    case messageList
+    case contactIndex
     case avatarHistory
+    case appDoor
     case cellContextMenu
     case navigation
     case directionalPush
@@ -72,8 +75,11 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .progressGauge: "ProgressView / Gauge"
         /// 列表与表单 Demo 的列表标题。
         case .listForm: "List / Form / Section"
+        case .messageList: AppText.text("消息")
+        case .contactIndex: AppText.text("联系人字母索引")
         /// 演示下拉放大与历史媒体头像。
-        case .avatarHistory: AppText.text("头像伸缩与历史轮播")
+        case .avatarHistory: AppText.text("下拉头像为轮播图")
+        case .appDoor: AppText.text("登录与注册")
         case .cellContextMenu: AppText.text("长按 Cell 菜单")
         /// 导航 Demo 的列表标题。
         case .navigation: "NavigationStack / Toolbar"
@@ -131,8 +137,11 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .progressGauge: AppText.text("进度条、加载指示器和仪表盘")
         /// 概括列表和表单页面的能力。
         case .listForm: AppText.text("列表、表单、分组和只读信息行")
+        case .messageList: AppText.text("普通列表与高级消息列表")
+        case .contactIndex: AppText.text("按字母快速定位联系人")
         /// 概括选择历史项及媒体预览。
         case .avatarHistory: AppText.text("下拉放大、横滑、静音播放和设置历史头像")
+        case .appDoor: AppText.text("登录、注册和忘记密码")
         case .cellContextMenu: AppText.text("长按列表项显示对应操作")
         /// 概括导航页面的能力。
         case .navigation: AppText.text("导航推出、工具栏按钮和层级页面")
@@ -188,8 +197,11 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .progressGauge: "gauge.with.dots.needle.67percent"
         /// 列表和表单使用列表图标。
         case .listForm: "list.bullet.rectangle"
+        case .messageList: "envelope"
+        case .contactIndex: "textformat.abc"
         /// 头像轮播使用叠放照片图标。
         case .avatarHistory: "photo.on.rectangle.angled"
+        case .appDoor: "person.crop.circle.badge.checkmark"
         case .cellContextMenu: "hand.point.up.left"
         /// 导航页面使用前进路径图标。
         case .navigation: "point.forward.to.point.capsulepath"
@@ -273,8 +285,15 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .progressGauge: ProgressGaugeDemoView()
         /// 构建列表与表单 Demo。
         case .listForm: ListFormDemoView()
+        case .messageList: JobsMessageListDemoView()
+        case .contactIndex:
+            JobsContactIndexDemoView()
+#if DEBUG
+                .jobsSwiftUIDebugReserveTrailingArea(110)
+#endif
         /// 构建头像历史 Pod 的实际宿主。
         case .avatarHistory: JobsAvatarHistoryDemoView()
+        case .appDoor: JobsAppDoorDemoView()
         case .cellContextMenu: CellContextMenuDemoView()
         /// 构建导航 Demo。
         case .navigation: NavigationDemoView()

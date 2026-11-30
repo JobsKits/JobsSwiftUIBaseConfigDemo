@@ -72,7 +72,7 @@ struct JobsSwiftUIDebugOverlayView: View {
         let margin: CGFloat = 36
         let minimumX = min(margin, geometry.size.width * 0.5)
         let minimumY = min(margin, geometry.size.height * 0.5)
-        let maximumX = max(minimumX, geometry.size.width - margin)
+        let maximumX = max(minimumX, geometry.size.width - margin - state.reservedTrailingWidth)
         let maximumY = max(minimumY, geometry.size.height - margin)
         return CGRect(x: minimumX, y: minimumY, width: maximumX - minimumX, height: maximumY - minimumY)
     }

@@ -10,4 +10,5 @@ Pod::Spec.new do |spec|
   spec.source        = { :path => '.' }
   spec.source_files  = 'Core/**/*.swift'
   spec.frameworks    = ['SwiftUI', 'UIKit', 'AVFoundation', 'ImageIO']
+  spec.dependency 'JobsPhotoSourceSheet'
 end
