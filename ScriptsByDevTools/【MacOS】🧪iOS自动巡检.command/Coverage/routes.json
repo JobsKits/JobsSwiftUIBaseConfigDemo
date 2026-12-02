@@ -108,6 +108,13 @@
       "kind": "page"
     },
     {
+      "id": "webSocket",
+      "title": "WebSocket 双向通信",
+      "source": "JobsSwiftUIBaseConfigDemo/Demos/WebSocketDemoView/WebSocketDemoView.swift",
+      "className": "WebSocketDemoView",
+      "kind": "page"
+    },
+    {
       "id": "animation",
       "title": "Animation / Transition",
       "source": "JobsSwiftUIBaseConfigDemo/Demos/AnimationDemoView.swift",
@@ -410,7 +417,8 @@
     "JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj": "c945cfb3a1bbda0fbf2e9b139dbe25ad26c44c8326e86050f2e20438d476da2a",
     "JobsSwiftUIBaseConfigDemo/AppAboutView.swift": "b8f588dfa547890fe78f1ad31c75a4668bd2f9e0d556e9d623588811de774f7e",
     "JobsSwiftUIBaseConfigDemo/AppSettingsView.swift": "c568d885dade7f201c16a715586274dd836f48a1c6b60e46281fad0a23af8668",
-    "JobsSwiftUIBaseConfigDemo/DemoFeature.swift": "146f2a54b45b730e9ed426b0f24aff2a249f0b9a3bf1e675ce71f9e7f274060e",
+    "JobsSwiftUIBaseConfigDemo/DemoFeature.swift": "28eb0e47765d271a2fa3d6ec023fcde673226e1e86039f15e14cabff6628455a",
+    "JobsSwiftUIBaseConfigDemo/Demos/WebSocketDemoConnection/WebSocketDemoConnection.swift": "fad526d0ae3525970dc0c1a1c0278a64459c7ea3d7f52d00d05d054470bb7a40",
     "JobsSwiftUIBaseConfigDemo/DemoFeatureRow.swift": "d051b987623493410130f09bed4b320083b0d834670ce65ef2b7cef297a5462f",
     "JobsSwiftUIBaseConfigDemo/DemoGalleryGrid.swift": "7558bf885066dd0d55b28545c3803c8bbe71213b5fbffa5a85ef87c9db098e4e",
     "JobsSwiftUIBaseConfigDemo/DemoHomeView.swift": "8d271637dc99f3d786032b4876ae5c89f915f62760f3e9c69fb76d6be0a56c93",
@@ -441,6 +449,6 @@
     "JobsSwiftUIBaseConfigDemo/JobsSwiftUIDebugNetworkEnvironment.swift": "15c5a94ab708d913bba752653b88489cab12359cdc8cbcc8c7d45075e8db0188",
     "JobsSwiftUIBaseConfigDemo/Resources/AppText.json": "13a3452717b048a1241d19f8bc65a4401c2b1c6005a3da535fc02820881fe51f",
     "Podfile.lock": "558b4a0680ece2670f7d11331a4f74af69ed205752973c165d53ef84ea039088",
-    "ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/SourceAudit.json": "fcedb77aba6d131ba0adb7e8e45fc0e471ed27eac323f031310eec8e423e9469"
+    "ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/SourceAudit.json": "5fa654e87422ac0702d37dc9d2414ab6d9053a72ee714d44f026669fc7bdabe8"
   }
 }

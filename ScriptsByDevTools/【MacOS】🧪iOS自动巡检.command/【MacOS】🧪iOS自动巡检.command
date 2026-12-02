@@ -385,6 +385,7 @@ typeset -g SCRIPT_PATH="$0" SCRIPT_DIR=""
 typeset -g LOG_FILE=""
 typeset -g RUN_DIR=""
 typeset -g PLATFORM="" DEVICE="" PROFILE="" SEED="" STEPS="" SECONDS_LIMIT=""
+typeset -g COVERAGE_SCOPE=""
 typeset -g TEAM="" RUNNER_ID="" ALLOW_PROVISIONING=0
 typeset -g TEAM_SOURCE="" SIGNING_MODE="" HOST_PROJECT="" HOST_TARGET="" HOST_ROOT=""
 typeset -g TARGET_NAME="" PROJECT_ID="" BUNDLE_ID="" APP_PATH="" APP_READY=0
@@ -420,7 +421,7 @@ show_script_intro_and_wait() {
   if [[ "$#" == 1 && ( "$1" == --help || "$1" == -h ) ]]; then
     print -r -- '用法：双击本脚本，或 zsh 脚本路径 [参数]'
     print -r -- '参数：--check；--platform simulator|device；--device 模拟器UUID或真机UDID'
-    print -r -- '      --profile coverage|quick|standard|stress；--seed 整数；--steps 1..10000；--seconds 30..7200'
+    print -r -- '      --profile coverage|quick|standard|stress；--coverage-scope websocket；--seed 整数；--steps 1..10000；--seconds 30..7200'
     print -r -- '完整清单逐项执行；--seconds按单场景计，--steps仅用于补充探索。'
     print -r -- '真机：自动读取主 App 的 Debug 签名；高级覆盖 --team / --runner-id；--signing existing|automatic。'
     print -r -- '--allow-provisioning-updates 等同 --signing automatic，仍需默认取消菜单和空格授权。'
@@ -530,12 +531,13 @@ parse_arguments() {
     case "$1" in
       --check) CHECK_ONLY=1; shift ;;
       --allow-provisioning-updates) ALLOW_PROVISIONING=1; SIGNING_MODE=automatic; shift ;;
-      --platform|--device|--profile|--seed|--steps|--seconds|--team|--runner-id|--signing)
+      --platform|--device|--profile|--coverage-scope|--seed|--steps|--seconds|--team|--runner-id|--signing)
         (( $# >= 2 )) || die "参数缺值：$1"
         case "$1" in
           --platform) PLATFORM="$2" ;;
           --device) DEVICE="$2" ;;
           --profile) PROFILE="$2" ;;
+          --coverage-scope) COVERAGE_SCOPE="$2" ;;
           --seed) SEED="$2" ;;
           --steps) STEPS="$2" ;;
           --seconds) SECONDS_LIMIT="$2" ;;
@@ -549,6 +551,9 @@ parse_arguments() {
     esac
   done
   [[ -z "$PROFILE" || "$PROFILE" == (coverage|quick|standard|stress) ]] || die '强度只能为 coverage、quick、standard、stress。'
+  if [[ -n "$COVERAGE_SCOPE" ]]; then
+    [[ "$COVERAGE_SCOPE" == websocket && "$PROFILE" == coverage ]] || die '仅 --profile coverage 支持 --coverage-scope websocket。'
+  fi
   [[ -z "$PLATFORM" || "$PLATFORM" == (simulator|device) ]] || die '平台只能为 simulator 或 device。'
   [[ -z "$SIGNING_MODE" || "$SIGNING_MODE" == (existing|automatic) ]] || die '签名方式只能为 existing 或 automatic。'
   if [[ "$SIGNING_MODE" == automatic ]]; then
@@ -1491,12 +1496,18 @@ prepare_coverage_plan() {
   [[ "$PROFILE" == coverage ]] || return 0
   local tool_source="${SCRIPT_DIR}/Coverage/CoverageTool.swift/CoverageTool.swift"
   local plan_metadata="${LOG_FILE:h}/CoveragePlanMetadata.json"
-  [[ -f "$tool_source" && -f "${SCRIPT_DIR}/Coverage/routes.json" && -f "${SCRIPT_DIR}/Coverage/Flows.json" ]] || die '覆盖清单或本包工具缺失。'
+  local routes="${SCRIPT_DIR}/Coverage/routes.json"
+  local flows="${SCRIPT_DIR}/Coverage/Flows.json"
+  if [[ "$COVERAGE_SCOPE" == websocket ]]; then
+    routes="${SCRIPT_DIR}/Coverage/WebSocketRoutes.json"
+    flows="${SCRIPT_DIR}/Coverage/WebSocketFlows.json"
+  fi
+  [[ -f "$tool_source" && -f "$routes" && -f "$flows" ]] || die '覆盖清单或本包工具缺失。'
   COVERAGE_TOOL="${LOG_FILE:h}/CoverageTool"
   COVERAGE_MANIFEST="${LOG_FILE:h}/CoverageManifest.json"
   log '➤ 正在核对本工程的页面、流程和手势清单。'
   xcrun swiftc -parse-as-library "$tool_source" -o "$COVERAGE_TOOL" >> "$LOG_FILE" 2>&1 || die '覆盖工具编译失败，详情见会话日志。'
-  "$COVERAGE_TOOL" plan --routes "${SCRIPT_DIR}/Coverage/routes.json" --flows "${SCRIPT_DIR}/Coverage/Flows.json" \
+  "$COVERAGE_TOOL" plan --routes "$routes" --flows "$flows" \
     --platform "$PLATFORM" --source-root "$HOST_ROOT" --project "$PROJECT_ID" --output "$COVERAGE_MANIFEST" > "$plan_metadata" 2>> "$LOG_FILE" || die '覆盖计划校验失败；没有启动测试，请查看日志。'
   cat "$plan_metadata" >> "$LOG_FILE"
   local catalog_verified

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "projectID": "swiftui",
+  "scenarios": [
+    {
+      "id": "flow.webSocket.roundTrip",
+      "title": "WebSocket 实际握手、收发与断开",
+      "kind": "flow",
+      "route": "webSocket",
+      "source": "JobsSwiftUIBaseConfigDemo/Demos/WebSocketDemoConnection/WebSocketDemoConnection.swift",
+      "steps": [
+        {
+          "kind": "tap",
+          "target": "id:jobs.websocket.connect"
+        },
+        {
+          "kind": "expect",
+          "target": "id:jobs.websocket.connected"
+        },
+        {
+          "kind": "tap",
+          "target": "id:jobs.websocket.send"
+        },
+        {
+          "kind": "expect",
+          "target": "label:← Hello from SwiftUI inspection"
+        },
+        {
+          "kind": "tap",
+          "target": "id:jobs.websocket.disconnect"
+        },
+        {
+          "kind": "expect",
+          "target": "id:jobs.websocket.connect",
+          "attribute": "enabled",
+          "value": "true"
+        }
+      ]
+    }
+  ],
+  "pending": []
+}

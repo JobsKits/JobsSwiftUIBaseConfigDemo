@@ -136,6 +136,17 @@ OC 新旧工程的默认 Bundle ID 不同，可以安装在同一台设备中；
 
 四工程先逐个执行完整清单，查看独立场景和最终覆盖报告；仅排查探索器环境时可以另选 `quick`。不同 UUID 可以区分设备，但同时启动多份测试仍会共享主机资源；串行排查有助于分清准备失败与业务操作失败，不等于已证明并发就是故障原因。脚本不会为排查而自动重启、清空或重建用户的模拟器。
 
+<strong id="websocket-inspection">WebSocket 双向通信专项</strong>
+
+先安装本工程 Debug App，再在仓库根目录运行以下命令，通过菜单选设备：
+
+```zsh
+/bin/zsh './ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/【MacOS】🧪iOS自动巡检.command' \
+  --profile coverage --coverage-scope websocket
+```
+
+专项冻结一项页面和一项收发流程。XCTest 在设备的回环地址启动临时 WebSocket 服务，只有收到 App 的测试文本才回复。Runner 通过页面上的连接、发送和断开控件完成操作，输出实际步骤、截图和覆盖报告。完整功能清单独立运行。
+
 ### 2.4、<span id="profiles">选择多长时间</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 强度 | 当前 App 的操作上限 | 当前 App 的探索时间上限 | 适合什么时候用 |

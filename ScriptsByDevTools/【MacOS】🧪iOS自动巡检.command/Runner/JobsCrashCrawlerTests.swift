@@ -9,6 +9,7 @@ import XCTest
 import Foundation
 import CoreGraphics
 import Darwin
+import Network
 
 /// 独立 UI 测试：同包 command 按清单生成逐场景方法，另提供补充探索。
 /// 场景必须取得就绪和完整步骤证据；遍历结束、相同种子或相同界面不构成覆盖证明。
@@ -1139,6 +1140,12 @@ extension JobsCrashCrawlerTests {
         summaryState.started = true
         app = XCUIApplication(bundleIdentifier: bundleID)
         app.launchArguments = ["--jobs-coverage-route", scene.route]
+        let websocketServer = scene.id == "flow.webSocket.roundTrip"
+            ? try startWebSocketInspectionServer() : nil
+        defer { websocketServer?.cancel() }
+        if let port = websocketServer?.port {
+            app.launchArguments += ["--jobs-websocket-inspection-url", "ws://127.0.0.1:\(port.rawValue)"]
+        }
         emit("started", extra: ["mode": "coverage", "sceneID": scene.id, "runnerPID": ProcessInfo.processInfo.processIdentifier])
         coverageEvent("scene_started", extra: ["title": scene.title, "kind": scene.kind, "route": scene.route, "expectedSteps": scene.steps.count])
         defer {
@@ -1189,6 +1196,59 @@ extension JobsCrashCrawlerTests {
             }
             coverageEvent("scene_issue", extra: ["message": coverageFailureReason])
             XCTFail(coverageFailureReason)
+        }
+    }
+
+    private func startWebSocketInspectionServer() throws -> NWListener {
+        let queue = DispatchQueue(label: "com.jobs.swiftui.websocket-inspection")
+        let websocket = NWProtocolWebSocket.Options()
+        websocket.autoReplyPing = true
+        websocket.setClientRequestHandler(queue) { _, _ in
+            .init(status: .accept, subprotocol: nil)
+        }
+        let parameters = NWParameters.tcp
+        parameters.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
+        parameters.defaultProtocolStack.applicationProtocols.insert(websocket, at: 0)
+        let server = try NWListener(using: parameters)
+        let ready = XCTestExpectation(description: "WebSocket 巡检服务已监听")
+        server.stateUpdateHandler = { state in
+            if case .ready = state { ready.fulfill() }
+        }
+        server.newConnectionHandler = { peer in
+            peer.start(queue: queue)
+            Self.readWebSocketInspectionFrame(peer)
+        }
+        server.start(queue: queue)
+        guard XCTWaiter.wait(for: [ready], timeout: 5) == .completed, server.port != nil else {
+            server.cancel()
+            throw CoverageIssue(message: "未能启动本次 WebSocket 巡检服务。")
+        }
+        return server
+    }
+
+    private static func readWebSocketInspectionFrame(_ peer: NWConnection) {
+        peer.receiveMessage { data, context, _, error in
+            let frame = context?.protocolMetadata(definition: NWProtocolWebSocket.definition)
+                as? NWProtocolWebSocket.Metadata
+            guard error == nil, frame?.opcode != .close else {
+                peer.cancel()
+                return
+            }
+            if frame?.opcode == .text, data == Data("Hello WebSocket".utf8) {
+                let reply = NWConnection.ContentContext(
+                    identifier: "inspection-reply",
+                    metadata: [NWProtocolWebSocket.Metadata(opcode: .text)]
+                )
+                peer.send(
+                    content: Data("Hello from SwiftUI inspection".utf8),
+                    contentContext: reply,
+                    isComplete: true,
+                    completion: .contentProcessed { error in
+                        if error != nil { peer.cancel() }
+                    }
+                )
+            }
+            readWebSocketInspectionFrame(peer)
         }
     }
 

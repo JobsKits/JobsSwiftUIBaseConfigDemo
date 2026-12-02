@@ -64,6 +64,10 @@
       "source": "JobsSwiftUIBaseConfigDemo/Demos/AsyncLinkShareDemoView.swift"
     },
     {
+      "id": "webSocket",
+      "source": "JobsSwiftUIBaseConfigDemo/Demos/WebSocketDemoView/WebSocketDemoView.swift"
+    },
+    {
       "id": "animation",
       "source": "JobsSwiftUIBaseConfigDemo/Demos/AnimationDemoView.swift"
     },

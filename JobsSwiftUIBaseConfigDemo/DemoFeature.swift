@@ -36,6 +36,7 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     case disclosureOutline
     case asyncLinkShare
     case externalURL
+    case webSocket
     case pdfPreview
     case traitChange
     case animation
@@ -98,6 +99,8 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         /// 异步图片、链接与分享 Demo 的列表标题。
         case .asyncLinkShare: "AsyncImage / Link / ShareLink"
         case .externalURL: AppText.text("打开外部 URL")
+        /// 局域网 WebSocket 文本通信。
+        case .webSocket: AppText.text("WebSocket 双向通信")
         case .pdfPreview: AppText.text("PDF 预览")
         case .traitChange: AppText.text("界面环境变化")
         /// 动画 Demo 的列表标题。
@@ -160,6 +163,8 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         /// 概括异步与系统服务页面的能力。
         case .asyncLinkShare: AppText.text("远程图片、外链打开和系统分享")
         case .externalURL: AppText.text("通过系统打开官网或自定义网页地址")
+        /// 使用同一个连接在设备和终端之间收发消息。
+        case .webSocket: AppText.text("在同一局域网内与终端互发文本消息")
         case .pdfPreview: AppText.text("加载本地文档并滚动阅读")
         case .traitChange: AppText.text("主题、布局与动态字体实时变化")
         /// 概括动画页面的能力。
@@ -220,6 +225,8 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         /// 异步与链接页面使用网络图标。
         case .asyncLinkShare: "network"
         case .externalURL: "safari"
+        /// 双向箭头表示在同一连接上收发。
+        case .webSocket: "arrow.left.arrow.right.circle"
         case .pdfPreview: "doc.richtext"
         case .traitChange: "circle.lefthalf.filled"
         /// 动画页面使用闪光图标。
@@ -312,6 +319,8 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         /// 构建异步图片、链接与分享 Demo。
         case .asyncLinkShare: AsyncLinkShareDemoView()
         case .externalURL: ExternalURLDemoView()
+        /// 构建局域网 WebSocket 联调入口。
+        case .webSocket: WebSocketDemoView()
         case .pdfPreview: PDFPreviewDemoView()
         case .traitChange: TraitChangeDemoView()
         /// 构建动画 Demo。

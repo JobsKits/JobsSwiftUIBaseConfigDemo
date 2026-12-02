@@ -4,6 +4,8 @@ OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPods/JobsR
 
 本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `ScriptsByDevTools`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[ScriptsByDevTools 说明](./ScriptsByDevTools/README.md)。
 
+搜索 `WebSocket` 打开「WebSocket 双向通信」，默认地址为 `ws://192.168.1.15:8765`，断开时可编辑。启动 Mac 联调终端后在 App 点连接、发送，再从终端回一条消息。本地网络弹窗出现时选择允许。自动巡检的 WebSocket 专项覆盖连接、收发与断开。[局域网联调](../README.md#websocket-lan-chat) · [巡检教程](./ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md#websocket-inspection)
+
 功能实验室的「下拉头像为轮播图」可点头像换照片，或下拉查看历史图片和视频。视频展示下载进度、缓冲状态和右上角静音开关。[组件接入](./JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#avatar-history-20261127)
 
 功能实验室的「消息」提供一般站内信与进阶系统消息。前者使用原生 SwiftUI 列表，后者以模态窗口打开可复用组件的表格布局。[进阶组件](./JobsByPods/JobsAdvancedMessageList@Pods/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#message-list-20261129)

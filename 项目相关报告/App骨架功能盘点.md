@@ -32,6 +32,7 @@
 - [十三、联系人字母索引](#contact-index-20261128)
 - [十四、登录与注册](#app-door-20261128)
 - [十五、消息](#message-list-20261129)
+- [十六、WebSocket 双向通信](#websocket-lan-chat)
 
 </details>
 <!-- jobs-toc:end -->
@@ -300,5 +301,11 @@ iOS 27.2 模拟器构建通过。实测三个动作、搜索输入框、连续�
 2026-11-29，进阶消息、联系人索引和照片来源面板同步 Swift UIKit 的随库 `Stability` 测试。三个独立 target 在 Xcode 27.2、iPhone 17 Pro／iOS 27.2 模拟器上共执行 10 项，零失败、零跳过。测试覆盖消息去重与多选、联系人分组与索引、照片来源弹层展示与按钮接线。[依赖声明](../Podfile.deps)
 
 本轮同步进阶消息、单元格侧滑和长按三个本地 Pod 及 `Stability` target。Debug arm64 模拟器工作区构建和 iPhone 17e 启动通过。三个单元测试 bundle 在模拟器内由 XCTest 直接执行，共 8 项通过。Xcode 的界面自动化在进入用例前因 `testmanagerd` 套接字缺失中断。[依赖声明](../Podfile.deps)
+
+## 十六、<span id="websocket-lan-chat">WebSocket 双向通信</span>
+
+功能实验室列表、搜索和组件速览提供「WebSocket 双向通信」。默认地址为 `ws://192.168.1.15:8765`，断开时可修改，开始连接后锁定。默认消息为 `Hello WebSocket`，收到握手响应后可发送，离页断开。地址、消息和最多 80 条日志存在页面内。本地网络权限由 iOS 控制。[页面](../JobsSwiftUIBaseConfigDemo/Demos/WebSocketDemoView/WebSocketDemoView.swift) · [连接](../JobsSwiftUIBaseConfigDemo/Demos/WebSocketDemoConnection/WebSocketDemoConnection.swift)
+
+Xcode 27.2 的 arm64 Debug 模拟器 App 构建通过。在独立 iPhone 17 Pro／iOS 27.2 上运行专项，两个 XCTest 场景通过。真实 WebSocket 握手、发送、接收和断开共六个流程步骤均有记录，截图附于 XCTest 结果包。真机计划校验通过，设备执行待验。原全量巡检的既有源码冻结值已漂移，专项清单独立核验此功能。[专项命令](../ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md#websocket-inspection)
 
 <a id="🔚" href="#前言">返回首页</a>

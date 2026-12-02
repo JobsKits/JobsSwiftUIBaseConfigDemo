@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "projectID": "swiftui",
+  "routes": [
+    {
+      "id": "webSocket",
+      "title": "WebSocket 双向通信",
+      "source": "JobsSwiftUIBaseConfigDemo/Demos/WebSocketDemoView/WebSocketDemoView.swift",
+      "className": "WebSocketDemoView",
+      "kind": "page"
+    }
+  ],
+  "catalogDigests": {
+    "JobsSwiftUIBaseConfigDemo/DemoFeature.swift": "28eb0e47765d271a2fa3d6ec023fcde673226e1e86039f15e14cabff6628455a",
+    "JobsSwiftUIBaseConfigDemo/Demos/WebSocketDemoConnection/WebSocketDemoConnection.swift": "fad526d0ae3525970dc0c1a1c0278a64459c7ea3d7f52d00d05d054470bb7a40",
+    "JobsSwiftUIBaseConfigDemo/Demos/WebSocketDemoView/WebSocketDemoView.swift": "7742ec50116616dcf89146aacf165812120d6178e79363023738365c08e53b80"
+  }
+}
