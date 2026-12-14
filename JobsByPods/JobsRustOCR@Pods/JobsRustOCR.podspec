@@ -17,6 +17,7 @@ Pod::Spec.new do |spec|
   spec.source = { :path => '.' }
   spec.ios.deployment_target = '15.1'
   spec.osx.deployment_target = '14.0'
+  spec.swift_version = '5.0'
   spec.requires_arc = true
   spec.static_framework = true
 
@@ -40,4 +41,11 @@ Pod::Spec.new do |spec|
       'HEADER_SEARCH_PATHS' => '$(inherited) "$(PODS_TARGET_SRCROOT)/**" "$(PODS_TARGET_SRCROOT)/Support/**"'
     )
   )
+
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*Tests.swift'
+    test_spec.exclude_files = []
+    test_spec.frameworks = 'XCTest'
+    test_spec.ios.deployment_target = '15.6'
+  end
 end

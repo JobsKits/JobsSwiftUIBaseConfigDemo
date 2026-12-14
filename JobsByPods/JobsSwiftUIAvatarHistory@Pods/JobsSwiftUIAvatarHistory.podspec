@@ -11,4 +11,10 @@ Pod::Spec.new do |spec|
   spec.source_files  = 'Core/**/*.swift'
   spec.frameworks    = ['SwiftUI', 'UIKit', 'AVFoundation', 'ImageIO']
   spec.dependency 'JobsPhotoSourceSheet'
+
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*Tests.swift'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = false
+  end
 end

@@ -1,14 +1,18 @@
 # `JobsSwiftUIBaseConfigDemo`
 
+Swift 导入按系统框架、第三方依赖、Jobs 自维护模块紧凑排列。同组按模块名从短到长。第三方及 Jobs 模块在对齐的行尾写中文用途说明。
+
 OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsByPods/JobsRustOCR@Pods/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库；第三方运行时及模型来源、参数和验证见[源码交付盘点](<./项目相关报告/RustOCR接入盘点.md#source-delivery>)。
 
-本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `ScriptsByDevTools`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[ScriptsByDevTools 说明](./ScriptsByDevTools/README.md)。
+本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `ScriptsByDevTools`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[ScriptsByDevTools 说明](./Scripts/ScriptsByDevTools/README.md)。
 
-搜索 `WebSocket` 打开「WebSocket 双向通信」，默认地址为 `ws://192.168.1.15:8765`，断开时可编辑。启动 Mac 联调终端后在 App 点连接、发送，再从终端回一条消息。本地网络弹窗出现时选择允许。自动巡检的 WebSocket 专项覆盖连接、收发与断开。[局域网联调](../README.md#websocket-lan-chat) · [巡检教程](./ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md#websocket-inspection)
+搜索 `WebSocket` 打开「WebSocket 双向通信」，默认地址为 `ws://192.168.1.15:8765`，断开时可编辑。启动 Mac 联调终端后在 App 点连接、发送，再从终端回一条消息。本地网络弹窗出现时选择允许。自动巡检的 WebSocket 专项覆盖连接、收发与断开。[局域网联调](../README.md#websocket-lan-chat) · [巡检教程](./Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md#websocket-inspection)
 
 功能实验室的「下拉头像为轮播图」可点头像换照片，或下拉查看历史图片和视频。视频展示下载进度、缓冲状态和右上角静音开关。[组件接入](./JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#avatar-history-20261127)
 
 功能实验室的「消息」提供一般站内信与进阶系统消息。前者使用原生 SwiftUI 列表，后者以模态窗口打开可复用组件的表格布局。[进阶组件](./JobsByPods/JobsAdvancedMessageList@Pods/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#message-list-20261129)
+
+功能实验室的「九宫格」展示添加、拖动换位、拖删补位和全屏阅览。「朋友圈」使用同一模块展示图文、动图和开屏视频，可展开正文、点赞和通过键盘评论。九宫格添加和头像来源使用图文草稿编辑样式的底部面板，带 📷 拍摄入口。 [SwiftUI 模块](./JobsByPods/JobsSwiftUIMediaGrid@Pods/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#media-grid-and-moments)
 
 > **项目定位：** `JobsSwiftUIBaseConfigDemo`，面向 iOS 开发者的原生 SwiftUI 系统控件、导航与状态交互演示工程，用于学习与验证纯 SwiftUI 页面组织。
 >
@@ -76,7 +80,7 @@ App 启动后进入「功能实验室」。首页居中显示图标、标题与�
 
 侧滑菜单提供「最近使用」「设置」「关于」。实际打开 Demo 后按稳定 ID 前插去重，最多保留 30 项并跨启动恢复，普通列表、搜索结果、最近列表和速览共用这份历史。从最近打开 Demo 后可返回原列表，空列表提供占位和重新加载。各页面沿用全局十语与三主题。资产及验证范围见 [App 骨架增量盘点](./项目相关报告/App骨架功能盘点.md#swiftui-home-ui-alignment)。
 
-Demo 首页统一为“功能实验室”，副标题标明 `JobsSwiftUIBaseConfigDemo`。蓝色悬浮时间按文字／动态字号与当前安全区域自适应，短按推入世界时钟，长按后可拖动并四边吸附；设置可以关闭或恢复，位置不跨启动保存。世界页显示当前时区及各有效UTC偏移的代表城市、当地日期／星期／时分秒和IANA标识，含半小时、四十五分钟及系统夏令时；“12小时制”开关默认关、选择持久化，开启明确显示AM／PM，首页浮钟仍为24小时。仅前台可见时计时，世界页不新增Demo条目或最近记录；实现与验收口径见[骨架世界时钟](./项目相关报告/App骨架功能盘点.md#world-clock-requirement)。当前时区使用顶部独立圆角强调卡片，大号时间随系统字号，城市／IANA／UTC偏移与日期星期完整保留；制式开关左标题随当前值显示“24小时制”或“12小时制”，默认24小时，开启明确AM／PM。
+Demo 首页统一为“功能实验室”，副标题标明 `JobsSwiftUIBaseConfigDemo`。蓝色悬浮时间按文字／动态字号与当前安全区域自适应，短按进入标题居中的世界时钟，原地长按 0.5 秒后松手直接隐藏。可从设置重新开启，显隐跨启动保存，位置仅在当前页面保留。世界页显示当前时区及各有效UTC偏移的代表城市、当地日期／星期／时分秒和IANA标识，含半小时、四十五分钟及系统夏令时；“12小时制”开关默认关、选择持久化，开启明确显示AM／PM，首页浮钟仍为24小时。仅前台可见时计时，世界页不新增Demo条目或最近记录；实现与验收口径见[骨架世界时钟](./项目相关报告/App骨架功能盘点.md#world-clock-requirement)。当前时区使用顶部独立圆角强调卡片，大号时间随系统字号，城市／IANA／UTC偏移与日期星期完整保留；制式开关左标题随当前值显示“24小时制”或“12小时制”，默认24小时，开启明确AM／PM。
 
 设置中的「返回首页时收缩分组」默认开启并保存在 UserDefaults。从具体 Demo 返回首页时收缩分组，关闭后保留离开前的展开与滚动状态。组头和内容共用圆角卡片及水平边距，沿用 Swift UIKit 的组头 17／13 pt 和内行 17／12 pt 文字层级，并响应动态字号。
 
@@ -86,7 +90,7 @@ Demo 首页统一为“功能实验室”，副标题标明 `JobsSwiftUIBaseConf
 
 本批90项生产模型／计时／纯几何断言通过，实际UI测量接线另验。共享iPhone18Pro／iOS27.2的最终真实用例26.814秒、0失败：物理中心短按导航、12／24小时轨道切换及返回保留、静止长按不push、左右／底／导航顶部四向拖动与安全吸边、导航区域中心再次可点及返回保位均已验，结束恢复24h。冷启动格式、十语三主题完整画面与其它设备／极端字号仍待验，详见上述资产表。
 
-浮钟位于 `NavigationStack` 上方，按当前安全区和按钮实际尺寸计算拖动边界，进入首页时默认停靠右下角。长按开始拖动后抑制该次短按。侧滑菜单打开或离开首页时隐藏浮钟。模型与实屏验证见 [骨架世界时钟](./项目相关报告/App骨架功能盘点.md#world-clock-requirement)。
+浮钟位于 `NavigationStack` 上方，按当前安全区和按钮实际尺寸计算拖动边界，进入首页时默认停靠右下角。长按后位移达到 8 pt 即可拖动，松手吸附最近一边。拖回起点或手势取消都不会隐藏或打开世界时钟。侧滑菜单打开或离开首页时隐藏浮钟。模型与实屏验证见 [骨架世界时钟](./项目相关报告/App骨架功能盘点.md#world-clock-requirement)。
 
 Demo 列表的“Core Data 本地数据库”使用 `JobsSwiftUIBaseConfigDemo.xcdatamodeld` 和真实 SQLite，支持新增、重命名、完成切换、删除、清空确认及重载，操作立即保存并跨启动恢复。默认空库，空态含操作说明和重新加载；沿用全局十语与三主题。此页专门演示本地数据库，无服务器也能完整操作，不请求业务 API、不使用假数据或网络图片；数据库图标随 App 打包。四工程模型的实际使用结论、图标来源及验证见[Core Data 使用核查](./项目相关报告/CoreData使用核查.md)。
 
@@ -114,14 +118,14 @@ Demo 列表的“Core Data 本地数据库”使用 `JobsSwiftUIBaseConfigDemo.x
 | App 入口 | `./JobsSwiftUIBaseConfigDemo/JobsSwiftUIBaseConfigDemoApp.swift` |
 | 功能实验室导航 | [DemoHomeView](./JobsSwiftUIBaseConfigDemo/DemoHomeView.swift) |
 | Demo 列表 | `./JobsSwiftUIBaseConfigDemo/DemoListView.swift` |
-| 组件速览分组 | [DemoGalleryGrid](./JobsSwiftUIBaseConfigDemo/DemoGalleryGrid.swift) |
+| 组件速览分组 | [DemoGalleryGrid](./JobsSwiftUIBaseConfigDemo/Demos/Section@组件速览/DemoGalleryGrid.swift) |
 | Demo 注册表 | `./JobsSwiftUIBaseConfigDemo/DemoFeature.swift` |
 | 最近使用状态与页面 | `./JobsSwiftUIBaseConfigDemo/DemoRecentHistory.swift`、`./JobsSwiftUIBaseConfigDemo/DemoRecentListView.swift` |
 | Demo 页面目录 | `./JobsSwiftUIBaseConfigDemo/Demos/` |
 | Podfile 入口 | `./Podfile` |
 | Pod 依赖清单 | `./Podfile.deps` |
-| Pod 挂载脚本 | `./ScriptsByPods/` |
-| 脚本锚点 Pod | `./ScriptsByPods/JobsSwiftUICodeGraphHook/` |
+| Pod 挂载脚本 | `./Scripts/ScriptsByPods/` |
+| 脚本锚点 Pod | `./Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook/` |
 | 侧滑菜单 Pod | [JobsSwiftUISideDrawer](./JobsByPods/JobsSwiftUISideDrawer@Pods/) |
 | 搜索 Pod | [JobsSwiftUISearcher](./JobsByPods/JobsSwiftUISearcher@Pods/) |
 | 认证卡片 Pod | [JobsSwiftUIAppDoor](./JobsByPods/JobsSwiftUIAppDoor@Pods/README.md) |
@@ -147,16 +151,18 @@ Demo 列表的“Core Data 本地数据库”使用 `JobsSwiftUIBaseConfigDemo.x
 │   └── JobsRustOCR@Pods              # OCR 源码及本地构建入口
 ├── SwiftUIDoc.md
 │   └── SwiftUI工程项目框架配置方案@Jobs.md
-├── ScriptsByDevTools
-│   └── save_device_ipa_after_build.sh
-├── build                         # 仅保留本次真机.ipa 或模拟器.ipa
-├── ScriptsByPods
+├── Scripts
 │   ├── README.md
-│   ├── JobsSwiftUICodeGraphHook
-│   ├── 【MacOS】🌐CocoaPods网络适配.command
-│   ├── 【MacOS】🌐CocoaPods源自动选择.command
-│   ├── 【MacOS】codegraph_init.command
-│   └── 【MacOS】codegraph_export_md.command
+│   ├── ScriptsByAI.command
+│   ├── ScriptsByDevTools
+│   │   └── save_device_ipa_after_build.command
+│   └── ScriptsByPods
+│       ├── JobsSwiftUICodeGraphHook
+│       ├── 【MacOS】🌐CocoaPods网络适配.command
+│       ├── 【MacOS】🌐CocoaPods源自动选择.command
+│       ├── 【MacOS】codegraph_init.command
+│       └── 【MacOS】codegraph_export_md.command
+├── build                         # 仅保留本次真机.ipa 或模拟器.ipa
 ├── JobsSwiftUIBaseConfigDemo.xcworkspace
 ├── JobsSwiftUIBaseConfigDemo.xcodeproj
 └── JobsSwiftUIBaseConfigDemo
@@ -226,27 +232,27 @@ flowchart TD
 
 | 功能名 | 演示内容 | 对应文件 |
 | --- | --- | --- |
-| `Text / Label / Image` | 文本、`Label`、SF Symbols 与基础图片展示 | `./JobsSwiftUIBaseConfigDemo/Demos/TextImageDemoView.swift` |
-| `Button / Menu / ControlGroup` | 按钮样式、菜单、按钮组和角色按钮 | `./JobsSwiftUIBaseConfigDemo/Demos/ButtonMenuDemoView.swift` |
-| `TextField / SecureField / TextEditor` | 单行输入、密码输入、多行文本和键盘焦点 | `./JobsSwiftUIBaseConfigDemo/Demos/InputFieldsDemoView.swift` |
-| `Toggle / Slider / Stepper` | 开关、滑杆、步进器等数值交互 | `./JobsSwiftUIBaseConfigDemo/Demos/ControlValuesDemoView.swift` |
-| `Picker / DatePicker / ColorPicker` | 分段选择、滚轮选择、日期和颜色选择 | `./JobsSwiftUIBaseConfigDemo/Demos/PickersDemoView.swift` |
-| `ProgressView / Gauge` | 进度条、加载指示器、线性 Gauge 和自定义圆形 Gauge | `./JobsSwiftUIBaseConfigDemo/Demos/ProgressGaugeDemoView.swift` |
-| `List / Form / Section` | 列表、表单、分组和只读信息行 | `./JobsSwiftUIBaseConfigDemo/Demos/ListFormDemoView.swift` |
-| `NavigationStack / Toolbar` | 导航推出、工具栏按钮和层级页面 | `./JobsSwiftUIBaseConfigDemo/Demos/NavigationDemoView.swift` |
-| `Directional Push VC` | 从上、下、左、右四个方向按百分比 Push 页面 | `./JobsSwiftUIBaseConfigDemo/Demos/DirectionalPushDemoView.swift` |
-| `Alert / ConfirmationDialog` | 系统弹窗、确认弹窗和破坏性操作 | `./JobsSwiftUIBaseConfigDemo/Demos/AlertDialogDemoView.swift` |
-| `Sheet / Popover / FullScreenCover` | 模态页面、浮层和全屏展示 | `./JobsSwiftUIBaseConfigDemo/Demos/PresentationDemoView.swift` |
-| `ScrollView / LazyVGrid / Grid` | 滚动容器、自适应网格和新式 `Grid` | `./JobsSwiftUIBaseConfigDemo/Demos/LayoutDemoView.swift` |
-| `TabView 分页` | 分页 `TabView` 和索引切换 | `./JobsSwiftUIBaseConfigDemo/Demos/TabPageDemoView.swift` |
-| `DisclosureGroup / OutlineGroup` | 折叠分组和树形结构 | `./JobsSwiftUIBaseConfigDemo/Demos/DisclosureOutlineDemoView.swift` |
-| `AsyncImage / Link / ShareLink` | 远程图片、外链打开和系统分享 | `./JobsSwiftUIBaseConfigDemo/Demos/AsyncLinkShareDemoView.swift` |
-| `Animation / Transition` | 状态驱动动画、转场和显隐 | `./JobsSwiftUIBaseConfigDemo/Demos/AnimationDemoView.swift` |
-| `Timer 定时器` | 非 UI 控件：`Timer.publish`、`autoconnect` 和 `onReceive` | `./JobsSwiftUIBaseConfigDemo/Demos/TimerDemoView.swift` |
+| `Text / Label / Image` | 文本、`Label`、SF Symbols 与基础图片展示 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/TextImageDemoView.swift` |
+| `Button / Menu / ControlGroup` | 按钮样式、菜单、按钮组和角色按钮 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/ButtonMenuDemoView.swift` |
+| `TextField / SecureField / TextEditor` | 单行输入、密码输入、多行文本和键盘焦点 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/InputFieldsDemoView.swift` |
+| `Toggle / Slider / Stepper` | 开关、滑杆、步进器等数值交互 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/ControlValuesDemoView.swift` |
+| `Picker / DatePicker / ColorPicker` | 分段选择、滚轮选择、日期和颜色选择 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/PickersDemoView.swift` |
+| `ProgressView / Gauge` | 进度条、加载指示器、线性 Gauge 和自定义圆形 Gauge | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/ProgressGaugeDemoView.swift` |
+| `List / Form / Section` | 列表、表单、分组和只读信息行 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/ListFormDemoView.swift` |
+| `NavigationStack / Toolbar` | 导航推出、工具栏按钮和层级页面 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/NavigationDemoView.swift` |
+| `Directional Push VC` | 从上、下、左、右四个方向按百分比 Push 页面 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/DirectionalPushDemoView.swift` |
+| `Alert / ConfirmationDialog` | 系统弹窗、确认弹窗和破坏性操作 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/AlertDialogDemoView.swift` |
+| `Sheet / Popover / FullScreenCover` | 模态页面、浮层和全屏展示 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/PresentationDemoView.swift` |
+| `ScrollView / LazyVGrid / Grid` | 滚动容器、自适应网格和新式 `Grid` | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/LayoutDemoView.swift` |
+| `TabView 分页` | 分页 `TabView` 和索引切换 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/TabPageDemoView.swift` |
+| `DisclosureGroup / OutlineGroup` | 折叠分组和树形结构 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/DisclosureOutlineDemoView.swift` |
+| `AsyncImage / Link / ShareLink` | 远程图片、外链打开和系统分享 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/AsyncLinkShareDemoView.swift` |
+| `Animation / Transition` | 状态驱动动画、转场和显隐 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/AnimationDemoView.swift` |
+| `Timer 定时器` | 非 UI 控件：`Timer.publish`、`autoconnect` 和 `onReceive` | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/TimerDemoView.swift` |
 | `FMDB 本地数据库` | 使用 FMDB 执行参数化 SQLite 增删改查 | [FMDBDemoStore.swift](./JobsSwiftUIBaseConfigDemo/Persistence/FMDBDemoStore/FMDBDemoStore.swift) |
 | `Realm 本地数据库` | 使用 Realm 对象查询、写事务和本地文件 | [RealmDemoStore.swift](./JobsSwiftUIBaseConfigDemo/Persistence/RealmDemoStore/RealmDemoStore.swift) |
-| `Core Data 本地数据库` | 真实模型、SQLite 增删改查、错误重试与持久恢复 | [CoreDataDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/CoreDataDemoView.swift) |
-| `SwiftUI Debug 调试面板` | Debug 圆形悬浮按钮、环境选择、顺序动作、真实 `GET /get` 与失败回退 | `./JobsSwiftUIBaseConfigDemo/Demos/JobsSwiftUIDebugPanelDemoView.swift` |
+| `Core Data 本地数据库` | 真实模型、SQLite 增删改查、错误重试与持久恢复 | [CoreDataDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/CoreDataDemoView.swift) |
+| `SwiftUI Debug 调试面板` | Debug 圆形悬浮按钮、环境选择、顺序动作、真实 `GET /get` 与失败回退 | `./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/JobsSwiftUIDebugPanelDemoView.swift` |
 
 ## <span id="jobs-toc-heading-6" data-jobs-toc="v2">五、重点实现 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -320,23 +326,30 @@ Demo 进入或重新请求时真实访问当前环境 `GET /get`，超时 3 秒�
 - `Podfile.deps` 声明 `JobsSwiftUIBaseConfigDemo` target、`JobsSwiftUICodeGraphHook` 脚本锚点及仅 Debug 生效的 `JobsSwiftUIDebugPanel` 本地 Pod。
 - `JobsSwiftUIDebugPanel` 的菜单、环境页、自定义页面全部使用 SwiftUI，只用原生窗口桥接实现浮层；Release 的 import、AppDelegate、根视图修饰符和 Demo 入口均通过条件编译移除。
 - `JobsSwiftUICodeGraphHook` 只用于让 CocoaPods 完整走 install 生命周期，不在 SwiftUI Demo 业务代码中 `import`。
-- `ScriptsByPods/【MacOS】codegraph_init.command` 在依赖完成集成后由 `post_integrate` 前台调用，经确认生成或更新 `.codegraph/codegraph.db`。
-- `ScriptsByPods/【MacOS】codegraph_export_md.command` 从数据库导出 `.codegraph/codegraph.md/`。
+- `Scripts/ScriptsByPods/【MacOS】codegraph_init.command` 在依赖完成集成后由 `post_integrate` 前台调用，经确认生成或更新 `.codegraph/codegraph.db`。
+- `Scripts/ScriptsByPods/【MacOS】codegraph_export_md.command` 从数据库导出 `.codegraph/codegraph.md/`。
 
 ### <span id="jobs-toc-heading-16" data-jobs-toc="v2">6.2、安装与构建自动挂载脚本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+[工程脚本总览](./Scripts/README.md)集中列出 CocoaPods、开发工具和 [AI Skills 安装入口](./Scripts/ScriptsByAI.command/README.md)。普通 `pod install` 完成集成后，`post_integrate` 同步调用一次 `Scripts/ScriptsByAI.command/ScriptsByAI.command --yes`。它在本工程安装选定的 Skills，输出随安装终端显示。`pod update`、基础模式和 `JOBS_SKIP_AI_SKILLS=1` 跳过这一步。缺少入口、依赖或安装失败时会给出提示，已有的 CocoaPods 集成结果继续保留。
+
 | 入口 | 挂载与行为 | 产物、依赖与失败边界 |
 | --- | --- | --- |
-| [网络适配包](<./ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>) | Podfile 顶部、选源前同步执行；仅真实 `pod install` / `pod update` 查询 Git tag，优先验证显式代理或复用原链路，必要时并发测试系统已启用的 HTTPS / HTTP / SOCKS 代理 | 复用 Ruby、Git 与 `scutil`；只修改当前进程环境及子进程继承值，退出时恢复，不写全局代理、Git 配置或 shell profile；摘要在安装终端，所有链路失败时告警并继续原流程 |
+| [网络适配包](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>) | Podfile 顶部、选源前同步执行；仅真实 `pod install` / `pod update` 查询 Git tag，优先验证显式代理或复用原链路，必要时并发测试系统已启用的 HTTPS / HTTP / SOCKS 代理 | 复用 Ruby、Git 与 `scutil`；只修改当前进程环境及子进程继承值，退出时恢复，不写全局代理、Git 配置或 shell profile；摘要在安装终端，所有链路失败时告警并继续原流程 |
 | 同包 `jobs_cocoapods_download_fallback.rb` | 仅安装 / 更新时注册；原 Git 下载因网络失败时，对已核验 `AMPopTip 4.12.0` 尝试同一固定提交的官方归档 | 不变更 Pod 声明、版本、校验和或锁对象；其它版本 / 仓库、分支、认证错误不回退；兼容基线 CocoaPods `1.17.0` / downloader `2.1`，未知 API 告警跳过；本工程当前不依赖 AMPopTip |
-| [公共源选择包](<./ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md>) | Podfile 在 `source` 声明前同步测试官方 CDN 与 Git Specs；优先使用锁文件里的公开 Pod 样本，无样本时用内置公开规格 | 复用 zsh、curl、Git；保留私有源与锁定版本，不主动重写磁盘锁文件；双源失败时尝试原有效 Git 缓存或回用 CDN，交回 CocoaPods；脚本缺失 / 异常告警回用 CDN |
-| `./ScriptsByPods/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command` | 成功集成后在 `post_integrate` 用 `/bin/zsh` 前台调用，明确传入工程根目录并继承当前键盘输入；工程锁控制并发 | 展示自述并确认后体检、经选择补齐工具链、生成 / 刷新 `.codegraph/codegraph.db` 并导出 `.codegraph/codegraph.md/`；等待结束显示真实结果，`JOBS_SKIP_CODEGRAPH=1` 跳过，失败告警但不改变 CocoaPods 已完成的安装结果 |
+| [公共源选择包](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md>) | Podfile 在 `source` 声明前同步测试官方 CDN 与 Git Specs；优先使用锁文件里的公开 Pod 样本，无样本时用内置公开规格 | 复用 zsh、curl、Git；保留私有源与锁定版本，不主动重写磁盘锁文件；双源失败时尝试原有效 Git 缓存或回用 CDN，交回 CocoaPods；脚本缺失 / 异常告警回用 CDN |
+| [恢复 Xcode PIF 构建会话](<./Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) | `pod install` 在 `post_integrate` 先同步执行 `--pod-install-hook` | 遇到活动构建时最多等待 30 秒。空闲后同步回收当前用户在所选 Xcode 中的空闲 GUI 构建服务，并用 `xcodebuild -list` 验证工作区。等待超时或恢复失败时安装返回非零，诊断写入系统临时目录 |
+| `./Scripts/ScriptsByPods/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command` | 成功集成后在 `post_integrate` 用 `/bin/zsh` 前台调用，明确传入工程根目录并继承当前键盘输入；工程锁控制并发 | 展示自述并确认后体检、经选择补齐工具链、生成 / 刷新 `.codegraph/codegraph.db` 并导出 `.codegraph/codegraph.md/`；等待结束显示真实结果，`JOBS_SKIP_CODEGRAPH=1` 跳过，失败告警但不改变 CocoaPods 已完成的安装结果 |
+
+终端、Finder 右键 Pod Install 和 Xcode Behaviors 共用 Podfile 收尾。工作区集成完成后自动解锁，无须再次确认。纯净模式、跳过可选任务及无交互终端都照常执行。遇到活动构建时最多等待 30 秒，空闲后自动继续。等待超时或恢复失败时，安装返回非零并显示诊断。
 
 上述网络逻辑放在 Podfile 中，终端以及将来调用该 Podfile 的手动安装入口都会生效，无须为每个入口另配代理。查询命令不发送网络探测；Specs 可达不代表所有源码地址可达。缺少可用代理且 Git / 官方归档均受限时，安装仍可能失败。`--no-repo-update` 不关闭前置探测，也不保证完全离线；`--deployment` 保留原有严格锁文件校验。
 
 CodeGraph 收尾与终端共用输入，先显示内置自述并等待回车，具体工具安装 / 升级和地图更新按脚本提示选择；`CODEGRAPH_AUTO_INIT`、`JOBS_POD_INSTALL_HOOK` 和 `JOBS_SKIP_README` 不能代替用户确认。完整体检包括系统 Shell / curl / Git / CLT、Brew 版本 / 配置 / doctor、Node.js 实际执行与 npm 配置、SQLite、CLI 子命令及隔离样例建图，再检查目标状态 JSON 的工程路径和完整性。Homebrew 没有该官方 [**CodeGraph**](https://github.com/colbymchenry/codegraph) 对应 formula；缺失或损坏的 Node/npm 经确认后优先通过 [**Homebrew**](https://brew.sh/) 的 `node@24` 补齐，CLI 使用官方 npm 包 `@colbymchenry/codegraph` 安装到用户独立前缀，安装前展示来源。已有健康工具复用，旧索引按实际能力与完整性检查决定更新或确认重建，不能把不完整状态当成功。重复任务由 `.codegraph/.jobs-update.lock` 工程锁处理。
 
-CodeGraph 状态 JSON 在终端按字段分行并以两个空格缩进，原始 JSON 保留于系统临时目录的 `codegraph_init.<工程摘要>.log`。目标索引完整且通过校验时，`index.filesWithParseErrors` 大于零会显示解析告警，之后仍可按提示选择导出。索引未完成、仍有待处理变更或状态校验失败时，本次地图流程报错并停止导出。详见[CodeGraph 初始化说明](./ScriptsByPods/【MacOS】codegraph_init.command/README.md)。
+Homebrew 尚未安装时，安装位置页按 `←` 返回安装确认页，安装确认页按 `←` 返回自述。 复用已有 Homebrew 时，首次软件源更新选择也可以返回自述。已发现旧索引需要全量重建时，可在精确 `YES` 提示按 `←` 返回地图更新选择。已经尝试增量同步后出现的失败确认沿用恢复流程。
+
+CodeGraph 状态 JSON 在终端按字段分行并以两个空格缩进，原始 JSON 保留于系统临时目录的 `codegraph_init.<工程摘要>.log`。目标索引完整且通过校验时，`index.filesWithParseErrors` 大于零会显示解析告警，之后仍可按提示选择导出。索引未完成、仍有待处理变更或状态校验失败时，本次地图流程报错并停止导出。详见[CodeGraph 初始化说明](./Scripts/ScriptsByPods/【MacOS】codegraph_init.command/README.md)。
 
 | `JOBS_POD_INSTALL_INTERACTION` | 收尾行为 |
 | --- | --- |
@@ -344,11 +357,11 @@ CodeGraph 状态 JSON 在终端按字段分行并以两个空格缩进，原始 
 | `check-only` | 只读体检，不安装、不建图或导出；兼容 `JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY=1` |
 | `skip` | 跳过 CodeGraph 辅助任务 |
 
-`JOBS_POD_INSTALL_PURE=1` 或 `JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1` 同样跳过辅助任务。显式 `JOBS_POD_INSTALL_OFFLINE=1` 或 `CODEGRAPH_ALLOW_INSTALL=0` 禁止工具安装，已有健康工具仍可在确认后更新本地地图。此工程保留原有 CodeGraph 挂载，不为功能表对齐额外挂入 OC / UIKit 的依赖报告或 PIF 脚本。
+`JOBS_POD_INSTALL_PURE=1` 或 `JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1` 同样跳过 CodeGraph。显式 `JOBS_POD_INSTALL_OFFLINE=1` 或 `CODEGRAPH_ALLOW_INSTALL=0` 禁止工具安装，已有健康工具仍可在确认后更新本地地图。
 
 日常命令保持 `pod install`。`JOBS_POD_NETWORK_ADAPT=0` 关闭代理适配，`JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0` 关闭白名单归档回退；`JOBS_SPECS_SOURCE=auto` 默认实测，也可设为 `cdn` / `git` 固定来源并继续报告测试结果。Git 单轮默认超时 `6` 秒，Specs 每条候选默认 `8` 秒，具体配置见两个包的 README。
 
-迁移工程需同时保留本工程 Podfile、两个完整脚本包及锁文件；不引用兄弟工程绝对路径，不需要迁移临时日志。独立 `.command` 只读诊断入口先展示自述并等待回车，不触发安装。当前接入通过隔离网络、真实下载器夹具和完整 Podfile 只读解析验证，未执行真实 `pod install` 或构建。
+迁移工程需同时保留本工程 Podfile、上述工程内脚本包及锁文件；不引用兄弟工程绝对路径，不需要迁移临时日志。独立 `.command` 只读诊断入口先展示自述并等待回车，不触发安装。当前接入通过隔离网络、真实下载器夹具和完整 Podfile 只读解析验证，未执行真实 `pod install` 或构建。
 
 ```mermaid
 flowchart TD
@@ -362,7 +375,8 @@ flowchart TD
     E --> F["Local Hook Pod"]
     F --> G["post_install: patch build settings"]
     G --> H["post_integrate"]
-    H --> M{"辅助模式与终端"}
+    H --> PIF["自动解锁并验证 PIF"]
+    PIF --> M{"辅助模式与终端"}
     M -->|interactive 且有终端| I["确认并前台执行 CodeGraph"]
     M -->|check-only| Q["只读体检"]
     M -->|skip 或无终端| X["跳过辅助写任务"]
@@ -372,7 +386,7 @@ flowchart TD
 
 #### 6.2.1、<span id="build-ipa-retention">真机 Run 构建后的 IPA 留存</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-主 App 的唯一 `Save Build IPA` 位于 [Build Phases](./JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 最后，在 `[CP] Copy Pods Resources` 后调用 [IPA 留存脚本](./ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command)；完整说明见[脚本 README](./ScriptsByDevTools/save_device_ipa_after_build.command/README.md)。这是主 App 构建阶段，真机 Run 触发构建后即可留存，不需要等 App 退出；它发生在 Scheme 后置动作和可能的测试之前，不能作为整个 Scheme 成功判据。
+主 App 的唯一 `Save Build IPA` 位于 [Build Phases](./JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 最后，在 `[CP] Copy Pods Resources` 后调用 [IPA 留存脚本](./Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command)；完整说明见[脚本 README](./Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md)。这是主 App 构建阶段，真机 Run 触发构建后即可留存，不需要等 App 退出；它发生在 Scheme 后置动作和可能的测试之前，不能作为整个 Scheme 成功判据。
 
 | 构建平台 | 项目根目录产物 | 使用边界 |
 | --- | --- | --- |
@@ -383,29 +397,29 @@ flowchart TD
 
 打包成功后清空 `./build/` 全部内容，包括隐藏文件、子目录及另一平台的 IPA，再写入本次唯一包；`build/` 只用于一次性产物，源码、原 App 和 DerivedData 必须放在外面。脚本拒绝清理符号链接 build 或含当前构建路径的 build。`clean`、非 iOS、Tests / Widget 不独立输出，测试若触发主 App 重建则按主 App 阶段更新。
 
-Xcode 通过明确的 `XCODE_VERSION_ACTUAL` 和 `TARGET_BUILD_DIR` 识别构建上下文并自动执行；独立终端运行先展示自述并回车，再精确输入 `YES` 授权清理，仍需有效构建环境变量。无 TTY 且无 Xcode 构建上下文时拒绝写入。旧 `./ScriptsByDevTools/save_device_ipa_after_build.sh` 仅保留转发兼容，不重复挂载。日志在 Xcode 输出与系统临时目录中的 `save_device_ipa_after_build.log` 同时可见。
+Xcode 通过明确的 `XCODE_VERSION_ACTUAL` 和 `TARGET_BUILD_DIR` 识别构建上下文并自动执行；独立终端运行先展示自述并回车，再精确输入 `YES` 授权清理，仍需有效构建环境变量。无 TTY 且无 Xcode 构建上下文时拒绝写入。旧 `./Scripts/ScriptsByDevTools/save_device_ipa_after_build.sh` 仅保留转发兼容，不重复挂载。日志在 Xcode 输出与系统临时目录中的 `save_device_ipa_after_build.log` 同时可见。
 
 已用临时 App、假签名器与系统压缩工具验证打包及失败保护分支，并核对唯一阶段的位置、输入与输出；未执行真实工程构建、开发者证书签名或真机安装。
 
 #### <span id="jobs-toc-heading-18" data-jobs-toc="v2">6.2.2、Xcode 手动运行 Pod Install <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-[当前工程通用入口](<./ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>)随本工程保存在 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/`，与其它安装辅助脚本一起复制即可。在 `Xcode → Behaviors → 🫘当前工程 · Pod Install` 手动调用；所有工程使用相同实现与同一菜单名称，不为工程增加专属菜单项。该入口只作手动动作和文件展示，不加入 App target、Podfile 钩子、Build Phase 或 Scheme 自动流程。
+[当前工程通用入口](<./Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>)随本工程保存在 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/`，与其它安装辅助脚本一起复制即可。在 `Xcode → Behaviors → 🫘当前工程 · Pod Install` 手动调用；所有工程使用相同实现与同一菜单名称，不为工程增加专属菜单项。该入口只作手动动作和文件展示，不加入 App target、Podfile 钩子、Build Phase 或 Scheme 自动流程。
 
-脚本优先读取本次 Xcode 工作区 / 工程路径，在当前工程与仓库边界内定位最近的 `Podfile`；没有上下文、没有 Podfile、生成依赖工程或明确非 iOS 声明时停止，不按历史工程猜测。终端显示精确工程与 Podfile 路径，**直接空回车：基础安装；精确输入大写 `YES` 后回车：完整流程**。其它输入、Ctrl+C 或输入结束（EOF）均取消；选择从真实终端的 `/dev/tty` 读取，确认前不运行 `pod` 或写安装日志。基础模式只运行 `pod install`，不先运行 `pod --version`，跳过附加网络 / 选源探测、源码归档回退和 CodeGraph 等可选辅助任务；正常依赖声明、`post_install` 内联工程配置和工程集成仍由 Podfile 执行，不代表无钩子或离线安装。完整模式保留原有 `pod --version` 检查与安装流程，辅助任务继续按目标 Podfile 的配置、既有环境开关及各自确认执行；`YES` 不代替子脚本的危险操作确认。
+脚本优先读取本次 Xcode 工作区 / 工程路径，在当前工程与仓库边界内定位最近的 `Podfile`；没有上下文、没有 Podfile、生成依赖工程或明确非 iOS 声明时停止，不按历史工程猜测。终端显示精确工程与 Podfile 路径，**直接回车启动基础安装，精确输入大写 `YES` 后回车启动完整流程。两种模式均会自动解锁 PIF。**其它输入、Ctrl+C 或输入结束（EOF）均取消；选择从真实终端的 `/dev/tty` 读取，确认前不运行 `pod` 或写安装日志。基础模式只运行 `pod install`，不先运行 `pod --version`，跳过附加网络 / 选源探测、源码归档回退和 CodeGraph 等可选辅助任务；正常依赖声明、`post_install` 内联工程配置和工程集成仍由 Podfile 执行，不代表无钩子或离线安装。完整模式保留原有 `pod --version` 检查与安装流程，辅助任务继续按目标 Podfile 的配置、既有环境开关及各自确认执行；`YES` 不代替子脚本的危险操作确认。
 
 两种模式均可能下载依赖、更新 `Pods/`、`Podfile.lock` 和工作空间，保留完整输出与真实退出码。基础模式只为本次 `pod install` 子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0` 和 `JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`；完整模式不注入这四项，不强制覆盖用户已有的禁用设置。入口不修改全局或父终端环境；确认后在系统临时目录建立独立 `jobs-xcode-pod-install.log.*`，多个工程互不覆盖。Xcode 成功打开终端仅代表入口已启动。
 
-Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记为工程相对路径 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`。Xcode 从当前工作区所在目录定位本地入口；本组四工程的工作区均在工程根目录，切换工程、移动或改名工程后继续使用同一菜单，无需重选绝对路径。换电脑首次仍需登记这项用户级 Behavior，设置不会随工程自动携带；手工使用 `Choose Script…` 可能改写为绝对路径，需保留上述相对值。终端可显式传入 `--xcode-path`，加 `--check` 只读核对定位，不运行 `pod`、不写日志或工程文件；完整配置与参数见包内说明。
+Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记为工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`。Xcode 从当前工作区所在目录定位本地入口；本组四工程的工作区均在工程根目录，切换工程、移动或改名工程后继续使用同一菜单，无需重选绝对路径。换电脑首次仍需登记这项用户级 Behavior，设置不会随工程自动携带；手工使用 `Choose Script…` 可能改写为绝对路径，需保留上述相对值。终端可显式传入 `--xcode-path`，加 `--check` 只读核对定位，不运行 `pod`、不写日志或工程文件；完整配置与参数见包内说明。
 
 **Pod Update 对应入口**
 
-[当前工程 Pod Update](<./ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>)与 Pod Install 并列保存在 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/`，内含自包含脚本及 README，随工程整体复制。空回车仅执行基础 `pod update`，精确输入大写 `YES` 才检查 `pod --version` 并走目标 Podfile 对 update 的现有完整流程；其它输入、EOF 或 Ctrl+C 取消。它不指定 Pod 名称，会按 Podfile 允许范围重新解析全部依赖，可能更新 `Pods/`、`Podfile.lock` 和工作空间。
+[当前工程 Pod Update](<./Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>)与 Pod Install 并列保存在 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/`，内含自包含脚本及 README，随工程整体复制。空回车仅执行基础 `pod update`，精确输入大写 `YES` 才检查 `pod --version` 并走目标 Podfile 对 update 的现有完整流程；其它输入、EOF 或 Ctrl+C 取消。它不指定 Pod 名称，会按 Podfile 允许范围重新解析全部依赖，可能更新 `Pods/`、`Podfile.lock` 和工作空间。
 
 基础更新复用上述四个进程级跳过开关，保留必要依赖声明与工程配置；完整更新保留已有环境开关、实际 update 钩子及子脚本确认，不强制触发仅限 install 的前置任务。入口不加入 App target、Podfile 钩子或构建动作；独立日志为系统临时目录的 `jobs-xcode-pod-update.log.*`，保留真实退出码。可用 `--check --xcode-path` 只读定位。
 
 手动安装、更新和挂载辅助脚本的实际输入提示在交互终端整段红色加粗，读入前立即复位。Xcode 启动器捕获子进程日志时，已启用的辅助提示直接显示在当前终端，日志仍按纯文本写入。非 TTY、`NO_COLOR`、`TERM=dumb` 等环境沿用纯文本展示。
 
-本机已在 `Xcode → Behaviors → 🫘当前工程 · Pod Update` 接入更新入口，与现有 Pod Install 行为并列；`Run` 使用工程相对路径 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。更新脚本与工程展示引用随工程提供，用户级 Behaviors 不会由工程自动部署，换电脑首次仍需登记；完整登记和终端用法见包内 README。
+本机已在 `Xcode → Behaviors → 🫘当前工程 · Pod Update` 接入更新入口，与现有 Pod Install 行为并列；`Run` 使用工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。更新脚本与工程展示引用随工程提供，用户级 Behaviors 不会由工程自动部署，换电脑首次仍需登记；完整登记和终端用法见包内 README。
 
 ### <span id="jobs-toc-heading-19" data-jobs-toc="v2">6.3、脚本日志 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -475,11 +489,11 @@ pod install
 - `./Podfile.lock`
 - `./.codegraph/`
 
-`Pods/` 是 CocoaPods 生成物，不修改其中源码；业务调试源码维护在 `./JobsByPods/JobsSwiftUIDebugPanel@Pods/`，脚本锚点维护在 `./ScriptsByPods/JobsSwiftUICodeGraphHook/`。仅安装和编译验证、不刷新索引时使用 `JOBS_SKIP_CODEGRAPH=1 pod install --no-repo-update`。
+`Pods/` 是 CocoaPods 生成物，不修改其中源码；业务调试源码维护在 `./JobsByPods/JobsSwiftUIDebugPanel@Pods/`，脚本锚点维护在 `./Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook/`。仅安装和编译验证、不刷新索引时使用 `JOBS_SKIP_CODEGRAPH=1 pod install --no-repo-update`。
 
 ### <span id="jobs-toc-heading-25" data-jobs-toc="v2">7.4、自动输出构建产物 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-主 App 最后一个 Build Phase `Save Build IPA` 调用 [save_device_ipa_after_build.sh](./ScriptsByDevTools/save_device_ipa_after_build.sh)，每次 iOS App 构建都会执行，Xcode 内无须手动确认。按设备平台保存以下产物：
+主 App 最后一个 Build Phase `Save Build IPA` 调用 [save_device_ipa_after_build.sh](./Scripts/ScriptsByDevTools/save_device_ipa_after_build.sh)，每次 iOS App 构建都会执行，Xcode 内无须手动确认。按设备平台保存以下产物：
 
 | 构建平台 | 本次唯一产物 |
 | --- | --- |
@@ -620,7 +634,7 @@ flowchart LR
     G --> H["JobsByPods/JobsSwiftUIDebugPanel@Pods"]
     H --> I["JobsSwiftUIDebugNetworkEnvironment.swift"]
     E --> X[["Debug URLSession /get：外部 HTTP 边界"]]
-    J["ScriptsByPods/JobsSwiftUICodeGraphHook"] -. "只负责安装生命周期" .-> A
+    J["Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook"] -. "只负责安装生命周期" .-> A
 ```
 
 ```mermaid
@@ -737,7 +751,7 @@ PY_STATS
 
 | 依赖名 | 锁定版本 / 声明 | 来源 | 地址 / 本地位置 | 许可证 | 关系 | 用途模块 | 使用证据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| JobsSwiftUICodeGraphHook | 1.0.0 | 本仓自维护 path | `./ScriptsByPods/JobsSwiftUICodeGraphHook` | MIT（podspec 声明） | 直接 | CodeGraph hook anchor for JobsSwiftUIBaseConfigDemo. | 安装生命周期锚点；App 不 import |
+| JobsSwiftUICodeGraphHook | 1.0.0 | 本仓自维护 path | `./Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook` | MIT（podspec 声明） | 直接 | CodeGraph hook anchor for JobsSwiftUIBaseConfigDemo. | 安装生命周期锚点；App 不 import |
 | JobsSwiftUIDebugPanel | 1.0.0 | 本仓自维护 path | `./JobsByPods/JobsSwiftUIDebugPanel@Pods` | MIT（podspec 声明） | 直接 | Debug-only scene-aware SwiftUI tools and URL environments. | import `JobsSwiftUIDebugPanel`（`JobsSwiftUIBaseConfigDemo/DemoFeature.swift`） |
 | JobsSwiftUISideDrawer | 1.0.0 | 本仓自维护 path | `./JobsByPods/JobsSwiftUISideDrawer@Pods` | MIT | 直接 | 侧滑容器与手势 | `DemoHomeView.swift` |
 | JobsSwiftUISearcher | 1.0.0 | 本仓自维护 path | `./JobsByPods/JobsSwiftUISearcher@Pods` | MIT | 直接 | 独立搜索界面 | `DemoSearchView/DemoSearchView.swift` |

@@ -32,7 +32,7 @@
 | [App 入口](../../JobsSwiftUIBaseConfigDemo/JobsSwiftUIBaseConfigDemoApp.swift) | WindowGroup、Debug AppDelegate 适配与根视图 Hook |
 | [AppDelegate](../../JobsSwiftUIBaseConfigDemo/JobsSwiftUIDebugAppDelegate.swift) | 启动配置环境与顺序动作 |
 | [网络环境](../../JobsSwiftUIBaseConfigDemo/JobsSwiftUIDebugNetworkEnvironment.swift) | 宿主网络配置与环境回调连接 |
-| [Demo](../../JobsSwiftUIBaseConfigDemo/Demos/JobsSwiftUIDebugPanelDemoView.swift) | 当前环境、真实 GET 请求、失败回退和重试 |
+| [Demo](../../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/JobsSwiftUIDebugPanelDemoView.swift) | 当前环境、真实 GET 请求、失败回退和重试 |
 | [Pod README](../../JobsByPods/JobsSwiftUIDebugPanel@Pods/README.md) | 完整公开接口、内部职责与资源说明 |
 | [功能实验室](../../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift) | 业务导航路径、侧滑菜单和独立搜索入口 |
 | [Podfile.deps](../../Podfile.deps) | 主工程本地依赖和 Debug 专用调试 Pod |

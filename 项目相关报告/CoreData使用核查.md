@@ -65,9 +65,9 @@
 | 入口 | Demo 列表注册 `DemoFeature.coreData`，目的页为 `CoreDataDemoView`，沿用原导航和最近记录接线 | [DemoFeature.swift](../JobsSwiftUIBaseConfigDemo/DemoFeature.swift) 的 `.coreData` 与 `destination` |
 | 模型 | `DemoNote` 包含 `id: UUID`、`title: String`、`createdAt: Date`、`isComplete: Bool`；`id` 唯一，完成态默认 `false` | [模型 contents](../JobsSwiftUIBaseConfigDemo/Resources/JobsSwiftUIBaseConfigDemo.xcdatamodeld/JobsSwiftUIBaseConfigDemo.xcdatamodel/contents) |
 | 实际存储 | 默认空，不自动写示例数据；文件为 `NSPersistentContainer.defaultDirectoryURL()` 下的 `CoreDataDemo/JobsSwiftUIBaseConfigDemo.sqlite`，重启继续读取；不请求远端 API | [CoreDataDemoStore.swift](../JobsSwiftUIBaseConfigDemo/Persistence/CoreDataDemoStore.swift) 的 `init`、`reload` 与 `prepareIfNeeded` |
-| CRUD | 输入标题新增、重命名、切换完成、单条删除、重新加载；清空前二次确认。空白标题不保存，操作失败回滚并呈现错误，支持重试 | [存储层](../JobsSwiftUIBaseConfigDemo/Persistence/CoreDataDemoStore.swift) 的 `add`、`rename`、`toggle`、`delete`、`deleteAll`、`validatedTitle` 与 `perform`；[演示页](../JobsSwiftUIBaseConfigDemo/Demos/CoreDataDemoView.swift) |
+| CRUD | 输入标题新增、重命名、切换完成、单条删除、重新加载；清空前二次确认。空白标题不保存，操作失败回滚并呈现错误，支持重试 | [存储层](../JobsSwiftUIBaseConfigDemo/Persistence/CoreDataDemoStore.swift) 的 `add`、`rename`、`toggle`、`delete`、`deleteAll`、`validatedTitle` 与 `perform`；[演示页](../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/CoreDataDemoView.swift) |
 | 生命周期 | 存储由主队列串行访问；每次成功写操作立即保存再读取列表，不依赖退后台保存；页面重新加载使用已准备的容器 | [存储层](../JobsSwiftUIBaseConfigDemo/Persistence/CoreDataDemoStore.swift) 的 `@MainActor`、`prepareIfNeeded` 与 `perform` |
-| 列表与空态 | 记录按创建时间倒序；初始空列表提供图标、说明及重载入口；列表显示独立值模型 | [CoreDataDemoRecord.swift](../JobsSwiftUIBaseConfigDemo/Persistence/CoreDataDemoRecord.swift)、[CoreDataDemoView.swift](../JobsSwiftUIBaseConfigDemo/Demos/CoreDataDemoView.swift) |
+| 列表与空态 | 记录按创建时间倒序；初始空列表提供图标、说明及重载入口；列表显示独立值模型 | [CoreDataDemoRecord.swift](../JobsSwiftUIBaseConfigDemo/Persistence/CoreDataDemoRecord.swift)、[CoreDataDemoView.swift](../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/CoreDataDemoView.swift) |
 | 语言与主题 | 沿用全局设置，不增加页内私有开关；简繁藏英日法西德俄韩十语文案，白天／黑夜／跟随系统 | [AppText.json](../JobsSwiftUIBaseConfigDemo/Resources/AppText.json)、[AppPreferences.swift](../JobsSwiftUIBaseConfigDemo/AppPreferences.swift) |
 
 操作时先输入标题并新增，再对记录执行重命名、完成切换或删除；重新加载读回已保存结果，清空后回到完整空态。存储层增删改查与跨进程恢复已有真实测试；界面按钮完整操作、清空取消／确认仍待验证，不能由存储测试替代。

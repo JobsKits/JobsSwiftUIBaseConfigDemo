@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年11月25日，星期三.
 //
 
-import FMDB
 import Foundation
+import FMDB  // 数据库访问封装
 
 @MainActor
 struct FMDBDemoStore: LocalDatabaseDemoStore {

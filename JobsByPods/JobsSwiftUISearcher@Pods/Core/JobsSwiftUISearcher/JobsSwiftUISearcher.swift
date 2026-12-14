@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年11月24日，星期二.
 //
 
-import Foundation
 import SwiftUI
+import Foundation
 
 /// Hosts supply the result data, labels and selection action.
 public struct JobsSwiftUISearcher<Result: Identifiable, ResultRow: View>: View {

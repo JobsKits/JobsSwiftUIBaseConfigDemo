@@ -124,3 +124,13 @@ tmp/
 
 # Graphify generated output files; can be regenerated locally.
 graphify-out/
+
+# ScriptsByAI — 本机项目级 Codex Skills
+/skills-lock.json
+/.agents/.jobs-skills-sync.lock
+/.agents/skills/jobs-github-actions/
+/.agents/skills/jobs-git-repository/
+/.agents/skills/jobs-markdown-docs/
+/.agents/skills/jobs-macos-shell/
+/.agents/skills/jobs-swift/
+/.agents/skills/jobs-podspec/

@@ -13,7 +13,6 @@ struct WorldClockView: View {
     @StateObject private var clock = JobsSwiftUIClock()
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.locale) private var locale
-    @Environment(\.colorScheme) private var colorScheme
     @State private var visible = false
 
     var body: some View {
@@ -56,6 +55,15 @@ struct WorldClockView: View {
         }
         .navigationTitle(AppText.text("世界时钟"))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text(AppText.text("世界时钟"))
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("jobs.worldClock.title")
+            }
+        }
         .accessibilityIdentifier("jobs.worldClock.page")
         .onAppear {
             visible = true
@@ -71,22 +79,13 @@ struct WorldClockView: View {
     }
 
     private func currentClockCard(_ entry: WorldClockCatalog.Entry) -> some View {
-        let foreground = colorScheme == .dark
-            ? Color(red: 212 / 255, green: 1, blue: 241 / 255)
-            : Color(red: 0, green: 77 / 255, blue: 64 / 255)
-        let secondary = colorScheme == .dark
-            ? Color(red: 170 / 255, green: 219 / 255, blue: 201 / 255)
-            : Color(red: 21 / 255, green: 99 / 255, blue: 82 / 255)
-        let background = colorScheme == .dark
-            ? Color(red: 14 / 255, green: 61 / 255, blue: 51 / 255)
-            : Color(red: 137 / 255, green: 249 / 255, blue: 218 / 255)
         return VStack(alignment: .leading, spacing: 0) {
             Text(AppText.text("当前时区"))
                 .font(.title3)
                 .padding(.bottom, 4)
             Text("\(WorldClockText.city(at: clock.now, zone: entry.timeZone, locale: locale)) · \(entry.offsetLabel)\n\(entry.id)")
                 .font(.subheadline)
-                .foregroundStyle(secondary)
+                .foregroundStyle(AppPalette.onEmphasizedCardSecondary)
                 .textSelection(.enabled)
             Text(WorldClockText.time(at: clock.now, zone: entry.timeZone, twelveHour: preferences.worldClock12Hour))
                 .font(.system(.largeTitle, design: .monospaced, weight: .regular))
@@ -94,12 +93,15 @@ struct WorldClockView: View {
                 .padding(.bottom, 8)
             Text(WorldClockText.calendarDate(at: clock.now, zone: entry.timeZone, locale: locale))
                 .font(.subheadline)
-                .foregroundStyle(secondary)
+                .foregroundStyle(AppPalette.onEmphasizedCardSecondary)
         }
-        .foregroundStyle(foreground)
+        .foregroundStyle(AppPalette.onEmphasizedCard)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(20)
-        .background(background, in: RoundedRectangle(cornerRadius: 16))
+        .background(
+            AppPalette.emphasizedCard,
+            in: RoundedRectangle(cornerRadius: 16)
+        )
         .accessibilityElement(children: .combine)
     }
 

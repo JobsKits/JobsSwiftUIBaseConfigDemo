@@ -1,112 +1,270 @@
 PODS:
+  - AFNetworking (4.0.1):
+    - AFNetworking/NSURLSession (= 4.0.1)
+    - AFNetworking/Reachability (= 4.0.1)
+    - AFNetworking/Security (= 4.0.1)
+    - AFNetworking/Serialization (= 4.0.1)
+    - AFNetworking/UIKit (= 4.0.1)
+  - AFNetworking/NSURLSession (4.0.1):
+    - AFNetworking/Reachability
+    - AFNetworking/Security
+    - AFNetworking/Serialization
+  - AFNetworking/Reachability (4.0.1)
+  - AFNetworking/Security (4.0.1)
+  - AFNetworking/Serialization (4.0.1)
+  - AFNetworking/UIKit (4.0.1):
+    - AFNetworking/NSURLSession
+  - Alamofire (5.12.2)
+  - BMPlayer (1.3.2):
+    - BMPlayer/Full (= 1.3.2)
+  - BMPlayer/Core (1.3.2)
+  - BMPlayer/Full (1.3.2):
+    - BMPlayer/Core
+    - NVActivityIndicatorView (~> 4.7.0)
+    - SnapKit (~> 5.0.0)
   - FMDB (2.7.12):
     - FMDB/standard (= 2.7.12)
   - FMDB/Core (2.7.12)
   - FMDB/standard (2.7.12):
     - FMDB/Core
+  - GKNavigationBarSwift (1.7.3)
   - JobsAdvancedMessageList (0.0.1):
     - JobsListCellContextMenu
     - JobsListCellSwipeActions
   - JobsAdvancedMessageList/Stability (0.0.1):
     - JobsListCellContextMenu
     - JobsListCellSwipeActions
-  - JobsContactIndex (1.0.0)
-  - JobsContactIndex/Stability (1.0.0)
+  - JobsAvatarInitials (0.1.0)
+  - JobsAvatarInitials/Stability (0.1.0)
+  - JobsContactIndex (1.0.0):
+    - JobsAvatarInitials
+  - JobsContactIndex/Stability (1.0.0):
+    - JobsAvatarInitials
+  - JobsGetWindow (0.1.14)
   - JobsListCellContextMenu (0.0.1)
   - JobsListCellContextMenu/Stability (0.0.1)
   - JobsListCellSwipeActions (0.0.1)
   - JobsListCellSwipeActions/Stability (0.0.1)
+  - JobsMediaGrid (0.1.0):
+    - JobsPhotoSourceSheet
+    - JobsSwiftDSL
+    - SDWebImage
+  - JobsMediaGrid/Stability (0.1.0):
+    - JobsPhotoSourceSheet
+    - JobsSwiftDSL
+    - SDWebImage
   - JobsPhotoSourceSheet (0.0.1)
   - JobsPhotoSourceSheet/Stability (0.0.1)
   - JobsRustOCR (0.1.0):
     - JobsRustOCR/Support (= 0.1.0)
+  - JobsRustOCR/Stability (0.1.0)
   - JobsRustOCR/Support (0.1.0):
     - JobsRustOCR/Support/JobsRustOCRPrivate (= 0.1.0)
   - JobsRustOCR/Support/JobsRustOCRPrivate (0.1.0)
+  - JobsSwiftBaseDefines (0.1.6):
+    - JobsSwiftBlock
+    - JobsTextTools
+  - JobsSwiftBlock (0.1.0):
+    - Kingfisher
+    - Moya
+    - SnapKit
+    - YTKNetwork
+  - JobsSwiftDSL (0.1.0):
+    - AFNetworking
+    - BMPlayer
+    - GKNavigationBarSwift
+    - JobsGetWindow
+    - JobsSwiftBaseDefines
+    - JobsSwiftBlock
+    - JobsTextTools
+    - RxCocoa
+    - RxSwift
+    - SnapKit
+    - YTKNetwork
   - JobsSwiftUIAppDoor (1.0.0)
+  - JobsSwiftUIAppDoor/Stability (1.0.0)
   - JobsSwiftUIAvatarHistory (0.0.1):
+    - JobsPhotoSourceSheet
+  - JobsSwiftUIAvatarHistory/Stability (0.0.1):
     - JobsPhotoSourceSheet
   - JobsSwiftUICodeGraphHook (1.0.0)
   - JobsSwiftUIDebugPanel (1.0.0)
+  - JobsSwiftUIDebugPanel/Stability (1.0.0)
+  - JobsSwiftUIMediaGrid (0.1.0):
+    - JobsMediaGrid
+  - JobsSwiftUIMediaGrid/Stability (0.1.0):
+    - JobsMediaGrid
   - JobsSwiftUISearcher (1.0.0)
+  - JobsSwiftUISearcher/Stability (1.0.0)
   - JobsSwiftUISideDrawer (1.0.0)
+  - JobsSwiftUISideDrawer/Stability (1.0.0)
   - JobsSwiftUIVoicePlayback (0.0.1)
+  - JobsSwiftUIVoicePlayback/Stability (0.0.1)
+  - JobsTextTools (0.1.14)
+  - Kingfisher (8.16.0)
+  - Moya (15.0.0):
+    - Moya/Core (= 15.0.0)
+  - Moya/Core (15.0.0):
+    - Alamofire (~> 5.0)
+  - NVActivityIndicatorView (4.7.0):
+    - NVActivityIndicatorView/Presenter (= 4.7.0)
+  - NVActivityIndicatorView/Presenter (4.7.0)
   - Realm (20.0.6):
     - Realm/Headers (= 20.0.6)
   - Realm/Headers (20.0.6)
+  - RxCocoa (6.9.0):
+    - RxRelay (= 6.9.0)
+    - RxSwift (= 6.9.0)
+  - RxRelay (6.9.0):
+    - RxSwift (= 6.9.0)
+  - RxSwift (6.9.0)
+  - SDWebImage (5.21.7):
+    - SDWebImage/Core (= 5.21.7)
+  - SDWebImage/Core (5.21.7)
+  - SnapKit (5.0.1)
+  - YTKNetwork (3.0.6):
+    - AFNetworking/NSURLSession (~> 4.0)
 
 DEPENDENCIES:
   - FMDB
   - "JobsAdvancedMessageList (from `JobsByPods/JobsAdvancedMessageList@Pods`)"
   - "JobsAdvancedMessageList/Stability (from `JobsByPods/JobsAdvancedMessageList@Pods`)"
+  - "JobsAvatarInitials (from `JobsByPods/JobsAvatarInitials@Pods`)"
+  - "JobsAvatarInitials/Stability (from `JobsByPods/JobsAvatarInitials@Pods`)"
   - "JobsContactIndex (from `JobsByPods/JobsContactIndex@Pods`)"
   - "JobsContactIndex/Stability (from `JobsByPods/JobsContactIndex@Pods`)"
+  - "JobsGetWindow (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsGetWindow@Pods`)"
   - "JobsListCellContextMenu (from `JobsByPods/JobsListCellContextMenu@Pods`)"
   - "JobsListCellContextMenu/Stability (from `JobsByPods/JobsListCellContextMenu@Pods`)"
   - "JobsListCellSwipeActions (from `JobsByPods/JobsListCellSwipeActions@Pods`)"
   - "JobsListCellSwipeActions/Stability (from `JobsByPods/JobsListCellSwipeActions@Pods`)"
+  - "JobsMediaGrid (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid@Pods`)"
+  - "JobsMediaGrid/Stability (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid@Pods`)"
   - "JobsPhotoSourceSheet (from `JobsByPods/JobsPhotoSourceSheet@Pods`)"
   - "JobsPhotoSourceSheet/Stability (from `JobsByPods/JobsPhotoSourceSheet@Pods`)"
   - "JobsRustOCR (from `JobsByPods/JobsRustOCR@Pods`)"
+  - "JobsRustOCR/Stability (from `JobsByPods/JobsRustOCR@Pods`)"
+  - "JobsSwiftBaseDefines (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBaseDefines@Pods`)"
+  - "JobsSwiftBlock (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBlock@Pods`)"
+  - "JobsSwiftDSL (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftDSL@Pods`)"
   - "JobsSwiftUIAppDoor (from `JobsByPods/JobsSwiftUIAppDoor@Pods`)"
+  - "JobsSwiftUIAppDoor/Stability (from `JobsByPods/JobsSwiftUIAppDoor@Pods`)"
   - "JobsSwiftUIAvatarHistory (from `JobsByPods/JobsSwiftUIAvatarHistory@Pods`)"
-  - JobsSwiftUICodeGraphHook (from `ScriptsByPods/JobsSwiftUICodeGraphHook`)
+  - "JobsSwiftUIAvatarHistory/Stability (from `JobsByPods/JobsSwiftUIAvatarHistory@Pods`)"
+  - JobsSwiftUICodeGraphHook (from `Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook`)
   - "JobsSwiftUIDebugPanel (from `JobsByPods/JobsSwiftUIDebugPanel@Pods`)"
+  - "JobsSwiftUIDebugPanel/Stability (from `JobsByPods/JobsSwiftUIDebugPanel@Pods`)"
+  - "JobsSwiftUIMediaGrid (from `JobsByPods/JobsSwiftUIMediaGrid@Pods`)"
+  - "JobsSwiftUIMediaGrid/Stability (from `JobsByPods/JobsSwiftUIMediaGrid@Pods`)"
   - "JobsSwiftUISearcher (from `JobsByPods/JobsSwiftUISearcher@Pods`)"
+  - "JobsSwiftUISearcher/Stability (from `JobsByPods/JobsSwiftUISearcher@Pods`)"
   - "JobsSwiftUISideDrawer (from `JobsByPods/JobsSwiftUISideDrawer@Pods`)"
+  - "JobsSwiftUISideDrawer/Stability (from `JobsByPods/JobsSwiftUISideDrawer@Pods`)"
   - "JobsSwiftUIVoicePlayback (from `JobsByPods/JobsSwiftUIVoicePlayback@Pods`)"
+  - "JobsSwiftUIVoicePlayback/Stability (from `JobsByPods/JobsSwiftUIVoicePlayback@Pods`)"
+  - "JobsTextTools (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsTextTools@Pods`)"
   - Realm
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
+  trunk:
+    - AFNetworking
+    - Alamofire
+    - BMPlayer
     - FMDB
+    - GKNavigationBarSwift
+    - Kingfisher
+    - Moya
+    - NVActivityIndicatorView
     - Realm
+    - RxCocoa
+    - RxRelay
+    - RxSwift
+    - SDWebImage
+    - SnapKit
+    - YTKNetwork
 
 EXTERNAL SOURCES:
   JobsAdvancedMessageList:
     :path: "JobsByPods/JobsAdvancedMessageList@Pods"
+  JobsAvatarInitials:
+    :path: "JobsByPods/JobsAvatarInitials@Pods"
   JobsContactIndex:
     :path: "JobsByPods/JobsContactIndex@Pods"
+  JobsGetWindow:
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsGetWindow@Pods"
   JobsListCellContextMenu:
     :path: "JobsByPods/JobsListCellContextMenu@Pods"
   JobsListCellSwipeActions:
     :path: "JobsByPods/JobsListCellSwipeActions@Pods"
+  JobsMediaGrid:
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid@Pods"
   JobsPhotoSourceSheet:
     :path: "JobsByPods/JobsPhotoSourceSheet@Pods"
   JobsRustOCR:
     :path: "JobsByPods/JobsRustOCR@Pods"
+  JobsSwiftBaseDefines:
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBaseDefines@Pods"
+  JobsSwiftBlock:
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBlock@Pods"
+  JobsSwiftDSL:
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftDSL@Pods"
   JobsSwiftUIAppDoor:
     :path: "JobsByPods/JobsSwiftUIAppDoor@Pods"
   JobsSwiftUIAvatarHistory:
     :path: "JobsByPods/JobsSwiftUIAvatarHistory@Pods"
   JobsSwiftUICodeGraphHook:
-    :path: ScriptsByPods/JobsSwiftUICodeGraphHook
+    :path: Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook
   JobsSwiftUIDebugPanel:
     :path: "JobsByPods/JobsSwiftUIDebugPanel@Pods"
+  JobsSwiftUIMediaGrid:
+    :path: "JobsByPods/JobsSwiftUIMediaGrid@Pods"
   JobsSwiftUISearcher:
     :path: "JobsByPods/JobsSwiftUISearcher@Pods"
   JobsSwiftUISideDrawer:
     :path: "JobsByPods/JobsSwiftUISideDrawer@Pods"
   JobsSwiftUIVoicePlayback:
     :path: "JobsByPods/JobsSwiftUIVoicePlayback@Pods"
+  JobsTextTools:
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsTextTools@Pods"
 
 SPEC CHECKSUMS:
+  AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
+  Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
+  BMPlayer: e4b241bd088644d7b89d991a1a65d1b1615d19b3
   FMDB: 728731dd336af3936ce00f91d9d8495f5718a0e6
+  GKNavigationBarSwift: a7815e2f2b25a3f19b6f6baa49e47a39aa1b2ebd
   JobsAdvancedMessageList: b4124b709288ed969d8340b52fbb342454c06661
-  JobsContactIndex: d5b67219bc4de4891ee94830916ec770e211c753
+  JobsAvatarInitials: 0c7daba3acc2a18c4acb3b1cafdd14b6cae7e2fd
+  JobsContactIndex: 933010ad2a99949014cb88a4359ac344abf833a4
+  JobsGetWindow: fd200c6cbccc169499d95f7da8b989c445505fa9
   JobsListCellContextMenu: 1d3d95b532ec7efc54b6a8e462c507991e55665d
   JobsListCellSwipeActions: a7c06e18805ac65898fb89ffeaa63073b6a4b40b
+  JobsMediaGrid: f90687a52572e20398b0dc0b103fb576cc5fedad
   JobsPhotoSourceSheet: 46efd74afbeecef8cb0e9f00870fe87fc02ef7e3
-  JobsRustOCR: 255b2491d6c4c7ae651cbc0a65655103271f3342
-  JobsSwiftUIAppDoor: eb0b6715316b126e22151090ab460f14d74479b2
-  JobsSwiftUIAvatarHistory: 891bf0c0edfabc80c63f7f7c1cf0df61f4428087
+  JobsRustOCR: 621e5587ec615db2561276143eacfdf2c2d69b3e
+  JobsSwiftBaseDefines: 6bfc48b7367103752ef22918fc21aca78dde307e
+  JobsSwiftBlock: 5f21ab62947d83e762e082675cfd251025d6abb0
+  JobsSwiftDSL: 0712c10305a5cedcde3e75eaccace81284fb50ab
+  JobsSwiftUIAppDoor: 434dcf5748509addd2ba86d79dea2abcf49e7083
+  JobsSwiftUIAvatarHistory: aa3898bb3bd604c726c819ca191217a0ef15dc9d
   JobsSwiftUICodeGraphHook: 7b2982a2425c818c922a5f326c06f95d7e27f7fb
-  JobsSwiftUIDebugPanel: 74ed20a2d45f43aca787470cd3be3a39275c3a4b
-  JobsSwiftUISearcher: 69b6f5bf6f0ce69ef6029f6693ab48e6cdde395a
-  JobsSwiftUISideDrawer: 24852ec8a211ac3615f6c86c2cd37e2ccd5a4f91
-  JobsSwiftUIVoicePlayback: 7d9c4acee1f353f2806681298065a2017fc9d487
+  JobsSwiftUIDebugPanel: 984ad183f6a3d9bc589172641449c0254f861c91
+  JobsSwiftUIMediaGrid: f96744223877ec5bd5caaf17a086c50f10040419
+  JobsSwiftUISearcher: 1fbabbe6f98d651e6f3b9040e8f47380f1bfbc40
+  JobsSwiftUISideDrawer: 743368bdd10edbba36b5387389c6d17fc5f09c6d
+  JobsSwiftUIVoicePlayback: d07b553b7e2ffe7d7b0c3150af68f22b0c71829a
+  JobsTextTools: aef23b11dfa4b227f56b1fe9265f52d84f419219
+  Kingfisher: b329a33a08cbdc616d53629d08b4eef8eacd865a
+  Moya: 138f0573e53411fb3dc17016add0b748dfbd78ee
+  NVActivityIndicatorView: b19ddab2576f805cbe0fb2306cba3476e09a1dea
   Realm: e63b3586386f7ab655dc890a9d0878870ebb1837
+  RxCocoa: ac16414696ae706516be3e1ab00fcce5bdc9be8a
+  RxRelay: 6b0c930e5cef57d5fe2032571e5e65b78e3cbdb1
+  RxSwift: 31649ace6aceeb422e16ff71c60804f9c3281ed9
+  SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
+  SnapKit: 97b92857e3df3a0c71833cce143274bf6ef8e5eb
+  YTKNetwork: c16be90b06be003de9e9cd0d3b187cc8eaf35c04
 
-PODFILE CHECKSUM: d2c6f086a8441a939aae436381e730d6070182c1
+PODFILE CHECKSUM: f0406009ce0f53b17009281377534883b3cf6597
 
 COCOAPODS: 1.17.0

@@ -6,8 +6,8 @@
 //
 
 #if DEBUG
-import Foundation
 import Combine
+import Foundation
 
 @MainActor
 final class JobsSwiftUIDebugNetworkEnvironment: ObservableObject {

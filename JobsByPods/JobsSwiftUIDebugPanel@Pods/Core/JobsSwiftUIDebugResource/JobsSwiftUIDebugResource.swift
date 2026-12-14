@@ -6,8 +6,8 @@
 //
 
 #if DEBUG
-import SwiftUI
 import UIKit
+import SwiftUI
 
 enum JobsSwiftUIDebugResource {
     static let bundle: Bundle = {

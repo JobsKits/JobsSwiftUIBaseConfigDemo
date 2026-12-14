@@ -9,6 +9,9 @@ import UIKit
 
 @MainActor
 public final class JobsPhotoSourceSheet: UIViewController {
+    private static let surface = UIColor(white: 0.165, alpha: 1)
+    private static let divider = UIColor(white: 0.10, alpha: 1)
+    private static let secondaryText = UIColor(white: 0.62, alpha: 1)
     private let panel = UIStackView()
     private let backdrop = UIControl()
     private var dismissing = false
@@ -18,6 +21,7 @@ public final class JobsPhotoSourceSheet: UIViewController {
                                albumTitle: String,
                                cameraTitle: String,
                                cancelTitle: String,
+                               cameraSubtitle: String? = nil,
                                accessibilityIdentifierPrefix: String = "jobs.photoSourceSheet",
                                onAlbum: @escaping () -> Void,
                                onCamera: @escaping () -> Void) {
@@ -27,8 +31,12 @@ public final class JobsPhotoSourceSheet: UIViewController {
         let sheet = JobsPhotoSourceSheet()
         sheet.modalPresentationStyle = .overFullScreen
         sheet.identifierPrefix = accessibilityIdentifierPrefix
-        sheet.addActions(albumTitle: albumTitle, cameraTitle: cameraTitle, cancelTitle: cancelTitle,
-                         onAlbum: onAlbum, onCamera: onCamera)
+        sheet.addActions(albumTitle: albumTitle,
+                         cameraTitle: cameraTitle,
+                         cancelTitle: cancelTitle,
+                         cameraSubtitle: cameraSubtitle,
+                         onAlbum: onAlbum,
+                         onCamera: onCamera)
         presenter.present(sheet, animated: false)
     }
 
@@ -42,22 +50,21 @@ public final class JobsPhotoSourceSheet: UIViewController {
         view.addSubview(backdrop)
 
         panel.axis = .vertical
-        panel.spacing = 10
+        panel.backgroundColor = Self.divider
+        panel.layer.cornerRadius = 10
+        panel.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        panel.clipsToBounds = true
         panel.translatesAutoresizingMaskIntoConstraints = false
         panel.alpha = 0
         view.addSubview(panel)
-        let safe = view.safeAreaLayoutGuide
-        let panelWidth = panel.widthAnchor.constraint(equalTo: safe.widthAnchor, constant: -24)
-        panelWidth.priority = .defaultHigh
         NSLayoutConstraint.activate([
             backdrop.topAnchor.constraint(equalTo: view.topAnchor),
             backdrop.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             backdrop.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             backdrop.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            panel.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
-            panel.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -10),
-            panel.widthAnchor.constraint(lessThanOrEqualToConstant: 520),
-            panelWidth,
+            panel.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            panel.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            panel.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
     }
 
@@ -81,44 +88,76 @@ public final class JobsPhotoSourceSheet: UIViewController {
     }
 
     private var hiddenPosition: CGAffineTransform {
-        CGAffineTransform(translationX: 0, y: panel.bounds.height + view.safeAreaInsets.bottom + 10)
+        return CGAffineTransform(translationX: 0, y: panel.bounds.height)
     }
 
-    private func addActions(albumTitle: String, cameraTitle: String, cancelTitle: String,
-                            onAlbum: @escaping () -> Void, onCamera: @escaping () -> Void) {
-        let album = button(albumTitle, icon: "photo.on.rectangle", identifier: "album", action: onAlbum)
-        let camera = button(cameraTitle, icon: "camera", identifier: "camera", action: onCamera)
+    private func addActions(albumTitle: String,
+                            cameraTitle: String,
+                            cancelTitle: String,
+                            cameraSubtitle: String?,
+                            onAlbum: @escaping () -> Void,
+                            onCamera: @escaping () -> Void) {
+        loadViewIfNeeded()
+        let camera = button("📷 " + cameraTitle,
+                            subtitle: cameraSubtitle,
+                            identifier: "camera",
+                            minimumHeight: cameraSubtitle == nil ? 55 : 65,
+                            action: onCamera)
+        camera.accessibilityLabel = cameraTitle
+        camera.accessibilityHint = cameraSubtitle
+        let album = button(albumTitle, identifier: "album", action: onAlbum)
         let separator = UIView()
-        separator.backgroundColor = .separator
-        separator.heightAnchor.constraint(equalToConstant: 0.5).isActive = true
+        separator.heightAnchor.constraint(equalToConstant: 1).isActive = true
+        panel.addArrangedSubview(camera)
+        panel.addArrangedSubview(separator)
+        panel.addArrangedSubview(album)
+        panel.setCustomSpacing(8, after: album)
 
-        let options = UIStackView(arrangedSubviews: [album, separator, camera])
-        options.axis = .vertical
-        options.backgroundColor = .secondarySystemGroupedBackground
-        options.layer.cornerRadius = 16
-        options.clipsToBounds = true
-        panel.addArrangedSubview(options)
-        panel.addArrangedSubview(button(cancelTitle, icon: nil, identifier: "cancel", action: nil))
+        let cancelRegion = UIView()
+        cancelRegion.backgroundColor = Self.surface
+        panel.addArrangedSubview(cancelRegion)
+        let cancel = button(cancelTitle, identifier: "cancel", minimumHeight: 60, action: nil)
+        cancel.translatesAutoresizingMaskIntoConstraints = false
+        cancelRegion.addSubview(cancel)
+        NSLayoutConstraint.activate([
+            cancel.leadingAnchor.constraint(equalTo: cancelRegion.leadingAnchor),
+            cancel.trailingAnchor.constraint(equalTo: cancelRegion.trailingAnchor),
+            cancel.topAnchor.constraint(equalTo: cancelRegion.topAnchor),
+            cancel.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+        ])
     }
 
-    private func button(_ title: String, icon: String?, identifier: String,
+    private func button(_ title: String,
+                        subtitle: String? = nil,
+                        identifier: String,
+                        minimumHeight: CGFloat = 55,
                         action: (() -> Void)?) -> UIButton {
-        let isCancel = action == nil
-        var configuration = isCancel ? UIButton.Configuration.filled() : .plain()
+        var configuration = UIButton.Configuration.plain()
         configuration.title = title
-        configuration.image = icon.flatMap { UIImage(systemName: $0) }
-        configuration.imagePadding = 10
-        configuration.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 16)
-        configuration.baseForegroundColor = isCancel ? .white : .label
-        if isCancel {
-            configuration.baseBackgroundColor = UIColor(red: 0.71, green: 0.12, blue: 0.18, alpha: 1)
+        configuration.subtitle = subtitle
+        configuration.titleAlignment = .center
+        configuration.titlePadding = 3
+        configuration.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16)
+        configuration.baseForegroundColor = .white
+        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+            var attributes = attributes
+            attributes.font = UIFont.preferredFont(forTextStyle: .title3)
+            return attributes
         }
-        configuration.cornerStyle = .large
+        configuration.subtitleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+            var attributes = attributes
+            attributes.font = UIFont.preferredFont(forTextStyle: .subheadline)
+            attributes.foregroundColor = Self.secondaryText
+            return attributes
+        }
+        configuration.background.backgroundColor = Self.surface
+        configuration.background.cornerRadius = 0
+        configuration.cornerStyle = .fixed
         let button = UIButton(configuration: configuration, primaryAction: UIAction { [weak self] _ in
             self?.close(then: action)
         })
         button.accessibilityIdentifier = identifierPrefix + "." + identifier
-        button.heightAnchor.constraint(greaterThanOrEqualToConstant: 52).isActive = true
+        button.heightAnchor.constraint(greaterThanOrEqualToConstant: minimumHeight).isActive = true
         return button
     }
 

@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年11月15日，星期日.
 //
 
-import Foundation
 import Combine
+import Foundation
 
 /// 历史仅保存注册表稳定 ID，避免标题翻译或目录顺序改变后指向其它功能。
 final class DemoRecentHistory: ObservableObject {

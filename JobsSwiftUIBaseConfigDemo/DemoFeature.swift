@@ -7,7 +7,7 @@
 
 import SwiftUI
 #if DEBUG
-import JobsSwiftUIDebugPanel
+import JobsSwiftUIDebugPanel  // SwiftUI 调试面板
 #endif
 
 /// Demo 的单一数据源：一个枚举值同时提供标题、说明、图标和目标页面。
@@ -25,6 +25,8 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     case messageList
     case contactIndex
     case avatarHistory
+    case mediaGrid
+    case moments
     case appDoor
     case cellContextMenu
     case navigation
@@ -80,6 +82,8 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .contactIndex: AppText.text("联系人字母索引")
         /// 演示下拉放大与历史媒体头像。
         case .avatarHistory: AppText.text("下拉头像为轮播图")
+        case .mediaGrid: AppText.text("九宫格")
+        case .moments: AppText.text("朋友圈")
         case .appDoor: AppText.text("登录与注册")
         case .cellContextMenu: AppText.text("长按 Cell 菜单")
         /// 导航 Demo 的列表标题。
@@ -144,6 +148,8 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .contactIndex: AppText.text("按字母快速定位联系人")
         /// 概括选择历史项及媒体预览。
         case .avatarHistory: AppText.text("下拉放大、横滑、静音播放和设置历史头像")
+        case .mediaGrid: AppText.text("添加、换位、拖删和全屏阅览")
+        case .moments: AppText.text("图文动态与点赞评论")
         case .appDoor: AppText.text("登录、注册和忘记密码")
         case .cellContextMenu: AppText.text("长按列表项显示对应操作")
         /// 概括导航页面的能力。
@@ -206,6 +212,8 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .contactIndex: "textformat.abc"
         /// 头像轮播使用叠放照片图标。
         case .avatarHistory: "photo.on.rectangle.angled"
+        case .mediaGrid: "square.grid.3x3"
+        case .moments: "rectangle.stack"
         case .appDoor: "person.crop.circle.badge.checkmark"
         case .cellContextMenu: "hand.point.up.left"
         /// 导航页面使用前进路径图标。
@@ -300,6 +308,8 @@ enum DemoFeature: String, CaseIterable, Identifiable {
 #endif
         /// 构建头像历史 Pod 的实际宿主。
         case .avatarHistory: JobsAvatarHistoryDemoView()
+        case .mediaGrid: JobsMediaGridDemoView()
+        case .moments: JobsMomentsDemoView()
         case .appDoor: JobsAppDoorDemoView()
         case .cellContextMenu: CellContextMenuDemoView()
         /// 构建导航 Demo。

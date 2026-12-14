@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年6月30日，星期二.
 //
 
-import SwiftUI
 import UIKit
+import SwiftUI
 import UniformTypeIdentifiers
 
 struct DemoListView: View {
@@ -80,8 +80,7 @@ struct DemoListView: View {
     }
 
     private var cardColor: Color {
-        colorScheme == .dark ? Color(red: 25.0 / 255, green: 27.0 / 255, blue: 32.0 / 255)
-            : Color(uiColor: .secondarySystemBackground)
+        return AppPalette.foldCard
     }
 
     var body: some View {
@@ -376,9 +375,7 @@ struct DemoListView: View {
                     }
                 }
                 .frame(width: width, height: height)
-                .background(colorScheme == .dark
-                    ? Color(red: 35.0 / 255, green: 44.0 / 255, blue: 40.0 / 255)
-                    : Color(red: 232.0 / 255, green: 239.0 / 255, blue: 235.0 / 255))
+                .background(AppPalette.menuSurface)
                 .clipShape(outline)
                 .overlay {
                     outline.strokeBorder(Color.primary.opacity(0.2), lineWidth: 1 / displayScale)

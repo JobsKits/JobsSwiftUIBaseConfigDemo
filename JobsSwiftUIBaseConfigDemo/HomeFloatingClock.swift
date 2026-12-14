@@ -25,42 +25,48 @@ struct HomeFloatingClock: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let area = geometry.size
-            let lowerRight = CGPoint(x: area.width - contentSize.width - 8,
-                                     y: area.height - contentSize.height - 8)
-            let position = FloatingClockGeometry.position(point ?? lowerRight,
-                                                          size: contentSize, area: area, edge: dockedEdge)
-            Button {
-                guard !suppressTap else {
-                    return
+            // 隐藏时移除按钮和读屏入口，拖动位置仍由外层视图保留。
+            if active {
+                let area = geometry.size
+                let lowerRight = CGPoint(x: area.width - contentSize.width - 8,
+                                         y: area.height - contentSize.height - 8)
+                let position = FloatingClockGeometry.position(point ?? lowerRight,
+                                                              size: contentSize, area: area, edge: dockedEdge)
+                Button {
+                    guard active, !suppressTap else {
+                        return
+                    }
+                    onOpen()
+                } label: {
+                    clockSurface(area: area)
+                        .contentShape(Rectangle())
                 }
-                onOpen()
-            } label: {
-                clockSurface(area: area)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .contentShape(Rectangle())
-            .scaleEffect(holding ? 1.02 : 1)
-            .offset(x: position.x, y: position.y)
-            .simultaneousGesture(clockGesture(position: position, area: area))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(AppText.text("世界时钟"))
-            .accessibilityValue(WorldClockText.time(at: clock.now, zone: .autoupdatingCurrent))
-            .accessibilityHint(AppText.text("短按查看世界时钟，长按拖动"))
-            .accessibilityAction {
-                onOpen()
-            }
-            .accessibilityIdentifier("jobs.home.floatingClock")
-            .onGeometryChange(for: CGSize.self) { geometry in
-                geometry.size
-            } action: { size in
-                contentSize = size
-            }
-            .onChange(of: holding) { previous, current in
-                if previous && !current, dragStart != nil, let point {
-                    dockedEdge = FloatingClockGeometry.nearestEdge(point, size: contentSize, area: area)
-                    dragStart = nil
+                .buttonStyle(.plain)
+                .contentShape(Rectangle())
+                .scaleEffect(holding ? 1.02 : 1)
+                .offset(x: position.x, y: position.y)
+                .simultaneousGesture(clockGesture(position: position, area: area))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(AppText.text("世界时钟"))
+                .accessibilityValue(WorldClockText.time(at: clock.now, zone: .autoupdatingCurrent))
+                .accessibilityHint(AppText.text("短按查看世界时钟，原地长按松手隐藏，长按拖动可移位"))
+                .accessibilityAction {
+                    guard active else {
+                        return
+                    }
+                    onOpen()
+                }
+                .accessibilityIdentifier("jobs.home.floatingClock")
+                .onGeometryChange(for: CGSize.self) { geometry in
+                    geometry.size
+                } action: { size in
+                    contentSize = size
+                }
+                .onChange(of: holding) { previous, current in
+                    if previous && !current, dragStart != nil, let point {
+                        dockedEdge = FloatingClockGeometry.nearestEdge(point, size: contentSize, area: area)
+                        dragStart = nil
+                    }
                 }
             }
         }
@@ -105,13 +111,20 @@ struct HomeFloatingClock: View {
                 }
             }
         }
-        .background(Color(red: 0.082, green: 0.396, blue: 0.753), in: RoundedRectangle(cornerRadius: 10))
+        .background(
+            AppPalette.floatingControl,
+            in: RoundedRectangle(cornerRadius: 10)
+        )
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 
-    private func clockGesture(position: CGPoint, area: CGSize) -> some Gesture {
+    private func clockGesture(
+        position: CGPoint,
+        area: CGSize
+    ) -> some Gesture {
         LongPressGesture(minimumDuration: 0.5)
-            .sequenced(before: DragGesture(minimumDistance: 0))
+            .sequenced(before: DragGesture(minimumDistance: 0,
+                                           coordinateSpace: .global))
             .updating($holding) { value, state, _ in
                 if case .second(true, _) = value {
                     state = true
@@ -121,10 +134,13 @@ struct HomeFloatingClock: View {
                 if case .first(true) = value {
                     // 第一阶段只是按压进行中；第二阶段才算长按完成。
                     suppressTap = false
+                    dragStart = nil
                 }
                 if case .second(true, let drag) = value {
                     suppressTap = true
-                    guard let drag else {
+                    guard let drag,
+                          FloatingClockGeometry.isDrag(drag.translation,
+                                                       wasDragging: dragStart != nil) else {
                         return
                     }
                     if dragStart == nil {
@@ -139,7 +155,17 @@ struct HomeFloatingClock: View {
                 }
             }
             .onEnded { value in
-                guard case .second(true, _) = value, let point else {
+                guard case .second(true, let drag) = value,
+                      active,
+                      scenePhase == .active else {
+                    return
+                }
+                guard FloatingClockGeometry.isDrag(drag?.translation ?? .zero,
+                                                   wasDragging: dragStart != nil) else {
+                    preferences.showFloatingClock = false
+                    return
+                }
+                guard let point else {
                     return
                 }
                 let edge = FloatingClockGeometry.nearestEdge(point, size: contentSize, area: area)

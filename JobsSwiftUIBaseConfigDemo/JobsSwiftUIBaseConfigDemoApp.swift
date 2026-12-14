@@ -7,7 +7,7 @@
 
 import SwiftUI
 #if DEBUG
-import JobsSwiftUIDebugPanel
+import JobsSwiftUIDebugPanel  // SwiftUI 调试面板
 #endif
 
 /// SwiftUI App 的程序入口。它取代 UIKit 中由 AppDelegate 创建根窗口和根控制器的常见写法。

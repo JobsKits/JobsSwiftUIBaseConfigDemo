@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import JobsSwiftUISearcher
+import JobsSwiftUISearcher  // SwiftUI 查找与搜索
 
 /// 列表行是一个可复用的小 View；父视图通过常量参数把展示数据传进来。
 struct DemoFeatureRow: View {

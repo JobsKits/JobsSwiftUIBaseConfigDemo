@@ -5,9 +5,9 @@
 //  Created by Jobs on 2026年11月27日，星期五.
 //
 
-import AVFoundation
-import Combine
 import UIKit
+import Combine
+import AVFoundation
 
 @MainActor
 public final class JobsVoiceRecorder: NSObject, ObservableObject {

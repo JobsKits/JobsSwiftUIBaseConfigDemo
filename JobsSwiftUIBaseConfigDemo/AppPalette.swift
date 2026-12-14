@@ -5,10 +5,73 @@
 //  Created by Jobs on 2026年11月12日，星期四.
 //
 
-import SwiftUI
 import UIKit
+import SwiftUI
 
 enum AppPalette {
+
+    private static func adaptive(
+        light: UInt32,
+        dark: UInt32
+    ) -> Color {
+        return Color(UIColor { traits in
+            let hex = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(
+                red: CGFloat((hex >> 16) & 255) / 255,
+                green: CGFloat((hex >> 8) & 255) / 255,
+                blue: CGFloat(hex & 255) / 255,
+                alpha: 1
+            )
+        })
+    }
+
+    static let emphasizedCard = adaptive(
+        light: 0x89F9DA,
+        dark: 0x0E3D33
+    )
+    static let onEmphasizedCard = adaptive(
+        light: 0x004D40,
+        dark: 0xD4FFF1
+    )
+    static let onEmphasizedCardSecondary = adaptive(
+        light: 0x156352,
+        dark: 0xAADBC9
+    )
+    static let primaryControlFill = Color(
+        red: 21 / 255,
+        green: 101 / 255,
+        blue: 192 / 255
+    )
+
+    static let floatingControl = primaryControlFill
+    static let menuSurface = adaptive(
+        light: 0xE8EFEB,
+        dark: 0x232C28
+    )
+    static let foldCard = Color(UIColor { traits in
+        if traits.userInterfaceStyle == .dark {
+            return UIColor(
+                red: 25 / 255,
+                green: 27 / 255,
+                blue: 32 / 255,
+                alpha: 1
+            )
+        }
+        return .secondarySystemBackground
+    })
+    static let supportingText = Color(UIColor { traits in
+        return UIColor(
+            white: traits.userInterfaceStyle == .dark ? 0.78 : 0.33,
+            alpha: 1
+        )
+    })
+    static let disabledControlText = Color(UIColor { traits in
+        return UIColor(
+            white: traits.userInterfaceStyle == .dark ? 0.69 : 0.32,
+            alpha: 1
+        )
+    })
+
     /// Foreground controls need a brighter tint against dark grouped surfaces.
     static let interactive = Color(UIColor { traits in
         if traits.userInterfaceStyle == .dark {

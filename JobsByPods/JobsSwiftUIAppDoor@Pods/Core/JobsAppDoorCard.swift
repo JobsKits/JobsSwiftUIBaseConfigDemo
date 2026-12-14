@@ -178,7 +178,7 @@ public struct JobsAppDoorCard: View {
                             submittedError = nil
                             focus = nil
                         } label: {
-                            Text(highlighted(name, query: query))
+                            Text(Self.highlighted(name, query: query))
                                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .padding(.horizontal, 12)
                                 .contentShape(Rectangle())
@@ -349,7 +349,7 @@ public struct JobsAppDoorCard: View {
         return nil
     }
 
-    private func highlighted(_ name: String, query: String) -> AttributedString {
+    static func highlighted(_ name: String, query: String) -> AttributedString {
         var title = AttributedString(name)
         if !query.isEmpty, let match = name.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]),
            let range = Range(match, in: title) {

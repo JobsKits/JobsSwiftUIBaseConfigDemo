@@ -67,7 +67,7 @@ jobs:
         timeout-minutes: 20
         env:
           RUSTUP_TOOLCHAIN: '1.95.0'
-        run: /bin/zsh 'JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command' --non-interactive
+        run: /bin/zsh 'JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command' --non-interactive --ios-only
 
       - name: Install local Pods
         timeout-minutes: 5

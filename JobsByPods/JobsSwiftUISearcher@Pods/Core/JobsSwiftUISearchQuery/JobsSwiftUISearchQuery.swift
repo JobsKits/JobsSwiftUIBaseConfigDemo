@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年11月24日，星期二.
 //
 
-import Foundation
 import SwiftUI
+import Foundation
 
 public struct JobsSwiftUISearchQuery {
 

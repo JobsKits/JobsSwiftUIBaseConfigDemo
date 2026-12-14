@@ -13,6 +13,7 @@ Pod::Spec.new do |spec|
   spec.public_header_files = ['JobsContactIndex.h', 'Core/**/*.h']
   spec.frameworks          = ['UIKit']
   spec.pod_target_xcconfig  = { 'DEFINES_MODULE' => 'YES' }
+  spec.dependency 'JobsAvatarInitials'
 
   spec.test_spec 'Stability' do |test_spec|
     test_spec.source_files = 'Tests/**/*Tests.swift'

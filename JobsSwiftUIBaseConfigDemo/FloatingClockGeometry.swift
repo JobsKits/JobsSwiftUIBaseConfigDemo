@@ -13,6 +13,14 @@ enum FloatingClockGeometry {
         case left, right, top, bottom
     }
 
+    /// 越过阈值后即使拖回原点，也不能触发原地长按隐藏。
+    static func isDrag(
+        _ translation: CGSize,
+        wasDragging: Bool
+    ) -> Bool {
+        return wasDragging || hypot(translation.width, translation.height) >= 8
+    }
+
     static func clamp(_ point: CGPoint, size: CGSize, area: CGSize) -> CGPoint {
         CGPoint(x: min(max(8, point.x), max(8, area.width - size.width - 8)),
                 y: min(max(8, point.y), max(8, area.height - size.height - 8)))

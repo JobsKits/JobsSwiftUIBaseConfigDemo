@@ -2,11 +2,12 @@
 # ================================== Podfile ==================================
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 require 'fileutils'
+require 'shellwords'
 require 'digest'
 require 'tmpdir'
 
 # 先准备本次安装的链路，让公共源测试和后续源码下载继承相同环境。
-jobs_pod_network_dir = File.join(__dir__, 'ScriptsByPods', '【MacOS】🌐CocoaPods网络适配.command')
+jobs_pod_network_dir = File.join(__dir__, 'Scripts/ScriptsByPods', '【MacOS】🌐CocoaPods网络适配.command')
 jobs_pod_network_path = File.join(jobs_pod_network_dir, 'jobs_cocoapods_network.rb', 'jobs_cocoapods_network.rb')
 begin
   if File.file?(jobs_pod_network_path)
@@ -39,7 +40,7 @@ end
 # 公共源必须在依赖解析前同步选定，缺少增强模块时回用官方 CDN。
 jobs_specs_source_path = File.join(
   __dir__,
-  'ScriptsByPods',
+  'Scripts/ScriptsByPods',
   '【MacOS】🌐CocoaPods源自动选择.command',
   'jobs_cocoapods_source.rb', 'jobs_cocoapods_source.rb'
 )
@@ -66,11 +67,11 @@ JOBS_DISABLE_SCRIPT_SANDBOXING = 'NO'
 
 platform :ios, "#{JOBS_DEPLOYMENT_TARGET}"
 
-JOBS_SCRIPTS_BY_PODS_DIR = File.expand_path('ScriptsByPods', __dir__)
+JOBS_SCRIPTS_BY_PODS_DIR = File.expand_path('Scripts/ScriptsByPods', __dir__)
 
 # 解析 ScriptsByPods 新目录结构：
-# - 旧结构：ScriptsByPods/xxx.sh
-# - 新结构：ScriptsByPods/xxx.sh/xxx.sh
+# - 旧结构：Scripts/ScriptsByPods/xxx.sh
+# - 新结构：Scripts/ScriptsByPods/xxx.sh/xxx.sh
 def jobs_resolve_external_script_path(rel_path, base_dir: __dir__)
   direct_path = File.expand_path(rel_path, base_dir)
   return direct_path if File.file?(direct_path)
@@ -116,7 +117,7 @@ def run_codegraph_init_script
   end
 
   script_path = jobs_resolve_external_script_path(
-    File.join('ScriptsByPods', '【MacOS】codegraph_init.command'),
+    File.join('Scripts/ScriptsByPods', '【MacOS】codegraph_init.command'),
     base_dir: __dir__
   )
   unless File.file?(script_path)
@@ -217,6 +218,41 @@ post_install do |installer|
   jobs_show_deps_file_in_pods_group!(installer)
 end
 
-post_integrate do |_installer|
+# CocoaPods 写入工作区后同步恢复 PIF 会话。
+def recover_xcode_pif_after_pod_install!
+  script_name = '【MacOS】🧹恢复Xcode PIF构建会话.command'
+  script_path = File.join(__dir__, 'Scripts/ScriptsByPods', script_name, script_name)
+  unless File.file?(script_path)
+    raise Pod::Informative, "[PIF] 找不到恢复脚本：#{script_path}"
+  end
+
+  command = ['/bin/zsh', script_path, '--pod-install-hook', '--project-root', __dir__]
+  return if system(*command, chdir: __dir__)
+
+  raise Pod::Informative, "[PIF] 工程已集成，但 PIF 恢复失败，CocoaPods 尚未完成收尾。处理后请重新运行 pod install。\n" \
+                          "如需单独恢复和验证 PIF，可运行：#{Shellwords.join(command)}"
+end
+
+# 将项目选定的 AI Skills 安装留在已完成 CocoaPods 集成的工程内。
+def jobs_install_project_ai_skills
+  skip_keys = %w[JOBS_SKIP_AI_SKILLS JOBS_POD_INSTALL_PURE JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS]
+  return if skip_keys.any? { |key| %w[1 true yes y on].include?(ENV.fetch(key, '').strip.downcase) }
+
+  script_path = File.join(__dir__, 'Scripts', 'ScriptsByAI.command', 'ScriptsByAI.command')
+  unless File.file?(script_path)
+    warn "[ScriptsByAI] 安装入口不存在：#{script_path}"
+    return
+  end
+
+  unless system('/bin/zsh', script_path, '--yes', chdir: __dir__)
+    warn '[ScriptsByAI] 项目 Skills 安装失败，CocoaPods 集成结果已保留。'
+  end
+rescue SystemCallError => error
+  warn "[ScriptsByAI] 无法启动安装入口：#{error.message}"
+end
+
+post_integrate do |installer|
+  recover_xcode_pif_after_pod_install! unless installer.update
   run_codegraph_init_script
+  jobs_install_project_ai_skills unless installer.update
 end

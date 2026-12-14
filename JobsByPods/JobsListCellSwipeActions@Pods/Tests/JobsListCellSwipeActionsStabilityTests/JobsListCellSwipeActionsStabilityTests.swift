@@ -7,7 +7,7 @@
 
 import UIKit
 import XCTest
-import JobsListCellSwipeActions
+import JobsListCellSwipeActions  // 列表单元格滑动操作
 
 final class JobsListCellSwipeActionsStabilityTests: XCTestCase {
     @MainActor

@@ -5,14 +5,14 @@
 //  Created by Jobs on 2026年11月27日，星期五.
 //
 
-import SwiftUI
 import UIKit
+import SwiftUI
 
 @MainActor
 public struct JobsSwiftUIAvatarHistory<Avatar: View, History: View, Content: View>: View {
     private let history: [String]
     private let allowsAutomaticPaging: Bool
-    private let hasVideo: Bool
+    let hasVideo: Bool
     private let onSuccessfulExpansion: () -> Void
     private let requestedHistoryID: String?
     private let onEdit: () -> Void

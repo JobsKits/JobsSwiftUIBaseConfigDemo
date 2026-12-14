@@ -69,7 +69,7 @@
 		EA6BC996659BE364F49DB290 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F77535E7BC16F886BE60A34E /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F89914CCE272FC64F561F640 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		F90100042026110300000001 /* 【MacOS】🧪iOS自动巡检.command */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "【MacOS】🧪iOS自动巡检.command"; path = "ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command"; sourceTree = SOURCE_ROOT; };
+		F90100042026110300000001 /* 【MacOS】🧪iOS自动巡检.command */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "【MacOS】🧪iOS自动巡检.command"; path = "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command"; sourceTree = SOURCE_ROOT; };
 		FF8211C2EE56E724D8C3AC7D /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -77,6 +77,10 @@
 		04485176CE6344B6CF9DAA1A /* Exceptions for "JobsSwiftUIBaseConfigDemo" folder in "JobsSwiftUIBaseConfigDemo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"Demos/README.md",
+				"Demos/Section@实用UI@Sys/README.md",
+				"Demos/Section@数据库/README.md",
+				"Demos/Section@组件速览/README.md",
 				Info.plist,
 			);
 			target = A00000000000000000000003 /* JobsSwiftUIBaseConfigDemo */;
@@ -118,7 +122,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 			);
-			path = ScriptsByPods;
+			path = "Scripts/ScriptsByPods";
 			sourceTree = "<group>";
 		};
 		F71515152026111500000001 /* 项目相关报告 */ = {
@@ -303,7 +307,8 @@
 				5CFC66CCE15D6A2176A8D8B1 /* 【MacOS】🌐CocoaPods源自动选择.command */,
 				1609F8FC098BD40215CEE24C /* 【MacOS】🌐CocoaPods网络适配.command */,
 			);
-			path = ScriptsByPods;
+			name = ScriptsByPods;
+			path = "Scripts/ScriptsByPods";
 			sourceTree = "<group>";
 		};
 		B26E838E0F4B90ADB706A41D /* save_device_ipa_after_build.command */ = {
@@ -349,7 +354,8 @@
 				B26E838E0F4B90ADB706A41D /* save_device_ipa_after_build.command */,
 				F90100042026110300000001 /* 【MacOS】🧪iOS自动巡检.command */,
 			);
-			path = ScriptsByDevTools;
+			name = ScriptsByDevTools;
+			path = "Scripts/ScriptsByDevTools";
 			sourceTree = "<group>";
 		};
 		E43398D04CD431C94C9E4E87 /* podfile_integration_test.rb */ = {
@@ -536,7 +542,7 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
-				"$(SRCROOT)/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command",
+				"$(SRCROOT)/Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command",
 			);
 			name = "Save Build IPA";
 			outputFileListPaths = (
@@ -546,7 +552,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/zsh;
-			shellScript = "if [[ \"${JOBS_SKIP_BUILD_IPA:-NO}\" == YES ]]; then\n  print -r -- 'note: JOBS_SKIP_BUILD_IPA=YES, skipping IPA packaging.'\nelse\n  /bin/zsh \"${SRCROOT}/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\nfi\n";
+			shellScript = "if [[ \"${JOBS_SKIP_BUILD_IPA:-NO}\" == YES ]]; then\n  print -r -- 'note: JOBS_SKIP_BUILD_IPA=YES, skipping IPA packaging.'\nelse\n  /bin/zsh \"${SRCROOT}/Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\nfi\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -744,8 +750,8 @@
 				INFOPLIST_FILE = JobsSwiftUIBaseConfigDemo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JobsSwiftUIBaseConfigDemo;
 				INFOPLIST_KEY_LSRequiresIPhoneOS = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo for your avatar or text recognition. Images are processed on this device.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record a temporary voice message in the voice playback demo.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo for your avatar or text recognition, or capture a photo or video for the media grid demo.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record a temporary voice message or capture audio for a video in the media grid demo.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -783,8 +789,8 @@
 				INFOPLIST_FILE = JobsSwiftUIBaseConfigDemo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JobsSwiftUIBaseConfigDemo;
 				INFOPLIST_KEY_LSRequiresIPhoneOS = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo for your avatar or text recognition. Images are processed on this device.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record a temporary voice message in the voice playback demo.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo for your avatar or text recognition, or capture a photo or video for the media grid demo.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record a temporary voice message or capture audio for a video in the media grid demo.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";

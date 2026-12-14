@@ -6,8 +6,8 @@
 //
 
 #if DEBUG
-import SwiftUI
 import UIKit
+import SwiftUI
 import Combine
 
 @MainActor

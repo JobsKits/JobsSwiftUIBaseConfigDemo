@@ -7,7 +7,7 @@
 
 import UIKit
 import XCTest
-import JobsPhotoSourceSheet
+import JobsPhotoSourceSheet  // 媒体来源选择面板
 
 final class JobsPhotoSourceSheetStabilityTests: XCTestCase {
 
@@ -30,7 +30,10 @@ final class JobsPhotoSourceSheetStabilityTests: XCTestCase {
             XCTAssertEqual(sheet.modalPresentationStyle, .overFullScreen)
             XCTAssertTrue(sheet.view.accessibilityViewIsModal)
             XCTAssertEqual(try button("test.sources.album", in: sheet).configuration?.title, "选相册")
-            XCTAssertEqual(try button("test.sources.camera", in: sheet).configuration?.title, "拍照片")
+            let camera = try button("test.sources.camera", in: sheet)
+            XCTAssertEqual(camera.configuration?.title, "📷 拍照片")
+            XCTAssertEqual(camera.configuration?.subtitle, "照片或视频")
+            XCTAssertEqual(camera.accessibilityLabel, "拍照片")
             XCTAssertEqual(try button("test.sources.cancel", in: sheet).configuration?.title, "返回")
         }
     }
@@ -44,9 +47,17 @@ final class JobsPhotoSourceSheetStabilityTests: XCTestCase {
             let camera = try button("jobs.photoSourceSheet.camera", in: sheet)
             let cancel = try button("jobs.photoSourceSheet.cancel", in: sheet)
 
-            XCTAssertNotNil(album.configuration?.image)
-            XCTAssertNotNil(camera.configuration?.image)
-            XCTAssertNil(cancel.configuration?.image)
+            let bounds = sheet.view.bounds
+            sheet.view.layoutIfNeeded()
+            let frames = [camera, album, cancel].map { $0.convert($0.bounds, to: sheet.view) }
+            for frame in frames {
+                XCTAssertEqual(frame.minX, bounds.minX, accuracy: 0.5)
+                XCTAssertEqual(frame.width, bounds.width, accuracy: 0.5)
+                XCTAssertGreaterThan(frame.height, 44)
+            }
+            XCTAssertLessThan(frames[0].maxY, frames[1].minY)
+            XCTAssertEqual(frames[2].minY - frames[1].maxY, 8, accuracy: 0.5)
+            XCTAssertEqual(frames[2].maxY, sheet.view.safeAreaLayoutGuide.layoutFrame.maxY, accuracy: 0.5)
             for option in [album, camera, cancel] {
                 var primaryActions = 0
                 option.enumerateEventHandlers { action, _, events, _ in
@@ -94,6 +105,7 @@ final class JobsPhotoSourceSheetStabilityTests: XCTestCase {
                                          albumTitle: "选相册",
                                          cameraTitle: "拍照片",
                                          cancelTitle: "返回",
+                                         cameraSubtitle: "照片或视频",
                                          accessibilityIdentifierPrefix: accessibilityPrefix,
                                          onAlbum: onAlbum,
                                          onCamera: onCamera)

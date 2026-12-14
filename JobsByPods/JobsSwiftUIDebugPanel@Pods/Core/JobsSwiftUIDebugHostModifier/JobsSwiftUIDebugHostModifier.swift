@@ -6,8 +6,8 @@
 //
 
 #if DEBUG
-import SwiftUI
 import UIKit
+import SwiftUI
 
 public extension View {
     func jobsSwiftUIDebugPanel() -> some View {

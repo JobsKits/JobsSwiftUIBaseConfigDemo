@@ -6,8 +6,8 @@
 //
 
 #if DEBUG
-import SwiftUI
 import UIKit
+import SwiftUI
 
 struct JobsSwiftUIDebugOverlayView: View {
     @ObservedObject var state: JobsSwiftUIDebugSceneState

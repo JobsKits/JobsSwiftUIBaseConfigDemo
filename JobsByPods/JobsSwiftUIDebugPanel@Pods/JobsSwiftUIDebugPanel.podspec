@@ -16,4 +16,11 @@ Pod::Spec.new do |spec|
   spec.exclude_files = ['**/.DS_Store', '**/Tests/**', '**/Examples/**', '**/build/**']
   spec.frameworks = ['SwiftUI', 'UIKit', 'Combine', 'Foundation']
   spec.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
+
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*Tests.swift'
+    test_spec.exclude_files = '**/.DS_Store'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = false
+  end
 end

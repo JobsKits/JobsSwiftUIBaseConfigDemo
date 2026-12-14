@@ -6,8 +6,8 @@
 //
 
 import UIKit
-import JobsListCellSwipeActions
-import JobsListCellContextMenu
+import JobsListCellContextMenu   // 列表单元格菜单
+import JobsListCellSwipeActions  // 列表单元格滑动操作
 
 @MainActor
 final class JobsAdvancedMessageRow {

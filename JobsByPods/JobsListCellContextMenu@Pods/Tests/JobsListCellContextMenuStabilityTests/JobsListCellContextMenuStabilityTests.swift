@@ -7,7 +7,7 @@
 
 import UIKit
 import XCTest
-import JobsListCellContextMenu
+import JobsListCellContextMenu  // 列表单元格菜单
 
 final class JobsListCellContextMenuStabilityTests: XCTestCase {
     @MainActor

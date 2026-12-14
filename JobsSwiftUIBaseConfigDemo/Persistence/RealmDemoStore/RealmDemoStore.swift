@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import Realm
+import Realm  // 本地对象数据存储
 
 @MainActor
 struct RealmDemoStore: LocalDatabaseDemoStore {

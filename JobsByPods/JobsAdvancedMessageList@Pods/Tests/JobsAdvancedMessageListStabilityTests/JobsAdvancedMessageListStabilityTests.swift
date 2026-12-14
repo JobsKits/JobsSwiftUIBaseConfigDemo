@@ -7,7 +7,7 @@
 
 import UIKit
 import XCTest
-import JobsAdvancedMessageList
+import JobsAdvancedMessageList  // 消息列表组件
 
 final class JobsAdvancedMessageListStabilityTests: XCTestCase {
 

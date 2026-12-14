@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import JobsSwiftUISearcher
+import JobsSwiftUISearcher  // SwiftUI 查找与搜索
 
 struct DemoSearchView: View {
 

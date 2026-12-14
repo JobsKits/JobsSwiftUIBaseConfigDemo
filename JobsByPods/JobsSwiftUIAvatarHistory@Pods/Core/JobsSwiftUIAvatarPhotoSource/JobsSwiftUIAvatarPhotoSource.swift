@@ -5,10 +5,9 @@
 //  Created by Jobs on 2026年11月29日，星期日.
 //
 
-import SwiftUI
 import UIKit
-
-import JobsPhotoSourceSheet
+import SwiftUI
+import JobsPhotoSourceSheet  // 媒体来源选择面板
 
 public extension View {
     func jobsAvatarPhotoSource(isPresented: Binding<Bool>,

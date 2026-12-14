@@ -5,9 +5,9 @@
 //  Created by Jobs on 2026年11月27日，星期五.
 //
 
-import AVFoundation
-import SwiftUI
 import UIKit
+import SwiftUI
+import AVFoundation
 
 @MainActor
 public struct JobsVoiceWaveform: View {

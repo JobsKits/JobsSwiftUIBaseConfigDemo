@@ -82,6 +82,12 @@ enum WorldClockTests {
                 }
             }
         }
+        let isDrag = FloatingClockGeometry.isDrag
+        expect(!isDrag(CGSize(width: 0, height: 0), false), "原地长按松手隐藏")
+        expect(!isDrag(CGSize(width: 5, height: 5), false), "小幅抖动不拖动")
+        expect(isDrag(CGSize(width: 0, height: -8), false), "达到阈值即拖动")
+        expect(isDrag(CGSize(width: 6, height: -6), false), "斜向拖动按直线距离判定")
+        expect(isDrag(CGSize(width: 0, height: 0), true), "拖回起点不误隐藏")
         let clock = JobsSwiftUIClock()
         clock.setActive(true)
         let first = clock.now

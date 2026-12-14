@@ -6,6 +6,7 @@
 //
 
 #import "JobsContactIndexView.h"
+#import <JobsAvatarInitials/JobsAvatarInitials-Swift.h>
 
 static const CGFloat JobsIndexArrowWidth = 10;
 static const CGFloat JobsIndexBubbleSide = 62;
@@ -91,42 +92,15 @@ static const CGFloat JobsIndexKeyHeight = 14;
 }
 
 + (NSString *)avatarTextForName:(NSString *)name {
-    NSString *trimmed = [name stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-    if (trimmed.length == 0) {
-        return @"#";
-    }
-    NSString *first = [trimmed substringWithRange:[trimmed rangeOfComposedCharacterSequenceAtIndex:0]];
-    NSString *uppercase = first.uppercaseString;
-    return NSMaxRange([uppercase rangeOfComposedCharacterSequenceAtIndex:0]) == uppercase.length ? uppercase : first;
+    return [JobsAvatarInitials textForName:name];
 }
 
-static const uint32_t JobsAvatarPalette[] = {
-    0xA33549, 0xA45225, 0x8B6416, 0x397348, 0x216F6D,
-    0x236B9B, 0x4859A4, 0x6A4B94, 0x8D4779, 0x546580,
-};
-
 + (NSUInteger)avatarPaletteIndexForName:(NSString *)name {
-    NSString *trimmed = [name stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-    NSString *normalized = [[trimmed precomposedStringWithCompatibilityMapping]
-        lowercaseStringWithLocale:[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"]];
-    if (normalized.length == 0) {
-        return sizeof(JobsAvatarPalette) / sizeof(JobsAvatarPalette[0]) - 1;
-    }
-    NSData *data = [normalized dataUsingEncoding:NSUTF8StringEncoding];
-    const uint8_t *bytes = data.bytes;
-    uint32_t hash = 2166136261u;
-    for (NSUInteger i = 0; i < data.length; i++) {
-        hash = (hash ^ bytes[i]) * 16777619u;
-    }
-    return hash % (sizeof(JobsAvatarPalette) / sizeof(JobsAvatarPalette[0]));
+    return (NSUInteger)[JobsAvatarInitials paletteIndexForName:name];
 }
 
 + (UIColor *)avatarBackgroundColorForName:(NSString *)name {
-    uint32_t rgb = JobsAvatarPalette[[self avatarPaletteIndexForName:name]];
-    return [UIColor colorWithRed:((rgb >> 16) & 0xff) / 255.0
-                           green:((rgb >> 8) & 0xff) / 255.0
-                            blue:(rgb & 0xff) / 255.0
-                           alpha:1];
+    return [JobsAvatarInitials backgroundColorForName:name];
 }
 
 

@@ -7,7 +7,7 @@
 
 import UIKit
 import XCTest
-import JobsContactIndex
+import JobsContactIndex  // 联系人索引控件
 
 final class JobsContactIndexStabilityTests: XCTestCase {
 

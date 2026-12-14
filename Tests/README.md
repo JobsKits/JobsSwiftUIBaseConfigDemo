@@ -30,7 +30,7 @@
 
 ## 三、<span id="world-clock-tests">世界时钟与浮钟边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-[WorldClockTests.swift](./WorldClockTests.swift)直接与 [WorldClockCatalog](../JobsSwiftUIBaseConfigDemo/WorldClockCatalog.swift)、[JobsSwiftUIClock](../JobsSwiftUIBaseConfigDemo/JobsSwiftUIClock.swift)、[FloatingClockGeometry](../JobsSwiftUIBaseConfigDemo/FloatingClockGeometry.swift) 一起用 `swiftc` 编译为仓外可执行文件。测试实际系统时区、ICU格式与主RunLoop的Combine计时，不用伪造时钟实现替代生产代码。当前90项断言覆盖冬夏偏移全量／去重、UTC−12补齐、巴黎纽约夏令时跳变、30／45分钟、当地跨日星期、十语城市、12／24小时午夜正午边界、不同可用区域的四边保位、真实启停与时区通知。后续时区数据库变更应以同一瞬间的系统规则为准，不固定代表数量。
+[WorldClockTests.swift](./WorldClockTests.swift)直接与 [WorldClockCatalog](../JobsSwiftUIBaseConfigDemo/WorldClockCatalog.swift)、[JobsSwiftUIClock](../JobsSwiftUIBaseConfigDemo/JobsSwiftUIClock.swift)、[FloatingClockGeometry](../JobsSwiftUIBaseConfigDemo/FloatingClockGeometry.swift) 一起用 `swiftc` 编译为仓外可执行文件。测试实际系统时区、ICU格式与主RunLoop的Combine计时，不用伪造时钟实现替代生产代码。当前 95 项断言覆盖原地长按、小幅抖动、8 pt 阈值、斜向移动、拖回原点、冬夏偏移全量／去重、UTC−12补齐、巴黎纽约夏令时跳变、30／45分钟、当地跨日星期、十语城市、12／24小时午夜正午边界、不同可用区域的四边保位、真实启停与时区通知。后续时区数据库变更应以同一瞬间的系统规则为准，不固定代表数量。
 
 此测试不运行SwiftUI手势或画面，不把几何算法断言视为设备字号、主题和拖动验收；当前构建与UI验证见[骨架盘点](../项目相关报告/App骨架功能盘点.md#world-clock-requirement)。
 

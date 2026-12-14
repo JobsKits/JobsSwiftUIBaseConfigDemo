@@ -5,14 +5,13 @@
 //  Created by Jobs on 2026年11月27日，星期五.
 //
 
+import UIKit
+import SwiftUI
+import PhotosUI
 import AudioToolbox
 import AVFoundation
-import PhotosUI
-import SwiftUI
-import UIKit
 import UniformTypeIdentifiers
-
-import JobsSwiftUIAvatarHistory
+import JobsSwiftUIAvatarHistory  // SwiftUI 头像历史组件
 
 struct JobsAvatarHistoryDemoView: View {
     private enum PhotoIssue {

@@ -5,8 +5,8 @@
 //  Created by Jobs on 2026年11月28日，星期六.
 //
 
-import AVFoundation
 import SwiftUI
+import AVFoundation
 
 @MainActor
 public struct JobsSwiftUIAvatarVideo<Poster: View>: View {

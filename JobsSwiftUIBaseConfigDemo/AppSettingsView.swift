@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import JobsSwiftUISideDrawer
+import JobsSwiftUISideDrawer  // SwiftUI 侧边抽屉
 
 struct AppSettingsView: View {
     @EnvironmentObject private var preferences: AppPreferences
@@ -76,7 +76,7 @@ struct AppSettingsView: View {
                     .accessibilityIdentifier("jobs.settings.collapseOnDemoReturn")
                 Toggle(AppText.text("悬浮时间"), isOn: $preferences.showFloatingClock)
                     .accessibilityIdentifier("jobs.settings.floatingClock")
-                Text(AppText.text("短按查看世界时钟，长按拖动"))
+                Text(AppText.text("短按查看世界时钟，原地长按松手隐藏，长按拖动可移位"))
                     .font(.footnote)
                     .foregroundStyle(AppPalette.secondaryText)
             }
