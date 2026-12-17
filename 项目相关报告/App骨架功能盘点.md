@@ -35,6 +35,7 @@
 - [十五、消息](#message-list-20261129)
 - [十六、WebSocket 双向通信](#websocket-lan-chat)
 - [十七、本地组件稳定性测试](#pods-stability-20261204)
+- [离线消息恢复与确认去重](#jobs-mobile-db)
 
 </details>
 <!-- jobs-toc:end -->
@@ -48,6 +49,8 @@
 2026-12-12 已使用 iOS 27.2 模拟器运行生产色板。八个角色在两种外观下的 16 个 RGB 均与预期一致。首页功能菜单、折叠卡与 OCR 页的说明文字、禁用文字和主操作底色也由 AppPalette 提供。本轮验收覆盖独立主题组件，完整 App 页面尚待端到端验证。
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+**2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
 
 首页导航核对日期为 2026-11-24。本文记录 App 骨架增量及各阶段验证证据，当前首页、侧滑和搜索接线汇总于 [首页 UI 对齐](#swiftui-home-ui-alignment)。
 
@@ -341,5 +344,21 @@ Xcode 27.2 在 iPhone 17／iOS 27.2 模拟器上实跑全部 13 套 `Stability` 
 **2026-12-12 Demo 源码归档。** 首页 3 个分组有对应的源码目录说明。已迁移 39 项自维护示例或配套源码，导航注册、条目顺序、默认值、持久化键和页面生命周期沿用原实现。[Section 源码目录](<../JobsSwiftUIBaseConfigDemo/Demos/README.md>)。
 
 验证通过的检查包括 Xcode 工程文件解析、Section README 内的本地链接和文件路径。已核对 39 个归档源码 target 成员与 Swift 文件语法；组件速览使用同一份数据库及实用 UI 页面。 此次验证范围为迁移后的源码与工程引用。
+
+## <span id="jobs-mobile-db">离线消息恢复与确认去重</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+2026-12-15，[**JobsMobileDB**](<../JobsByPods/JobsMobileDB@Pods/README.md>) 0.1.0-dev，由 [**CocoaPods**](https://cocoapods.org/) 按[依赖清单](../Podfile.deps)接入[本地模块](../JobsByPods/JobsMobileDB@Pods/JobsMobileDB.podspec)，内置 [**SQLite**](https://www.sqlite.org/) 3.53.0。仅限明文样例。
+
+| 资产 | 入口与行为 | 源码或证据 |
+| --- | --- | --- |
+| 入口与显示 | 首页 → 数据库 → [**JobsMobileDB**](<../JobsByPods/JobsMobileDB@Pods/README.md>)。复用首页导航栈，用分段选择器切换账号。沿用宿主语言、语义色和动态字号 | [注册](<../JobsSwiftUIBaseConfigDemo/DemoFeature.swift>) · [页面](<../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemoView.swift>) · [十语资源](<../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemo.json>) |
+| 默认与持久化 | 进入时读取账号 A，首次为空。A、B 各自在应用私有目录 `Application Support/JobsMobileDBDemo` 持有独立文件。每页 50 条，按编号倒序。重置需确认，只清空当前账号的样例和待发队列 | [调用与释放](<../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemoStore.swift>) |
+| 线程与生命周期 | 独立执行器调用，页面退出时取消消费结果。操作期间冻结重复触发，释放每次响应缓冲区。每次写入后关库重开核对。应用终止后再进页面仍能读到待发 1 条 | [冷启动](./JobsMobileDB/cold.png) |
+| 预期与实测 | 生成 1,000 条并离线发一条。重启后总数 1,001，待发 1，已发送 0。重复确认后待发 0、已发送 1，总数不变。回滚、翻页、切 B 为 0、切回 A 为 1,001、确认重置清零和返回均通过 | [双确认](./JobsMobileDB/ack.png) · [实测记录](./JobsMobileDB/实测记录.tsv) |
+| 独立压测 | 同一设备在独立库生成 10,000 条、关库重开并核对，核心返回 72.40 ms。页面仍显示账号 A 的 1,001 条。耗时包含数据库操作和核对，不含界面绘制，单次样本不代表真机性能 | [压测结果](./JobsMobileDB/bench.png) |
+
+[模块测试](../JobsByPods/JobsMobileDB@Pods/Tests/JobsMobileDBStabilityTests/JobsMobileDBStabilityTests.swift)覆盖重复提交、重开和无效请求。应用通过 `JobsMobileDBKit` 访问同一份原生库。上表为首轮界面实测。[本地组件复验](./JobsMobileDB/CocoaPods.json)通过。按[锁文件](../Podfile.lock)安装后，调试和发布配置均完成模拟器构建、打包、四个数据库符号与十语资源核验，组件测试各通过 2 项。调试版从注册路由直达演示页，核实了离线发送、终止进程后恢复、重开与双确认。
+
+此前在隔离副本中使用 [**Xcode**](https://developer.apple.com/xcode/) 27.2（27B52），调试构建，iPhone 17 模拟器，[**iOS**](https://developer.apple.com/ios/) 27.2（24B8117），arm64。使用临时 [**XCUITest**](https://developer.apple.com/documentation/xcuiautomation) 从首页点击，逐步记录界面与耗时。首次不终止应用时独立压测耗时 51.06 ms，表内采用补测冷启动后的那轮结果。工作流文件已通过 [**actionlint**](https://github.com/rhysd/actionlint) 1.7.12。远端同一提交运行、真机、十种语言与全部主题的逐组合检查待验。
 
 <a id="🔚" href="#前言">返回首页</a>

@@ -17,6 +17,8 @@
 
 ---
 
+安装与更新共用 [终端输出说明](jobs_pod_output.rb/README.md) 中的 `jobs_pod_output.rb`。移动工程时保留同名目录，项目根目录终端、Xcode、Sourcetree 与 Finder 入口均可使用它。
+
 * 每份自维护脚本均放在与完整文件名一致的目录内，包含真实脚本和对应 `README.md`。系统 Shell 入口使用 `【MacOS】`；挂载 Xcode Behavior 的入口使用 `【MacOS@Xcode】`；Ruby 辅助与测试脚本保留 `.rb` 原名，不添加系统前缀。复制时保留整个 `ScriptsByPods`，以携带全部相对依赖。
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->

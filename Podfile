@@ -1,5 +1,9 @@
 # pod install --repo-update
 # ================================== Podfile ==================================
+# 直连终端共用展示逻辑，Xcode 和 Sourcetree 已有输出管道时不重复接管。
+require_relative 'Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb'
+JobsPodOutput.attach!
+
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 require 'fileutils'
 require 'shellwords'
@@ -178,6 +182,10 @@ def jobs_patch_pods_project!(installer)
         'IPHONEOS_DEPLOYMENT_TARGET'    => JOBS_DEPLOYMENT_TARGET
       }
     )
+    # 这三个共享 Pod 的源码通配符会误收 SwiftPM 清单，清单只供 SwiftPM 解析。
+    if %w[JobsGetWindow JobsSwiftBaseDefines JobsTextTools].include?(target.name)
+      jobs_apply_build_settings!(target, 'EXCLUDED_SOURCE_FILE_NAMES' => '$(inherited) Package.swift')
+    end
     if target.name == 'JobsSwiftUIDebugPanel'
       target.build_configurations.each do |config|
         next unless config.name == 'Debug'

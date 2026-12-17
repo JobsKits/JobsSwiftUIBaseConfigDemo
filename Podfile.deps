@@ -27,6 +27,7 @@ def jobsSwiftUIBaseConfigDemoPods
   pod 'JobsSwiftUIVoicePlayback', :path => 'JobsByPods/JobsSwiftUIVoicePlayback@Pods',   :testspecs => ['Stability']
   pod 'JobsAvatarInitials',       :path => 'JobsByPods/JobsAvatarInitials@Pods',         :testspecs => ['Stability']
   pod 'JobsContactIndex',         :path => 'JobsByPods/JobsContactIndex@Pods',           :testspecs => ['Stability']
+  pod 'JobsMobileDB',             :path => 'JobsByPods/JobsMobileDB@Pods',               :testspecs => ['Stability']
   pod 'JobsListCellSwipeActions', :path => 'JobsByPods/JobsListCellSwipeActions@Pods',   :testspecs => ['Stability']
   pod 'JobsListCellContextMenu',  :path => 'JobsByPods/JobsListCellContextMenu@Pods',    :testspecs => ['Stability']
   pod 'JobsAdvancedMessageList',  :path => 'JobsByPods/JobsAdvancedMessageList@Pods',    :testspecs => ['Stability']

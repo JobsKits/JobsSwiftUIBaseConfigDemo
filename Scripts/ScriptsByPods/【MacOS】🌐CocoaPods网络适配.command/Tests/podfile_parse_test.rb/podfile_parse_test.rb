@@ -261,11 +261,19 @@ raise '公共源声明不唯一' unless podfile.sources.length == 1
 raise '公共源不是已允许的官方来源' unless JobsCocoaPodsSource::SOURCE_URLS.include?(podfile.sources.first)
 
 target = podfile.target_definitions.fetch('JobsSwiftUIBaseConfigDemo')
-expected_dependencies = %w[JobsSwiftUICodeGraphHook JobsSwiftUIDebugPanel]
-raise '原有本地依赖被改变' unless target.dependencies.map(&:name) == expected_dependencies
-expected_dependencies.each do |name|
-  dependency = target.dependencies.find { |value| value.name == name }
-  raise "本地路径失效：#{name}" unless File.directory?(File.join(project_root, dependency.external_source.fetch(:path)))
+# 将网络挂载后的依赖与当前独立声明逐项对比，包含按本机资源启用的可选依赖。
+declarations = Pod::Podfile.from_ruby(Pathname.new(project_root).join('Podfile.deps'))
+expected = declarations.target_definitions.fetch(target.name).dependencies
+identity = ->(dep) { [dep.name, dep.requirement.to_s, dep.external_source] }
+raise '原有依赖或来源被改变' unless target.dependencies.map(&identity) == expected.map(&identity)
+%w[JobsSwiftUICodeGraphHook JobsSwiftUIDebugPanel].each do |name|
+  raise "必要依赖缺失：#{name}" unless expected.any? { |dep| dep.name == name }
+end
+target.dependencies.each do |dependency|
+  path = dependency.external_source && dependency.external_source[:path]
+  next unless path
+
+  raise "本地路径失效：#{dependency.name}" unless File.directory?(File.expand_path(path, project_root))
 end
 raise '原有 post_install 未保留' unless podfile.instance_variable_get(:@post_install_callback)
 raise '原有 post_integrate 未保留' unless podfile.instance_variable_get(:@post_integrate_callback)

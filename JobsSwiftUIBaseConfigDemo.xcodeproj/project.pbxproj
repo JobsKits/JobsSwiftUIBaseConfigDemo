@@ -77,7 +77,7 @@
 		04485176CE6344B6CF9DAA1A /* Exceptions for "JobsSwiftUIBaseConfigDemo" folder in "JobsSwiftUIBaseConfigDemo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				"Demos/README.md",
+				Demos/README.md,
 				"Demos/Section@实用UI@Sys/README.md",
 				"Demos/Section@数据库/README.md",
 				"Demos/Section@组件速览/README.md",
@@ -118,11 +118,11 @@
 			path = JobsSwiftUIWidgetShared;
 			sourceTree = "<group>";
 		};
-		EB01CCB94A30824F657B0CEB /* ScriptsByPods */ = {
+		EB01CCB94A30824F657B0CEB /* Scripts/ScriptsByPods */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 			);
-			path = "Scripts/ScriptsByPods";
+			path = Scripts/ScriptsByPods;
 			sourceTree = "<group>";
 		};
 		F71515152026111500000001 /* 项目相关报告 */ = {
@@ -252,7 +252,7 @@
 			isa = PBXGroup;
 			children = (
 				F71515152026111500000001 /* 项目相关报告 */,
-				EB01CCB94A30824F657B0CEB /* ScriptsByPods */,
+				EB01CCB94A30824F657B0CEB /* Scripts/ScriptsByPods */,
 				295AF2495EF63E5CAFF57593 /* JobsSwiftUIBaseConfigDemo */,
 				80023A98CCD749DA089BA462 /* JobsSwiftUIWidgetExtension */,
 				E4A7CA93B5B4CEBAA9CED0DD /* JobsSwiftUIWidgetShared */,
@@ -308,7 +308,7 @@
 				1609F8FC098BD40215CEE24C /* 【MacOS】🌐CocoaPods网络适配.command */,
 			);
 			name = ScriptsByPods;
-			path = "Scripts/ScriptsByPods";
+			path = Scripts/ScriptsByPods;
 			sourceTree = "<group>";
 		};
 		B26E838E0F4B90ADB706A41D /* save_device_ipa_after_build.command */ = {
@@ -355,7 +355,7 @@
 				F90100042026110300000001 /* 【MacOS】🧪iOS自动巡检.command */,
 			);
 			name = ScriptsByDevTools;
-			path = "Scripts/ScriptsByDevTools";
+			path = Scripts/ScriptsByDevTools;
 			sourceTree = "<group>";
 		};
 		E43398D04CD431C94C9E4E87 /* podfile_integration_test.rb */ = {

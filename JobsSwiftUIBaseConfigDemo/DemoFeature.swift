@@ -48,6 +48,7 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     case fmdb
     case realm
     case coreData
+    case jobsMobileDB
     case rustOCR
     case appJump
 #if DEBUG
@@ -57,7 +58,7 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     /// rawValue 对每个 case 唯一且稳定，适合作为视图身份和持久化值。
     var id: String { rawValue }
 
-    static let databaseFeatures: [DemoFeature] = [.fmdb, .realm, .coreData]
+    static let databaseFeatures: [DemoFeature] = [.fmdb, .realm, .coreData, .jobsMobileDB]
 
     /// Swift 允许只含一个表达式的分支省略 `return`。
     var title: String {
@@ -117,6 +118,7 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .realm: AppText.text("Realm 本地数据库")
         /// 使用实际 SQLite 存储的 Core Data 教学入口。
         case .coreData: AppText.text("Core Data 本地数据库")
+        case .jobsMobileDB: "JobsMobileDB"
         case .rustOCR: AppText.text("Rust OCR 离线识别")
         case .appJump: AppText.text("应用间跳转")
 #if DEBUG
@@ -181,6 +183,7 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .countdownButton: AppText.text("自定义起止秒数、前缀和后缀")
         /// 概括持久化的完整增删改查。
         case .fmdb, .realm, .coreData: AppText.text("新增、查询、修改和删除，重启后保留数据")
+        case .jobsMobileDB: JobsMobileDBDemoView.text("send") + " · " + JobsMobileDBDemoView.text("ack")
         case .rustOCR: AppText.text("同一 Rust 核心，图片识别完全离线")
         case .appJump: AppText.text("打开同一设备上的其他 Demo 应用")
 #if DEBUG
@@ -247,6 +250,7 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .realm: "square.stack.3d.up"
         /// 数据库使用独立打包的 iconfont 矢量资源。
         case .coreData: ""
+        case .jobsMobileDB: "externaldrive.badge.checkmark"
         case .rustOCR: "doc.text.viewfinder"
         case .appJump: "arrow.up.right.square"
 #if DEBUG
@@ -343,6 +347,7 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         case .realm: LocalDatabaseDemoView(store: RealmDemoStore(), identifier: rawValue)
         /// 构建真实模型与本地存储的演示页。
         case .coreData: CoreDataDemoView()
+        case .jobsMobileDB: JobsMobileDBDemoView()
         case .rustOCR: RustOCRDemoView()
         case .appJump: AppJumpDemoView()
 #if DEBUG

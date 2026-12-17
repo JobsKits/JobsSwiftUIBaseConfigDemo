@@ -25,8 +25,10 @@ jobs:
     defaults:
       run:
         shell: bash
+        working-directory: SwiftUI
     env:
       CONFIGURATION: ${{ matrix.configuration }}
+      SWIFT_PODS_SHA: dcd3fb781350cf74758f63bb08d00cbecb9c3805
       JOBS_SKIP_CODEGRAPH: '1'
       JOBS_SPECS_SOURCE: cdn
       COCOAPODS_DISABLE_STATS: 'true'
@@ -35,7 +37,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          path: SwiftUI
           persist-credentials: false
+
+      - name: Checkout shared Swift Pods next to SwiftUI
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: JobsKits/JobsSwiftBaseConfigDemo
+          ref: ${{ env.SWIFT_PODS_SHA }}
+          path: JobsBaseConfig@JobsSwiftBaseConfigDemo
+          persist-credentials: false
+          sparse-checkout: |
+            JobsByPods/JobsGetWindow@Pods
+            JobsByPods/JobsMediaGrid@Pods
+            JobsByPods/JobsSwiftBaseDefines@Pods
+            JobsByPods/JobsSwiftBlock@Pods
+            JobsByPods/JobsSwiftDSL@Pods
+            JobsByPods/JobsTextTools@Pods
 
       - name: Select Xcode and verify Duo SDK
         run: |
@@ -53,6 +71,26 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
+
+      - name: Verify shared Swift Pods against Podfile.lock
+        run: |
+          set -euo pipefail
+          swift_repo=../JobsBaseConfig@JobsSwiftBaseConfigDemo
+          test "$(git -C "$swift_repo" rev-parse HEAD)" = "$SWIFT_PODS_SHA"
+          git -C "$swift_repo" sparse-checkout list > "$RUNNER_TEMP/swiftui-evidence/swift-pods.txt"
+          ruby -ryaml - "$swift_repo" "$RUNNER_TEMP/swiftui-evidence/swift-pods.txt" <<'RUBY'
+          repo, inventory = ARGV
+          sources = YAML.safe_load_file("Podfile.lock", permitted_classes: [Symbol]).fetch("EXTERNAL SOURCES")
+          locked = sources.filter_map do |name, source|
+            path = source[:path]
+            next unless path&.start_with?("../")
+            spec = File.join(path, "#{name}.podspec")
+            abort "Missing locked podspec: #{spec}" unless File.file?(spec) && File.size?(spec)
+            path
+          end
+          checked_out = File.readlines(inventory, chomp: true).map { |path| File.join(repo, path) }
+          abort "Swift Pods differ from Podfile.lock: #{checked_out} vs #{locked}" unless checked_out.sort == locked.sort
+          RUBY
 
       - name: Install CocoaPods
         timeout-minutes: 5
