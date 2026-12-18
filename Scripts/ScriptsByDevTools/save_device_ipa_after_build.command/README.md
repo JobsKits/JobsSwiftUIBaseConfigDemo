@@ -28,7 +28,7 @@ save_device_ipa_after_build.command/
 /bin/zsh './save_device_ipa_after_build.command'
 ```
 
-3、未识别到 Xcode 构建环境且没有可交互标准输入时，直接报错退出。自述标题红色加粗、正文蓝色常规；非彩色终端、`TERM=dumb`、`NO_COLOR`、`PLAIN_OUTPUT=1` 或 Sourcetree 纯文本标志下不输出颜色控制码。
+3、未识别到 Xcode 构建环境且没有可交互标准输入时，直接报错退出。自述标题和正文统一绿色；非彩色终端、`TERM=dumb`、`NO_COLOR`、`PLAIN_OUTPUT=1` 或 Sourcetree 纯文本标志下不输出颜色控制码。
 
 4、保留旧的 [`.sh` 入口](../save_device_ipa_after_build.sh)作为兼容转发，环境变量和退出码传给唯一 `.command` 实现；当前工程构建阶段直接调用新路径，不重复挂载。
 
