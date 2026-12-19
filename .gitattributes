@@ -29,7 +29,6 @@
 "/JobsSwiftUIBaseConfigDemo/Demos/Section@\345\256\236\347\224\250UI@Sys/README.md" filter=jobs-markdown-toc
 "/JobsSwiftUIBaseConfigDemo/Demos/Section@\346\225\260\346\215\256\345\272\223/README.md" filter=jobs-markdown-toc
 "/JobsSwiftUIBaseConfigDemo/Demos/Section@\347\273\204\344\273\266\351\200\237\350\247\210/README.md" filter=jobs-markdown-toc
-# jobs-markdown-toc:end
 "/Scripts/ScriptsByPods/\343\200\220MacOS\343\200\221codegraph_init.command/Tests/init_workflow_test.rb/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\343\200\220MacOS\343\200\221codegraph_init.command/Tests/interaction_test.rb/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\343\200\220MacOS\343\200\221\360\237\214\220CocoaPods\346\272\220\350\207\252\345\212\250\351\200\211\346\213\251.command/Tests/run_regression.rb/README.md" filter=jobs-markdown-toc
@@ -40,3 +39,13 @@
 "/Scripts/ScriptsByPods/\343\200\220MacOS\343\200\221\360\237\214\220CocoaPods\347\275\221\347\273\234\351\200\202\351\205\215.command/Tests/podfile_parse_test.rb/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\343\200\220MacOS\343\200\221\360\237\214\220CocoaPods\347\275\221\347\273\234\351\200\202\351\205\215.command/jobs_cocoapods_download_fallback.rb/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\343\200\220MacOS\343\200\221\360\237\214\220CocoaPods\347\275\221\347\273\234\351\200\202\351\205\215.command/jobs_cocoapods_network.rb/README.md" filter=jobs-markdown-toc
+"/JobsByPods/JobsAdvancedMessageList@Pods/README.md" filter=jobs-markdown-toc
+"/JobsByPods/JobsAvatarInitials@Pods/README.md" filter=jobs-markdown-toc
+"/JobsByPods/JobsSwiftUIAppDoor@Pods/README.md" filter=jobs-markdown-toc
+"/JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md" filter=jobs-markdown-toc
+"/JobsByPods/JobsSwiftUIVoicePlayback@Pods/README.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByAI.command/README.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByPods/jobs_pod_output.rb/README.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByPods/\343\200\220MacOS\343\200\221\360\237\247\271\346\201\242\345\244\215Xcode PIF\346\236\204\345\273\272\344\274\232\350\257\235.command/README.md" filter=jobs-markdown-toc
+# jobs-markdown-toc:end

@@ -39,6 +39,15 @@
     "JobsSwiftUIBaseConfigDemo/Demos/README.md",
     "JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/README.md",
     "JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/README.md",
-    "JobsSwiftUIBaseConfigDemo/Demos/Section@组件速览/README.md"
+    "JobsSwiftUIBaseConfigDemo/Demos/Section@组件速览/README.md",
+    "JobsByPods/JobsAdvancedMessageList@Pods/README.md",
+    "JobsByPods/JobsAvatarInitials@Pods/README.md",
+    "JobsByPods/JobsSwiftUIAppDoor@Pods/README.md",
+    "JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md",
+    "JobsByPods/JobsSwiftUIVoicePlayback@Pods/README.md",
+    "Scripts/ScriptsByAI.command/README.md",
+    "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md",
+    "Scripts/ScriptsByPods/jobs_pod_output.rb/README.md",
+    "Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md"
   ]
 }
