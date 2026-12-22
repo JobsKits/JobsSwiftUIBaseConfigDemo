@@ -156,15 +156,17 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id="前言">前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：1511（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 面向已有 [**UIKit**](https://developer.apple.com/documentation/uikit) 基础的 SwiftUI 开发笔记。按状态归属、视图身份、布局、任务生命周期和框架互操作组织正文；面试问答集中在文章末尾。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、<font id="ui-section-1">使用与运行边界</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 语言机制在 [**Swift 相关经验**](/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsSwiftBaseConfigDemo/SwiftDoc.md/Swift相关经验.md/Swift相关经验.md) 维护；本页集中说明 SwiftUI 的使用方式与生产边界。
 
 - 语法部分：**它是什么 → UIKit 类比 → Demo → 运行效果 → 推荐场景 / 边界**。
 - 面试部分：<a href="#faq" style="color:red;font-weight:bold;">末尾 FAQ</a>统一使用**问题 → 期望回答 → 追问与答案**。所有追问都附答案。
 - 快速查阅：<a href="#decision" style="color:red;font-weight:bold;">第二十章选型表</a>；第一次练习：<a href="#first-demo" style="color:red;font-weight:bold;">第三章计数器</a>；综合练习：<a href="#todo-demo" style="color:red;font-weight:bold;">第十九章待办清单</a>。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、<font id="ui-section-1">使用与运行边界</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1、<font id="ui-1-1">Swift、SwiftUI 与 UIKit 的关系</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

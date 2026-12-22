@@ -23,6 +23,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：85（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本说明记录 `JobsSwiftUIBaseConfigDemo` 的入口、原生 [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) Debug 工具 Pod、环境配置与验证方式。系统组件 Demo 使用 [**Swift**](https://www.swift.org/) / SwiftUI；调试模块独立下沉到本地 Pod，Release 不链接该模块。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、工程入口与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

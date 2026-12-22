@@ -125,11 +125,11 @@
 			path = Scripts/ScriptsByPods;
 			sourceTree = "<group>";
 		};
-		F71515152026111500000001 /* 项目相关报告 */ = {
+		F71515152026111500000001 /* .项目相关报告 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 			);
-			path = "项目相关报告";
+			path = ".项目相关报告";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -251,7 +251,7 @@
 		A00000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				F71515152026111500000001 /* 项目相关报告 */,
+				F71515152026111500000001 /* .项目相关报告 */,
 				EB01CCB94A30824F657B0CEB /* Scripts/ScriptsByPods */,
 				295AF2495EF63E5CAFF57593 /* JobsSwiftUIBaseConfigDemo */,
 				80023A98CCD749DA089BA462 /* JobsSwiftUIWidgetExtension */,

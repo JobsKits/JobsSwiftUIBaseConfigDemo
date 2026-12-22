@@ -57,9 +57,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-**JobsSwiftUIBaseConfigDemo** 是面向 [**iOS**](https://developer.apple.com/ios/) 开发者的 [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 示例工程。你可以在「功能实验室」体验导航、媒体交互和本地存储，再从[功能清单](#swiftui-features)打开对应源码。
+> 当前总行数：449（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-第一次使用，先按[运行方式](#swiftui-run)启动应用。点首页右上角的省略号，搜索「消息」，分别打开「一般站内信」和「进阶系统消息」，对比列表跳转与模态展示。
+**JobsSwiftUIBaseConfigDemo** 是面向 [**iOS**](https://developer.apple.com/ios/) 开发者的 [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 示例工程。你可以在「功能实验室」体验导航、媒体交互和本地存储，再从[功能清单](#swiftui-features)打开对应源码。
 
 ## 一、<span id="swiftui-project">工程信息</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -68,6 +68,7 @@
 - **工程配置**　在 [`JobsSwiftUIBaseConfigDemo.xcodeproj`](./JobsSwiftUIBaseConfigDemo.xcodeproj) 中查看主应用的签名与构建设置。Bundle ID 为 `com.jobs.jobsswiftuibaseconfigdemo`。详见[工程框架配置方案](./SwiftUIDoc.md/SwiftUI工程项目框架配置方案@Jobs.md/SwiftUI工程项目框架配置方案@Jobs.md)。
 - **应用入口**　[`JobsSwiftUIBaseConfigDemoApp.swift`](./JobsSwiftUIBaseConfigDemo/JobsSwiftUIBaseConfigDemoApp.swift) 创建窗口，[DemoHomeView](./JobsSwiftUIBaseConfigDemo/DemoHomeView.swift) 管理导航栈。
 - **功能实验室**　[DemoListView](./JobsSwiftUIBaseConfigDemo/DemoListView.swift) 展示分组列表，[DemoGalleryGrid](./JobsSwiftUIBaseConfigDemo/Demos/Section@组件速览/DemoGalleryGrid.swift) 提供网格速览。两种入口都通过 [DemoFeature](./JobsSwiftUIBaseConfigDemo/DemoFeature.swift) 打开[示例页面](./JobsSwiftUIBaseConfigDemo/Demos/)。
+- [**JobsRemoteKits**](<./.项目相关报告/App骨架功能盘点.md#jobs-remote-kits>)　首页「实用UI@Sys」或「组件速览」打开离线练习。开始共享后点画布验证拦截，申请控制并允许 30 秒，再次点击查看坐标。收回后仍可观看，停止共享清空画布。只操作练习画面。
 - **最近使用**　[DemoRecentHistory](./JobsSwiftUIBaseConfigDemo/DemoRecentHistory.swift) 按功能 ID 去重并保存最近打开的 30 项。[DemoRecentListView](./JobsSwiftUIBaseConfigDemo/DemoRecentListView.swift) 从侧滑菜单打开。
 - **依赖管理**　[**CocoaPods**](https://cocoapods.org/) 从 [Podfile](./Podfile) 加载 [Podfile.deps](./Podfile.deps)。除本仓组件和公共依赖外，还需要同级 <u>[**Swift**](https://www.swift.org/)</u> [UIKit 工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 的共享组件。版本与用途见[直接依赖清单](#statistics-dependencies)。
 - **本地组件**　[侧滑菜单](./JobsByPods/JobsSwiftUISideDrawer@Pods/)、[独立搜索](./JobsByPods/JobsSwiftUISearcher@Pods/)、[认证卡片](./JobsByPods/JobsSwiftUIAppDoor@Pods/)和[离线数据库](./JobsByPods/JobsMobileDB@Pods/README.md)可分别接入。[调试面板](./JobsByPods/JobsSwiftUIDebugPanel@Pods/README.md)仅在 Debug 构建中启用。
@@ -77,6 +78,8 @@
   - 通过 SSH 从 [Gitee 父仓](https://gitee.com/JobsGo/JobsBaseConfig) 检出时，子仓为 [`git@gitee.com:JobsGo/JobsSwiftUIBaseConfigDemo.git`](https://gitee.com/JobsGo/JobsSwiftUIBaseConfigDemo)。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、入口流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+第一次使用，先按[运行方式](#swiftui-run)启动应用。点首页右上角的省略号，搜索「消息」，分别打开「一般站内信」和「进阶系统消息」，对比列表跳转与模态展示。
 
 ```mermaid
 flowchart TD
@@ -705,6 +708,8 @@ xcodebuild \
 | 构建输出覆盖 | `Save Build IPA` 会在成功打包后清空 `build/` 并仅保留当前平台 IPA；DerivedData 应放在 `./DerivedData`，不要放进 `build/`。模拟器 IPA 不能用于真机分发 |
 
 ## 十一、<span id="iphone-duo">iPhone Duo 与动态窗口适配</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+2026-12-22 在 iOS 27.3 Duo 模拟器连续检查展开、闭合、半折、转向和再展开。首页浮钟始终默认停靠当前安全区右下，导航保持可见。浮钟与调试入口的实测范围见[首页资产盘点](./.项目相关报告/App骨架功能盘点.md)。
 
 以 [**Apple 的适配步骤**](https://developer.apple.com/iphone-duo/prepare/)及 Xcode 导出的 `app-resizability` 为检查依据，构建时使用 Xcode 27.1 / iOS 27.1 SDK 或更新版本；最低部署版本仍为 iOS 17。主界面保留 `WindowGroup`、`NavigationStack`、系统列表和弹层，由系统响应窗口尺寸与竖排栏变化。侧滑菜单按当前容器宽度布局。
 

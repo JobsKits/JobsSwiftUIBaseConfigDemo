@@ -7,14 +7,21 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-暂无章节。
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、登录卡片接入与回调](#usage)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 JobsSwiftUIAppDoor 提供登录、注册和忘记密码三种 SwiftUI 卡片，需要 iOS 17 或更高版本。组件处理键盘焦点、密码显示、输入清除、确认密码校验、用户名建议的高亮和行内提示。
+
+## 一、<span id="usage">登录卡片接入与回调</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ```ruby
 pod 'JobsSwiftUIAppDoor', :path => 'JobsByPods/JobsSwiftUIAppDoor@Pods'

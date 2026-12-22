@@ -23,6 +23,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：30（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `ScriptsByPods` 存放由 [**CocoaPods**](https://cocoapods.org/) 生命周期挂载的辅助脚本。
 
 当前工程业务代码保持纯原生 [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 演示，Debug 额外集成本地调试 Pod。`Podfile` 在安装前同步准备网络与选择公共 Specs 源，在安装集成完成后先解锁 PIF，再按可选模式前台生成 `.codegraph` 索引和 Markdown 图谱；所有能力由本工程内脚本包提供。

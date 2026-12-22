@@ -96,6 +96,8 @@ jobs:
         timeout-minutes: 5
         run: |
           set -euo pipefail
+          # 本地 Pod 的锁文件摘要取决于 JSON 的空数组格式。
+          gem install json --version 3.3.1 --no-document
           gem install cocoapods --version 1.17.0 --no-document 2>&1 | tee "$RUNNER_TEMP/swiftui-evidence/cocoapods-install.log"
 
       - name: Prepare the validated Rust toolchain
@@ -111,7 +113,7 @@ jobs:
         timeout-minutes: 5
         run: |
           set -euo pipefail
-          pod install --deployment --no-repo-update 2>&1 | tee "$RUNNER_TEMP/swiftui-evidence/pod-install.log"
+          ruby -e 'gem "json", "= 3.3.1"; load Gem.bin_path("cocoapods", "pod", "1.17.0")' -- install --deployment --no-repo-update 2>&1 | tee "$RUNNER_TEMP/swiftui-evidence/pod-install.log"
 
       - name: Build complete app
         run: |

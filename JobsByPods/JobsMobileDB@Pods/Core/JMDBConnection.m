@@ -7,10 +7,61 @@
 #import "jmdb.h"
 #import "JMDBConnection.h"
 
-static NSData *encode(NSDictionary *request) {
-    if (![NSJSONSerialization isValidJSONObject:request]) {
+// Retain submission-time values, even when the caller reuses mutable containers.
+static id snapshot(id value, NSUInteger depth) {
+    if (depth > 32) {
         return nil;
-    };return [NSJSONSerialization dataWithJSONObject:request options:0 error:nil];
+    }
+    if ([value isKindOfClass:NSString.class]) {
+        return [value copy];
+    }
+    if (value == NSNull.null || [value isKindOfClass:NSNumber.class]) {
+        return value;
+    }
+    if ([value isKindOfClass:NSArray.class]) {
+        NSArray *items = value;
+        NSMutableArray *changed = nil;
+        NSUInteger index = 0;
+        for (id item in items) {
+            id frozen = snapshot(item, depth + 1);
+            if (!frozen) {
+                return nil;
+            }
+            if (item != frozen) {
+                if (!changed) {
+                    changed = items.mutableCopy;
+                }
+                changed[index] = frozen;
+            }
+            ++index;
+        };return changed ?: items.copy;
+    }
+    if ([value isKindOfClass:NSDictionary.class]) {
+        NSDictionary *items = value;
+        NSMutableDictionary *changed = nil;
+        for (id key in items) {
+            if (![key isKindOfClass:NSString.class]) {
+                return nil;
+            }
+            id item = items[key];
+            id frozen = snapshot(item, depth + 1);
+            if (!frozen) {
+                return nil;
+            }
+            if (item != frozen) {
+                if (!changed) {
+                    changed = items.mutableCopy;
+                }
+                changed[key] = frozen;
+            }
+        };return changed ?: items.copy;
+    };return nil;
+}
+
+static NSData *encode(NSDictionary *request) {
+    if (!request || ![NSJSONSerialization isValidJSONObject:request]) {
+        return nil;
+    };return [NSJSONSerialization dataWithJSONObject:request options:0 error:NULL];
 }
 
 static NSDictionary *call(NSData *data) {
@@ -21,7 +72,7 @@ static NSDictionary *call(NSData *data) {
     if (result.data) {
         NSData *bytes = [NSData dataWithBytes:result.data length:result.size];
         jmdb_free(result);
-        NSDictionary *object = [NSJSONSerialization JSONObjectWithData:bytes options:0 error:nil];
+        NSDictionary *object = [NSJSONSerialization JSONObjectWithData:bytes options:0 error:NULL];
         if (object) {
             return object;
         }
@@ -33,10 +84,12 @@ static dispatch_queue_t worker(void) {
 }
 
 @interface JMDBConnection ()
+
 @property(nonatomic, copy) NSString *handle;
 @property(atomic) BOOL closed;
 @property(nonatomic) NSUInteger inflight;
 @property(nonatomic, strong) dispatch_group_t released;
+
 @end
 
 @implementation JMDBConnection
@@ -55,9 +108,9 @@ static dispatch_queue_t worker(void) {
     NSMutableDictionary *request = configuration.mutableCopy;
     request[@"op"] = @"open";
     request[@"path"] = file.isFileURL ? file.path : @"";
-    NSData *bytes = encode(request);
+    NSDictionary *command = snapshot(request, 0);
     dispatch_async(worker(), ^{
-        NSDictionary *result = call(bytes);
+        NSDictionary *result = call(encode(command));
         JMDBConnection *connection = nil;
         if ([result[@"ok"] boolValue]) {
             connection = [[self alloc] initWithHandle:result[@"handle"]];
@@ -89,9 +142,9 @@ static dispatch_queue_t worker(void) {
     }
     NSMutableDictionary *command = request.mutableCopy;
     command[@"handle"] = self.handle;
-    NSData *bytes = encode(command);
+    NSDictionary *frozen = snapshot(command, 0);
     dispatch_async(worker(), ^{
-        NSDictionary *result = call(bytes);
+        NSDictionary *result = call(encode(frozen));
         @synchronized (self) {
             self.inflight--;
         }

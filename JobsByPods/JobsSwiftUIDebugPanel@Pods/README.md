@@ -23,11 +23,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-`JobsSwiftUIDebugPanel` 是 iOS 17 起可用的本地 [**Swift**](https://www.swift.org/) / [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 调试工具 Pod。圆形 `UIButton` 通过 `UIViewRepresentable` 使用一张本地背景图，点击后在 `NavigationStack` 推出 `List`，首项固定为 App 环境切换，其后按配置顺序展示自定义动作。入口始终显示在面板上方，再次点击返回打开前的业务页面。
+> 当前总行数：115（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-面板 UI、环境列表和自定义目标页均使用 SwiftUI。原生 [**UIKit**](https://developer.apple.com/documentation/uikit) 仅用于场景窗口绑定、最高浮层、圆形入口的点击／拖动／长按仲裁、触摸穿透和 `UIHostingController` 承载，不依赖 UIKit 版调试面板，也没有其它业务 Pod 依赖。
+`JobsSwiftUIDebugPanel` 是 iOS 17 起可用的本地 [**Swift**](https://www.swift.org/) / [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 调试工具 Pod。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、功能与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+圆形 `UIButton` 通过 `UIViewRepresentable` 使用一张本地背景图，点击后在 `NavigationStack` 推出 `List`，首项固定为 App 环境切换，其后按配置顺序展示自定义动作。入口始终显示在面板上方，再次点击返回打开前的业务页面。
 
 | 功能 | 行为 |
 | --- | --- |
@@ -45,6 +47,8 @@
 长按隐藏后前后台切换不会恢复按钮。环境选择会跨进程保存，恢复顺序为“仍存在的已保存标识 → 默认标识 → 第一项”；已删除的环境配置不会继续作为当前环境。环境列表始终提供空态说明和重新加载入口。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、目录与职责 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+面板 UI、环境列表和自定义目标页均使用 SwiftUI。原生 [**UIKit**](https://developer.apple.com/documentation/uikit) 仅用于场景窗口绑定、最高浮层、圆形入口的点击／拖动／长按仲裁、触摸穿透和 `UIHostingController` 承载，不依赖 UIKit 版调试面板，也没有其它业务 Pod 依赖。
 
 ```text
 .

@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 SwiftUI 语音录制与播放组件。独立工程只需安装本地 Pod。播放器用 `AVAudioEngine` 读取宿主提供的文件，支持进度、暂停、关闭、波形定位与直接点击循环 1×／2×／3×／5× 倍速。
 
 ## 一、<span id="entry">入口与生命周期</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -29,6 +31,6 @@ SwiftUI 语音录制与播放组件。独立工程只需安装本地 Pod。播�
 
 ## 二、<span id="verification">验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-2026-11-27 在 Xcode 27.2 编译完整工作区，并在 iPhone 17（iOS 27.2 模拟器）验证倍速循环、5×实际进度、从波形中段开播、暂停时拖拽定位、系统麦克风授权、录音回放和左滑删除。通过临时目录前后对比确认删除录音及从搜索返回时的文件清理。[App 骨架功能盘点](../../项目相关报告/App骨架功能盘点.md#voice-playback-20261127)
+2026-11-27 在 Xcode 27.2 编译完整工作区，并在 iPhone 17（iOS 27.2 模拟器）验证倍速循环、5×实际进度、从波形中段开播、暂停时拖拽定位、系统麦克风授权、录音回放和左滑删除。通过临时目录前后对比确认删除录音及从搜索返回时的文件清理。[App 骨架功能盘点](../../.项目相关报告/App骨架功能盘点.md#voice-playback-20261127)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

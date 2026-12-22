@@ -29,10 +29,10 @@
     "Scripts/ScriptsByPods/【MacOS】codegraph_init.command/Tests/network_regression.rb/README.md",
     "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/README.md",
     "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/Coverage/CoverageTool.swift/README.md",
-    "项目相关报告/App骨架功能盘点.md",
-    "项目相关报告/CoreData使用核查.md",
+    ".项目相关报告/App骨架功能盘点.md",
+    ".项目相关报告/CoreData使用核查.md",
     "Tests/README.md",
-    "项目相关报告/RustOCR接入盘点.md",
+    ".项目相关报告/RustOCR接入盘点.md",
     "JobsByPods/JobsRustOCR@Pods/README.md",
     "JobsByPods/JobsRustOCR@Pods/Scripts/README.md",
     "JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/README.md",
@@ -49,5 +49,15 @@
     "Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md",
     "Scripts/ScriptsByPods/jobs_pod_output.rb/README.md",
     "Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md"
+  ],
+  "countOnly": [
+    ".github/README.md",
+    "JobsByPods/JobsContactIndex@Pods/README.md",
+    "JobsByPods/JobsListCellContextMenu@Pods/README.md",
+    "JobsByPods/JobsListCellSwipeActions@Pods/README.md",
+    "JobsByPods/JobsMobileDB@Pods/README.md",
+    "JobsByPods/JobsPhotoSourceSheet@Pods/README.md",
+    "JobsByPods/JobsSwiftUIMediaGrid@Pods/README.md",
+    ".项目相关报告/RustOCR页面验证/README.md"
   ]
 }

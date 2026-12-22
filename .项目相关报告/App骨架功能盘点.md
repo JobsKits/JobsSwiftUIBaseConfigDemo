@@ -36,6 +36,7 @@
 - [十六、WebSocket 双向通信](#websocket-lan-chat)
 - [十七、本地组件稳定性测试](#pods-stability-20261204)
 - [离线消息恢复与确认去重](#jobs-mobile-db)
+- [JobsRemoteKits 离线授权练习](#jobs-remote-kits)
 
 </details>
 <!-- jobs-toc:end -->
@@ -50,9 +51,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-**2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
+> 当前总行数：179（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 首页导航核对日期为 2026-11-24。本文记录 App 骨架增量及各阶段验证证据，当前首页、侧滑和搜索接线汇总于 [首页 UI 对齐](#swiftui-home-ui-alignment)。
+
+**iPhone Duo 首页复核（2026-12-22）**。入口为 [DemoHomeView](../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift) 的首页浮层。[HomeFloatingClock](../JobsSwiftUIBaseConfigDemo/HomeFloatingClock.swift) 按当前容器和实测内容大小默认停靠右下，拖动后由 [FloatingClockGeometry](../JobsSwiftUIBaseConfigDemo/FloatingClockGeometry.swift) 保持选定边。显隐仍由设置保存，位置仅在视图存续期间保留。此工程没有 UIKit 的独立旋转计时按钮。现有实现已满足本次定位要求，未改源码。
+
+Xcode 27.3 Debug 构建与 95 项时钟断言通过。iOS 27.3 Duo 模拟器运行同一首页，按展开、闭合、半折、转向、再展开顺序截屏核对，右下浮钟和调试入口均可见，导航无覆盖。未实测左右分屏或真机。
 
 ## <span id="media-grid-and-moments">媒体九宫格与朋友圈</span>
 
@@ -90,9 +95,11 @@
 
 ## 三、<span id="report-folder">项目相关报告 Xcode 物理目录入口</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
+**2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
+
 | 编号 | 入口／资产 | 当前行为／默认 | 状态与边界 | 工程依据 |
 | --- | --- | --- | --- | --- |
-| SUI-REPORT-01 | 根导航的 `项目相关报告/` | 使用 [**Xcode**](https://developer.apple.com/xcode/) 蓝色文件系统同步文件夹 `PBXFileSystemSynchronizedRootGroup`，按磁盘自动发现文件和子目录，增删报告后无需逐个维护文件引用 | 仅工程导航；不属于任何 target，不进入 Sources、Resources 或 Copy Files；没有 App 偏好或运行时生命周期。四工程结构已核查；仅Swift UIKit已实看蓝色展开与5份物理报告，本SwiftUI及OC新旧尚未实看，四工程文件增删跟随均未实测 | [project.pbxproj](../JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 中 `项目相关报告` 同步组与主导航引用 |
+| SUI-REPORT-01 | 根导航的 `.项目相关报告/` | 使用 [**Xcode**](https://developer.apple.com/xcode/) 蓝色文件系统同步文件夹 `PBXFileSystemSynchronizedRootGroup`，按磁盘自动发现文件和子目录，增删报告后无需逐个维护文件引用 | 仅工程导航；不属于任何 target，不进入 Sources、Resources 或 Copy Files；没有 App 偏好或运行时生命周期。四工程结构已核查；仅Swift UIKit已实看蓝色展开与5份物理报告，本SwiftUI及OC新旧尚未实看，四工程文件增删跟随均未实测 | [project.pbxproj](../JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 中 `.项目相关报告` 同步组与主导航引用 |
 
 ## 四、<span id="coredata-assets">Core Data 本地数据库资产</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -192,7 +199,7 @@ Root限定实际界面补验（2026-11-16，iPhone18Pro／iOS27.2）：逻辑最
 
 ## 六、<span id="mixed-script-source-20261117">中英混排核心与源码状态</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-当前[随仓源码](<../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../OCR/项目相关报告/混排回归/README.md>)。
+当前[随仓源码](<../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../JobsProds/JobsOCR/.项目相关报告/混排回归/README.md>)。
 
 本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
 
@@ -271,7 +278,7 @@ SwiftUI 最终 Debug arm64 模拟器构建通过并生成模拟器 IPA。iOS 27.
 | SEARCH-1126 搜索历史 | 行尾仅显示红色垃圾桶图标，VoiceOver 仍读出删除动作与关键词。点按或滑动可单删，点关键词提交搜索。清空历史需要确认，弹窗左侧「清空」、右侧「取消」。历史默认空，沿用 `JobsSwiftUIBaseConfigDemo.demoSearchHistory`，最近在前，去重且最多 20 条。输入属于当前搜索页会话。 | 2026-11-29 iPhone 17e／iOS 27.2 XCUITest 实测图标读屏名称、单删保留邻项、按钮左右位置、取消保留历史及确认后清空。 | [JobsSwiftUISearcher.swift](<../JobsByPods/JobsSwiftUISearcher@Pods/Core/JobsSwiftUISearcher/JobsSwiftUISearcher.swift>) · [DemoSearchView.swift](<../JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift>) |
 | DRAWER-1126 首页抽屉开启范围 | 功能实验室首页允许从左缘打开抽屉。推入子页、独立搜索或模态页时将边缘返回交给子页导航，抽屉展开后可点遮罩或反向拖动关闭。 `JobsSwiftUIBaseConfigDemo.sideDrawerContentMode` 保存抽屉模式，缺省使用内容跟随。抽屉显隐和待跳转目标属于当前首页。 | 使用 iPhone 13／iOS 27.2 通过首页打开抽屉、数据库两层逐级左缘返回、搜索页返回以及返回首页后再开。 | [DemoHomeView.swift](<../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift>) · [JobsSwiftUISideDrawer.swift](<../JobsByPods/JobsSwiftUISideDrawer@Pods/Core/JobsSwiftUISideDrawer.swift>) |
 
-同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
+同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../.项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
 
 ## <span id="demo-menu-theme-20261126">2026-11-26 Demo 首页菜单</span>
 
@@ -360,5 +367,15 @@ Xcode 27.2 在 iPhone 17／iOS 27.2 模拟器上实跑全部 13 套 `Stability` 
 [模块测试](../JobsByPods/JobsMobileDB@Pods/Tests/JobsMobileDBStabilityTests/JobsMobileDBStabilityTests.swift)覆盖重复提交、重开和无效请求。应用通过 `JobsMobileDBKit` 访问同一份原生库。上表为首轮界面实测。[本地组件复验](./JobsMobileDB/CocoaPods.json)通过。按[锁文件](../Podfile.lock)安装后，调试和发布配置均完成模拟器构建、打包、四个数据库符号与十语资源核验，组件测试各通过 2 项。调试版从注册路由直达演示页，核实了离线发送、终止进程后恢复、重开与双确认。
 
 此前在隔离副本中使用 [**Xcode**](https://developer.apple.com/xcode/) 27.2（27B52），调试构建，iPhone 17 模拟器，[**iOS**](https://developer.apple.com/ios/) 27.2（24B8117），arm64。使用临时 [**XCUITest**](https://developer.apple.com/documentation/xcuiautomation) 从首页点击，逐步记录界面与耗时。首次不终止应用时独立压测耗时 51.06 ms，表内采用补测冷启动后的那轮结果。工作流文件已通过 [**actionlint**](https://github.com/rhysd/actionlint) 1.7.12。远端同一提交运行、真机、十种语言与全部主题的逐组合检查待验。
+
+## <span id="jobs-remote-kits">JobsRemoteKits 离线授权练习</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 项目 | 资产与核对方式 |
+| --- | --- |
+| 入口 | [首页「实用UI@Sys」或「组件速览」](<../JobsSwiftUIBaseConfigDemo/DemoFeature.swift>) → JobsRemoteKits → [练习页面](<../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@JobsRemoteKits/JobsRemoteDemoView.swift>)。复用 Swift 基础工程 JobsByPods 的 JobsSwiftDSL。 |
+| 默认与操作 | 初始未共享。开始后只看，点击画布应被拦截。申请后可拒绝或允许 30 秒，获准点击显示坐标。收回或过期后点击重新拦截。 |
+| 数据与退出 | 仅用[本地页面](<../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@JobsRemoteKits/JobsRemoteKitsDemo.html>)中的 [**WebAssembly**](https://webassembly.org/) 核心。状态不落库，停止或离开页面后清除练习画面。无需账号、网络、录屏、相机或麦克风权限。 |
+| 差异 | 练习桌面在 [**WebKit**](https://developer.apple.com/documentation/webkit) 内执行。没有系统输入、跨设备传输或原生采集。页面内容为简体中文，支持明暗主题。 |
+| 验证 | Xcode 27.3 本地工程编译通过。iPhone 17 Pro 模拟器 iOS 27.3 用调试路由 `jobsRemoteKits` 直达页面，自动点击通过未授权拦截、拒绝、允许、坐标反馈、收回再拦截和停止。另验深色下等待 30 秒自然过期后输入被拒。首页手点和真机待验。 |
 
 <a id="🔚" href="#前言">返回首页</a>

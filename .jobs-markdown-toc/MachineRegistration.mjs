@@ -157,4 +157,15 @@ function main() {
 }
 
 try { main(); }
-catch (error) { console.error(`MachineRegistration：${error.message}`); process.exitCode = 1; }
+catch (error) {
+  let message = String(error.message);
+  const env = process.env;
+  if (process.stderr.isTTY && env.TERM && env.TERM !== 'dumb' && !('NO_COLOR' in env) &&
+      env.PLAIN_OUTPUT !== '1' && env.IS_SOURCETREE_RUNTIME !== '1' &&
+      !Object.keys(env).some(key => /^SOURCE_?TREE/i.test(key))) {
+    message = message.replace(/(退出码[：:=\s]*)(-?\d+)/g, (_, label, code) =>
+      `${label}\x1b[1;${Number(code) === 0 ? 32 : 31}m${code}\x1b[0m`);
+  }
+  console.error(`MachineRegistration：${message}`);
+  process.exitCode = 1;
+}

@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：14（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 对应「数据库」分组。通过首页的 HomeSection 和 DemoFeature查看列表顺序和页面入口。
 
 ## 一、<span id="contents">内容与入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -31,6 +33,6 @@
 3. 每页 50 条，第 2 页应从第 951 条开始。切换到 B，首次进入应为 0 条。切回 A，消息仍在。
 4. 独立压测写入 10,000 条并核对，结果栏显示本次耗时，页面消息仍来自当前账号。确认重置只会清空当前账号的测试消息和待发队列。
 
-样例在应用私有目录 `Application Support/JobsMobileDBDemo` 里明文保存，不要写入真实聊天内容。详见[资产与实测](<../../../项目相关报告/App骨架功能盘点.md#jobs-mobile-db>)。
+样例在应用私有目录 `Application Support/JobsMobileDBDemo` 里明文保存，不要写入真实聊天内容。详见[资产与实测](<../../../.项目相关报告/App骨架功能盘点.md#jobs-mobile-db>)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

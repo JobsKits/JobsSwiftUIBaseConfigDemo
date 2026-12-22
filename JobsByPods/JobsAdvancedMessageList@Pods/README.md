@@ -7,17 +7,22 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、配置列表](#jobs-toc-heading-1)
-- [二、操作与持久化](#jobs-toc-heading-2)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、配置列表](#jobs-toc-heading-2)
+- [二、操作与持久化](#jobs-toc-heading-3)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：36（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 供 [**UIKit**](https://developer.apple.com/documentation/uikit) 和 [**SwiftUI**](https://developer.apple.com/documentation/swiftui) 宿主复用的本地 [**CocoaPods**](https://cocoapods.org/) 组件。最低支持 iOS 15，默认使用表格和系统长按菜单。
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、配置列表 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、配置列表 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 宿主为每条记录提供唯一且稳定的 ID。标题、摘要和时间走默认视图。需要自定义时，用 `byContent` 构建行视图，或通过 `byTableCell` 和 `byCollectionCell` 配置两种原生 Cell。复选框可用 `bySelectionView` 覆盖。默认左滑菜单仅显示红底白色垃圾桶，读屏提示「删除」。`bySwipeActions` 可替换整组按钮，并用 `showsTitle` 控制操作文字。动作超出可视范围时横向滚动。
 
@@ -50,7 +55,7 @@ navigation.modalPresentationStyle = .pageSheet
 present(navigation, animated: true)
 ```
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、操作与持久化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、操作与持久化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 选中状态随编辑模式退出清除。列表与网格共用当前选择和顺序。长按提供删除、置顶或取消置顶，可用 `byAllowsContextMenu(false)` 关闭。
 - 删除确认左侧为红底白字「删除」，右侧为「取消」。面板关掉之后应用已确认的删除。默认修改列表内存数据。需要持久化时，用 `byOnDelete` 执行宿主存储删除并返回成功的 ID。列表保留宿主未确认删除的记录。

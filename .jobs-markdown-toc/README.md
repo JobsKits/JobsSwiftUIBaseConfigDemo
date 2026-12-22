@@ -24,7 +24,28 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：76（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录保存当前仓库的目录过滤器和受控文档清单。本地使用 [**Typora**](https://typora.io/) 编辑时保留 `[toc]`；正常整文件暂存文档时，由 [**Git**](https://git-scm.com/docs/gitattributes#_filter) 自动生成默认收起的目录，检出后恢复标签。正文标题变化无需手工刷新目录。
+
+## 一、<span id="files">文件职责</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 文件 | 职责 |
+| --- | --- |
+| [MarkdownToc.mjs](./MarkdownToc.mjs) | 自包含转换、安装、验证与卸载入口。 |
+| [MachineRegistration.mjs](./MachineRegistration.mjs) | 当前机器一次性注册本实验仓的精确来源条件，支持状态查看与撤回。 |
+| `manifest.json` | 仓库根相对路径清单；区分动态目录文档和只统计行数的文档。 |
+| `README.md` | 本目录用途、命令与维护边界。 |
+| [tests/git-roundtrip.mjs](./tests/git-roundtrip.mjs) | 隔离本地 bare remote、发布端和接收端，实测暂存、拉取、检出与恢复保护。 |
+| [tests/fresh-clone.mjs](./tests/fresh-clone.mjs) | 未运行 install 的首次克隆、来源隔离与撤回验证。 |
+
+需要 [**Node.js**](https://nodejs.org/) 20 或更新版本以及 Git，不需要 npm 安装依赖。每个仓库自带完整工具，不依赖其它项目或本机 Skills 目录。清单内路径以仓库根定位；命令从本目录执行也能定位到正确仓库。
+
+`manifest.json` 的 `files` 列出目录文档，`countOnly` 可单列只统计行数的文档。两类都按仓库相对路径精确登记到 `.gitattributes`。新增文档在前言第一段写 `> 当前总行数：0` 并完成登记，整文件暂存时自动补齐数字和说明。
+
+## 二、<span id="usage">安装与日常使用</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+整文件暂存时，过滤器根据输入更新前言首行的有效行数。检出实际写入文件时再次计算。统计以本地 `[toc]` 形态为准，统计行本身和非空代码正文计入，空行、去掉行首空白后以 `#` 开头的行及代码围栏行不计。自动展开的目录不增加行数。普通保存和推送不触发过滤器，暂存不会回写编辑器。已暂存的内容用 `node ./MarkdownToc.mjs check` 核对。
 
 | 操作 | Git 对象 / 暂存区 | 磁盘上的文档 |
 | --- | --- | --- |
@@ -33,21 +54,6 @@
 | 当前机器已注册本实验仓，直接新克隆 | 保留发布目录 | 首次检出即为 `[toc]`，无需仓内 `install` |
 | 未注册机器首次克隆 | 保留发布目录 | 仍是发布目录；机器注册或仓内安装后恢复 |
 | 拉取没有更新文档，或仅新增过滤器配置 | 不变 | Git 不保证重写现有文件；需要时运行 `restore` |
-
-## 一、<span id="files">文件职责</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
-
-| 文件 | 职责 |
-| --- | --- |
-| [MarkdownToc.mjs](./MarkdownToc.mjs) | 自包含转换、安装、验证与卸载入口。 |
-| [MachineRegistration.mjs](./MachineRegistration.mjs) | 当前机器一次性注册本实验仓的精确来源条件，支持状态查看与撤回。 |
-| `manifest.json` | 仓库根相对路径清单；仅这些含有效目录标签的文档接入。 |
-| `README.md` | 本目录用途、命令与维护边界。 |
-| [tests/git-roundtrip.mjs](./tests/git-roundtrip.mjs) | 隔离本地 bare remote、发布端和接收端，实测暂存、拉取、检出与恢复保护。 |
-| [tests/fresh-clone.mjs](./tests/fresh-clone.mjs) | 未运行 install 的首次克隆、来源隔离与撤回验证。 |
-
-需要 [**Node.js**](https://nodejs.org/) 20 或更新版本以及 Git，不需要 npm 安装依赖。每个仓库自带完整工具，不依赖其它项目或本机 Skills 目录。清单内路径以仓库根定位；命令从本目录执行也能定位到正确仓库。
-
-## 二、<span id="usage">安装与日常使用</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ### 2.0、<span id="machine-first-clone">当前机器首次克隆即还原</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
