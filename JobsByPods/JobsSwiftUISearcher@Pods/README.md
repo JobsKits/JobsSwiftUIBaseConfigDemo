@@ -19,7 +19,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：72（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：78（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**搜索与本地历史**　[组件官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsSwiftUISearcher/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -47,7 +47,9 @@ import JobsSwiftUISearcher
 struct CitySearch: View {
     struct City: Identifiable {
         let name: String
-        var id: String { name }
+        var id: String {
+            name
+        }
     }
 
     let select: (String) -> Void
@@ -67,9 +69,13 @@ struct CitySearch: View {
         JobsSwiftUISearcher(labels: labels,
                             historyKey: "cities.search.history",
                             results: { query in
-                                cities.filter { query.matches($0.name) }
+                                cities.filter {
+                                    query.matches($0.name)
+                                }
                             },
-                            onSelection: { select($0.name) }) { city, query in
+                            onSelection: {
+                                select($0.name)
+                            }) { city, query in
             Text(query.highlighted(city.name,
                                     background: .blue))
         }

@@ -17,7 +17,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：67（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：77（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**历史头像浏览**　[组件官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsSwiftUIAvatarHistory/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -54,15 +54,25 @@ struct ProfileHeader: View {
                                  collapseLabel: "收起",
                                  deleteLabel: "删除",
                                  onEdit: edit,
-                                 onSelect: { selected = $0 },
+                                 onSelect: {
+                                     selected = $0
+                                 },
                                  onDelete: { id in
-                                     ids.removeAll { $0 == id }
+                                     ids.removeAll {
+                                         $0 == id
+                                     }
                                  },
                                  currentID: selected,
                                  allowsAutomaticPaging: false,
-                                 avatar: { Text(selected) },
-                                 page: { id, _ in Text(id) },
-                                 content: { Text("个人资料") })
+                                 avatar: {
+                                     Text(selected)
+                                 },
+                                 page: { id, _ in
+                                     Text(id)
+                                 },
+                                 content: {
+                                     Text("个人资料")
+                                 })
     }
 }
 ```

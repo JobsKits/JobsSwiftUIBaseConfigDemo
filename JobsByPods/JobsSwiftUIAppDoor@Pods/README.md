@@ -17,7 +17,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：56（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：64（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**登录与注册卡片**　[组件官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsSwiftUIAppDoor/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -47,7 +47,9 @@ struct AccountEntry: View {
     let submit: (JobsAppDoorCard.Mode, JobsAppDoorCard.Values) async -> JobsAppDoorCard.FieldError?
 
     var body: some View {
-        JobsAppDoorCard(requiresVerification: { $0 != .login },
+        JobsAppDoorCard(requiresVerification: {
+            $0 != .login
+        },
                         onVerificationRequested: requestCode,
                         onSubmit: submit)
     }
@@ -98,12 +100,18 @@ pod 'JobsSwiftUIAppDoor', :path => 'JobsByPods/JobsSwiftUIAppDoor@Pods'
 import JobsSwiftUIAppDoor
 
 JobsAppDoorCard(usernameSuggestions: { query in
-    knownUsernames.filter { query.isEmpty || $0.localizedStandardContains(query) }
-}, onVerificationRequested: { mode, username in
-    requestCode(mode: mode, username: username)
-}, onSubmit: { mode, values in
-    await submit(mode: mode, values: values)
-})
+    knownUsernames.filter {
+        query.isEmpty || $0.localizedStandardContains(query)
+    }
+},
+                onVerificationRequested: { mode, username in
+                    requestCode(mode: mode,
+                                username: username)
+                },
+                onSubmit: { mode, values in
+                    await submit(mode: mode,
+                                 values: values)
+                })
 ```
 
 [功能实验室 Demo](../../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/JobsAppDoorDemoView.swift) 使用本地示例数据展示三个模式。
