@@ -22,7 +22,69 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：30（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：67（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**离线文字识别**　[组件官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsRustOCR/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+通过本地桥接调用 Rust 文字识别核心。
+
+**适用环境**　`JobsRustOCR 0.1.0` · `iOS 15.1 及以上 · Swift 5.0`　[JobsRustOCR.podspec](./JobsRustOCR.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsRustOCR', :path => 'JobsByPods/JobsRustOCR@Pods'
+```
+
+**调用示例**　先在组件目录构建 Rust 核心并确认 XCFramework 和模型资源已打包。imageData 为非空编码图片，最大 64 MiB，识别结果在主队列交付。
+
+```swift
+import Foundation
+import JobsRustOCR
+
+JobsRustOCR.recognize(data: imageData) { result, error in
+    if let error {
+        print(error.localizedDescription)
+        return
+    }
+    print(result?["text"] ?? "")
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsRustOCR"]
+  P --> A["JobsRustOCR"]
+  A --> B["本地解码与模型推理"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["编码图片"] --> B["JobsRustOCR"] --> C["本地解码与模型推理"] --> D["主队列返回识别结果"]
+```
+
+**数据库与版本**　从随包资源读取离线模型和样本，识别结果是否落盘由宿主决定，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsRustOCR.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsRustOCR.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsRustOCR@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64。SwiftUI XCTest 通过 3 项，失败 0，跳过 0。可读取识别核心版本并解码正向样图，损坏的输入会在主线程返回错误。 |
+| 应用联验 | 0 / 5 |  **待验证真机离线引擎对实际图片的识别。** |
+<!-- /component-guide -->
 
 为 iOS 与 MacOS 提供同一套 [**Rust**](https://www.rust-lang.org/) OCR 核心的薄桥接。核心流程灵感与模型来自 [**Indra OCR**](https://github.com/datalab-to/indra)，推理由 [**ONNX Runtime**](https://onnxruntime.ai/) 的 C API 执行。运行时不调用系统文字识别或远程服务。
 

@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftUISideDrawer@Pods",
+  "hostTests": [],
+  "digest": "0d2a7af30046a4b6fea2ab1f6bde0b79c14cda6e55ea4238ea5b1ecd4552fa75",
+  "runs": [
+    {
+      "kind": "XCTest",
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsSwiftUISideDrawerStabilityTests/testConfigurationConstrainsGestureThresholds()",
+        "JobsSwiftUISideDrawerStabilityTests/testOpeningDistanceUsesCorrectAxisAndDirection()"
+      ],
+      "root": "SwiftUI 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsSwiftUISideDrawer-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\" -parallel-testing-enabled NO -jobs 2 -derivedDataPath \"$(mktemp -d)\" CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 ENABLE_TESTABILITY=YES 'OTHER_SWIFT_FLAGS=$(inherited) -j1'",
+      "scope": "手势阈值与展示比例限制在允许范围，四个方向分别按对应轴与方向计算开启距离。"
+    }
+  ]
+}

@@ -23,7 +23,81 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：115（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：162（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**调试环境面板**　[组件官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsSwiftUIDebugPanel/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+在前台场景打开悬浮工具面板，切换服务环境或执行宿主注册的调试动作。
+
+**适用环境**　`JobsSwiftUIDebugPanel 1.0.0` · `iOS 17.0 及以上 · Swift 5.0`　[JobsSwiftUIDebugPanel.podspec](./JobsSwiftUIDebugPanel.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsSwiftUIDebugPanel', :path => 'JobsByPods/JobsSwiftUIDebugPanel@Pods', :configurations => ['Debug']
+```
+
+**调用示例**　只在 Debug 链接此 Pod。示例把修饰器挂在根视图，两个示例域名只作配置展示。业务网络层可通过 byEnvironmentChanged 接收选择结果。
+
+```swift
+#if DEBUG
+import SwiftUI
+import JobsSwiftUIDebugPanel
+
+struct DebugRoot: View {
+    var body: some View {
+        Text("业务首页")
+            .jobsSwiftUIDebugPanel()
+            .onAppear {
+                let staging = JobsSwiftUIDebugEnvironment().byIdentifier("staging")
+                    .byTitle("联调")
+                    .byBaseURL("https://staging.example.org")
+                let preview = JobsSwiftUIDebugEnvironment().byIdentifier("preview")
+                    .byTitle("预览")
+                    .byBaseURL("https://preview.example.org")
+                JobsSwiftUIDebugPanel.shared.byEnvironments([staging, preview])
+                    .byDefaultEnvironmentIdentifier("staging")
+                    .byStart()
+            }
+    }
+}
+#endif
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsSwiftUIDebugPanel"]
+  P --> A["JobsSwiftUIDebugPanel.shared"]
+  A --> B["选择有效的环境配置"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["为根视图绑定调试入口"] --> B["JobsSwiftUIDebugPanel.shared"] --> C["选择有效的环境配置"] --> D["保存环境标识并通知宿主"]
+```
+
+**数据库与版本**　UserDefaults 以 com.jobs.swiftui.debugPanel.environment 保存环境标识，不建数据库。长按隐藏的状态只保留到本次进程结束。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsSwiftUIDebugPanel.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsSwiftUIDebugPanel.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsSwiftUIDebugPanel@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64。XCTest 通过 2 项，失败 0，跳过 0。环境配置过滤无效地址并按标识保留首项，调试动作快照保留有效回调且仅执行一次。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「选择有效的环境配置 → 保存环境标识并通知宿主」。** |
+<!-- /component-guide -->
 
 `JobsSwiftUIDebugPanel` 是 iOS 17 起可用的本地 [**Swift**](https://www.swift.org/) / [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 调试工具 Pod。
 

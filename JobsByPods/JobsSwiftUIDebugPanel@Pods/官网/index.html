@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#234cd0;--light:#98b3ff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在前台场景打开悬浮工具面板，切换服务环境或执行宿主注册的调试动作。">
+<title>JobsSwiftUIDebugPanel</title>
+<script>try{const mode=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(mode))document.documentElement.dataset.mode=mode}catch{}</script>
+<style>:root{--paper:#fafbf9;--panel:white;--ink:#15191f;--muted:#505967;--line:#dcdfe2;--grid:#1e396709;--accent:var(--primary);--bar:68px;color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:root[data-mode=dark]{--paper:#101418;--panel:#1c2229;--ink:#edf1f7;--muted:#b6bfcb;--line:#343c45;--grid:#eef4ff0b;--accent:var(--light);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-mode=system]{--paper:#101418;--panel:#1c2229;--ink:#edf1f7;--muted:#b6bfcb;--line:#343c45;--grid:#eef4ff0b;--accent:var(--light);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.72;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{opacity:.8}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:5px 11px;font-size:14px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1152px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,nav,.brand,.actions,.chartbar,.tools,footer,.caption{display:flex;align-items:center}
+.bar,.chartbar,footer{justify-content:space-between;gap:15px}
+.bar{min-height:68px}
+.brand{min-width:0;gap:10px;font:bold clamp(16px,1.6vw,20px) Arial;letter-spacing:-.6px;color:var(--ink);text-decoration:none;line-height:1.2}
+.brand svg{width:32px;flex:none;color:var(--accent)}
+nav{gap:clamp(16px,2.2vw,34px);white-space:nowrap;overflow:auto;scrollbar-width:thin}
+nav a{font-weight:500;font-size:14px;color:var(--muted);text-decoration:none;padding:10px 0}
+nav a:hover,nav a.current{color:var(--accent)}
+.hero{display:grid;grid-template-columns:56% 44%;align-items:center;min-height:490px;padding:42px 0 35px;gap:0}
+.kicker,.caption,.index,code,pre,output,footer{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.kicker,.caption,.index{color:var(--accent);font-weight:600;letter-spacing:.08em;font-size:13px}
+.kicker:before{content:"";display:inline-block;vertical-align:middle;height:2px;width:27px;background:currentColor;margin-right:12px}
+h1,h2,h3,p,figure,pre{margin:0}
+h1{font-size:clamp(37px,4.4vw,64px);font-weight:720;line-height:1.22;letter-spacing:-.044em;margin:20px 0 12px;text-wrap:balance}
+.pkg{font-size:clamp(18px,2vw,27px);font-family:ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:-.035em}
+.intro{max-width:33em;font-size:18px;color:var(--muted);margin:18px 5% 28px 0;text-wrap:pretty}
+.actions{gap:24px;flex-wrap:wrap}
+.actions a{text-decoration:none;font-size:15px;font-weight:600}
+.actions a:first-child{color:white;background:var(--primary);padding:12px 21px;border-radius:8px}
+.stage{position:relative;min-width:0;isolation:isolate;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.caption{justify-content:space-between;font-size:14px;letter-spacing:.025em;padding:6px 8px}
+.caption span,.controls small{font:12px/1.5 system-ui;color:var(--muted)}
+.model{position:relative;height:clamp(230px,23vw,300px);display:grid;place-items:center}
+.model:before{position:absolute;content:"";width:57%;height:9%;bottom:4%;border-radius:50%;background:#132a6050;filter:blur(13px);z-index:-1}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;visibility:hidden}
+.stage canvas:active{cursor:grabbing}
+.stage .fallback{font:bold 28px system-ui;color:white;background:var(--primary);border-radius:18px;padding:26px;box-shadow:0 7px #162749}
+.active canvas{visibility:visible}
+.stage.active .fallback{display:none}
+.controls,.steps{display:flex;align-items:center;gap:6px}
+.controls{justify-content:space-between;padding:8px 4px;flex-wrap:wrap}
+.steps{flex-shrink:0}
+.controls output{display:block;font:600 14px/1.6 system-ui;color:var(--ink);margin:0}
+.steps button{min-width:36px;min-height:38px;background:var(--panel);font-size:18px;line-height:1;padding:5px}
+.steps .act{background:var(--primary);color:white;border:0;font-size:14px;padding:8px 13px;font-weight:500}
+.steps .act:hover{filter:brightness(1.12)}
+section{padding-bottom:55px}
+section,[id]{scroll-margin-top:var(--bar)}
+h2{position:sticky;top:var(--bar);z-index:3;background:var(--paper);border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:18px 0;font-size:25px;line-height:1.4;letter-spacing:-.025em}
+
+h3{font-size:17px;margin:0 0 10px}
+.columns,.facts,.charts{display:grid;gap:32px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,112pt),1fr));gap:10pt;align-items:stretch;margin:4px 0 18px;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.facts>div{background:light-dark(#eff6f7,#173336);padding:10pt 14pt;border-radius:6pt;color:light-dark(#526c79,#b4cfd4);font-size:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
+.facts strong{font-size:clamp(23px,2vw,22pt);line-height:1.2;letter-spacing:-.025em;font-weight:540;color:light-dark(#087e8b,#70e1d6);margin:0;max-width:100%;font-variant-numeric:tabular-nums}
+.rubric,.columns p,.conditions{font-size:15px;color:var(--muted)}
+.conditions p,.dependencies{margin-top:10px;display:grid;grid-template-columns:8em minmax(0,1fr)}
+.dep-group{display:grid;grid-template-columns:7.4em minmax(0,1fr);align-items:start}
+.dep-group+.dep-group{margin-top:6px}
+.owned{color:light-dark(#204fc4,#99bcff)}
+.external{color:light-dark(#a3440b,#ffb77d)}
+.dep-label{font-size:13px;line-height:26px;font-weight:600;white-space:nowrap}
+.dep-label::before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 2px 0;background:currentColor;border-radius:50%}
+.dep-links{display:flex;flex-wrap:wrap;gap:4px 19px}
+.dependency{color:inherit;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);max-width:100%;line-height:26px}
+.dependency:hover,.dependency:focus-visible{opacity:1;text-decoration-color:currentColor}
+.installer{font-weight:500;font-size:13px;margin-left:8px;text-decoration:none}
+@media(max-width:760px){.dep-group{display:block}.dep-group+.dep-group{margin-top:10px}.dep-links{gap:4px 14px}.dep-label{display:block}}
+.conditions b{color:var(--ink)}
+.code,pre{background:#121c2a;color:#edf3ff;border-radius:10px}
+.code{position:relative;margin-top:15px}
+.code summary{padding:11px 84px 11px 16px;color:#b6c9e0;font:14px/26px ui-monospace,monospace;cursor:pointer}
+.code pre{border-top:1px solid #2c3745;border-radius:0 0 10px 10px;margin:0}
+.code button{position:absolute;top:8px;right:10px;color:#d8e5fa;border-color:#526075;font-size:13px;height:32px;padding:2px 11px}
+pre{padding:19px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font-size:14px;line-height:1.75}
+.code code{color:#e0ebff}
+.charts{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.chartbar{padding:12px 16px;border-bottom:1px solid var(--line)}
+.tools{gap:5px}
+.tools button{width:36px;height:36px;font-size:18px;padding:0}
+output{font-size:12px;color:var(--muted);margin-right:5px}
+.viewport{height:256px;overflow:hidden;touch-action:none;cursor:move;padding:14px;background:radial-gradient(var(--grid) 1px,transparent 1px) 0 0/12px 12px}
+.viewport svg{display:block;width:100%;height:100%;max-width:none!important;pointer-events:none}
+.viewport:focus-visible{outline-offset:-4px}
+.chart .code,.chart pre{margin:0;border-radius:0}
+.marks{display:grid;grid-template-columns:1fr 2.4fr;gap:50px}
+.total{font-size:78px;line-height:1.2;font-weight:680;letter-spacing:-.07em;color:var(--accent)}
+.total small{font-size:21px;color:var(--muted);letter-spacing:0}
+.row{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:100px 74px 1fr;gap:12px;font-size:15px}
+.row:first-child{border:0;padding-top:0}
+.row .points{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+mark{background:#ffed83;color:#9a1711;font-weight:bold}
+.notes{display:grid;grid-template-columns:minmax(164px,21%) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start;margin-top:32px;padding-top:27px;border-top:1px solid var(--line);--offset:calc(var(--bar) + 86px)}
+.notes.single{display:block}
+.notes aside{position:sticky;top:var(--offset);max-height:calc(100vh - var(--offset) - 15px);overflow:auto;border-left:1px solid var(--line);scrollbar-width:thin}
+.notes aside a{display:block;font-size:14px;line-height:1.5;color:var(--muted);padding:8px 14px;text-decoration:none;border-left:2px solid transparent}
+.notes aside a:hover,.notes aside a[aria-current]{color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.notes aside a[aria-current]{border-color:currentColor;font-weight:600}
+.notes aside a:focus-visible{outline-offset:-3px}
+.topics{min-width:0}
+.topic,.topic [id],.notes{scroll-margin-top:var(--offset)}
+.topic{font-size:15px;line-height:1.9;color:var(--muted);min-width:0;max-width:100%}
+.topic+.topic{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}
+.topic :is(h3,h4,h5,h6,strong,th){color:var(--ink)}
+.topic h3{font-size:20px;line-height:1.4;letter-spacing:-.02em;margin-bottom:14px}
+.topic :is(h4,h5,h6){font-size:16px;margin:22px 0 7px;line-height:1.55}
+.topic :is(p,ul,ol,table,blockquote,.code){margin:12px 0}
+.topic p,.topic ul,.topic ol,.topic blockquote{max-width:55em}
+.topic :is(ul,ol){padding-left:1.45em}
+.topic li+li{margin-top:6px}
+.topic li::marker{color:var(--accent)}
+.topic li>p{margin:4px 0}
+.topic :not(pre)>code{font-size:.91em;color:var(--ink);border-radius:4px;background:color-mix(in srgb,var(--accent) 7%,transparent);padding:2px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.topic table{display:block;border-collapse:separate;border-spacing:0;max-width:100%;overflow-x:auto;line-height:1.65;font-size:14px;scrollbar-width:thin}
+.topic :is(td,th){padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;min-width:7em}
+.topic th{background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.topic tr td:first-child{font-weight:540;color:var(--ink)}
+.topic blockquote{padding:2px 18px;margin:14px 0;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 4%,var(--paper))}
+.topic a{overflow-wrap:anywhere}
+.topic .crosslink{display:inline-block;font-size:14px}
+.topic :last-child{margin-bottom:0}
+@media(max-width:820px){
+ .notes{grid-template-columns:100%;gap:20px;margin-top:24px;padding-top:18px;--offset:calc(var(--bar) + 70px)}
+ .notes aside{position:static;display:flex;flex-wrap:wrap;gap:6px;border:0;max-height:none}
+ .notes aside a{padding:5px 10px;font-size:13px;border-radius:6px;background:var(--panel);border:1px solid var(--line)}
+ .notes aside a[aria-current]{border-color:var(--accent)}
+ .topic h3{font-size:18px}
+ .topic :is(td,th){padding:8px 10px}
+ .topic+.topic{margin-top:20px;padding-top:20px}
+}
+
+footer{padding:24px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.jump{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));background:var(--panel);box-shadow:0 4px 18px #18264016;z-index:6;border:1px solid var(--line);border-radius:9px}
+.jump button{display:block;border:0;font-size:20px;width:42px;height:42px;padding:0}
+.jump button+button{border-top:1px solid var(--line)}
+@media(max-width:1080px){
+ .brand{max-width:calc(100% - 135px)}
+ .bar{flex-wrap:wrap;gap:0;padding-top:10px}
+ nav{order:3;width:100%;justify-content:space-between;gap:8px}
+ .hero{grid-template-columns:55% 45%}
+ .charts,.marks{grid-template-columns:1fr;gap:22px}
+ .code button{right:max(10px,calc(65px - 5vw))}
+}
+@media(max-width:720px){
+ .wrap{width:90%}
+ .brand svg{width:24px}
+ .brand{font-size:15px;gap:6px}
+ .model{height:clamp(190px,55vw,275px)}
+ .conditions p,.dependencies{display:block}
+ .conditions b{display:block}
+ .controls{justify-content:center;gap:10px}
+ .readout{width:100%;text-align:center}
+ nav{justify-content:space-between;gap:12px}
+ nav a{font-size:13px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts>div{padding:14px}
+ .facts strong{font-size:21px}
+ .hero,.columns{grid-template-columns:minmax(0,1fr)}
+ .hero{padding:34px 0 22px;gap:18px}
+ .intro{font-size:16px;margin:12px 0 20px}
+ h1{margin-top:15px}
+ h2{font-size:21px;padding:14px 0}
+ section{padding-bottom:38px}
+ .row{grid-template-columns:1fr auto;gap:6px}
+ .row>div{grid-column:1/-1}
+ .jump{right:4px}
+ .code button{right:max(10px,calc(48px - 5vw))}
+ .row{padding-right:max(0px,calc(44px - 5vw))}
+ .steps{padding-right:max(0px,calc(39px - 5vw))}
+ .jump:has(button:first-child:disabled){opacity:.65}
+ .jump button{width:34px;height:39px}
+ .viewport{height:225px}
+ .chartbar{gap:4px;padding:10px}
+ pre{font-size:13px;padding:14px}
+ .total{font-size:60px}
+ .actions{gap:16px}
+}
+
+.viewport svg+svg{display:none}
+@media(max-width:720px){
+ .viewport:has(svg+svg){height:295px}
+ .viewport svg:has(+svg){display:none}
+ .viewport svg+svg{display:block}
+}
+
+@media(max-width:440px){.brand{max-width:calc(100% - 46px)}nav a{font-size:13px}.facts>div{padding:12px 9px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.facts>div:last-child:nth-child(odd){grid-column:1/-1}}
+/* 保留原生选择与键盘语义。图标、当前值与箭头共用一个焦点边框。 */
+.theme{display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none;gap:8px;height:38px;min-height:0;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:14px;color:var(--ink)}
+.theme-icon{width:17px;height:17px;color:var(--accent)}
+.theme-label{width:4em;text-align:center;white-space:nowrap}
+.chevron{width:14px;height:14px;color:var(--muted)}
+.theme :is(.system,.dark,.light){display:none}
+[data-mode=system] .theme .system,[data-mode=light] .theme .light,[data-mode=dark] .theme .dark{display:inline}
+.theme #theme{position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;min-height:0;border:0;outline:0;opacity:0;cursor:pointer}
+.theme:is(:hover,:focus-within){border-color:color-mix(in srgb,var(--accent) 58%,var(--line))}
+.theme:has(:focus-visible){box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 17%,transparent)}
+@media(forced-colors:active){.theme:focus-within{outline:2px solid Highlight}}
+@media(max-width:720px){.theme{height:34px;padding:0 8px;font-size:13px;gap:6px}}
+@media(max-width:440px){.theme{width:38px;padding:0}.theme-label,.chevron{display:none}}
+
+.stage[data-door] .model{height:clamp(350px,32vw,450px)}
+@media(max-width:720px){.stage[data-door] .model{height:clamp(306px,93vw,407px)}}
+</style>
+<script defer src="./Site.js"></script>
+</head>
+<body id="top">
+<header><div class="bar wrap"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 10 18 2 34 10 18 18Z" fill="currentColor"/><path d="m2 18 16 8 16-8M2 26l16 8 16-8"/></svg><span>JobsSwiftUIDebugPanel</span></a>
+<nav aria-label="章节"><a href="#environment">适用环境</a><a href="#install">接入示例</a><a href="#design">架构与流程</a><a href="#score">工程评分</a></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div><div class="kicker">Swift / iOS　·　v1.0.0</div>
+<h1>调试环境面板</h1><div class="pkg">JobsSwiftUIDebugPanel</div>
+<p class="intro">在前台场景打开悬浮工具面板，切换服务环境或执行宿主注册的调试动作。</p>
+<div class="actions"><a href="#install">开始接入　↗</a><a href="#design">查看架构　↓</a></div></div>
+<figure class="stage" data-demo="{&quot;kind&quot;:&quot;menu&quot;,&quot;topic&quot;:&quot;调试环境切换&quot;,&quot;states&quot;:[{&quot;display&quot;:&quot;调试入口&quot;,&quot;action&quot;:&quot;打开工具&quot;,&quot;result&quot;:&quot;仅在 Debug 显示浮窗&quot;},{&quot;display&quot;:&quot;联调&quot;,&quot;action&quot;:&quot;切换到预览&quot;,&quot;result&quot;:&quot;当前使用联调环境&quot;},{&quot;display&quot;:&quot;预览&quot;,&quot;action&quot;:&quot;关闭面板&quot;,&quot;result&quot;:&quot;已保存预览环境标识并发出通知&quot;}]}" data-color="#234cd0">
+<figcaption class="caption">调试环境切换 <span>交互模拟</span></figcaption>
+<div class="model"><div class="fallback">调试入口</div>
+<canvas tabindex="0" aria-label="调试环境切换，点按或拖动切换状态，方向键切换，Home 复位"></canvas></div>
+<div class="controls"><div class="readout"><small>点按模型或拖动切换</small><output aria-live="polite">仅在 Debug 显示浮窗</output></div>
+<div class="steps"><button class="prev" aria-label="上一项">‹</button><button class="next" aria-label="下一项">›</button><button class="act">打开工具</button></div></div>
+</figure></div>
+<section id="environment"><h2>适用环境</h2><div class="facts"><div><strong>1.0.0</strong>组件版本</div><div><strong>17.0+</strong>最低 iOS 版本</div><div><strong>5.0</strong>Swift 版本</div><div><strong>0</strong>清单依赖数</div></div>
+<div class="conditions"><p><b>运行条件</b>最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。</p>
+
+<p id="storage"><b>数据库与版本</b>UserDefaults 以 com.jobs.swiftui.debugPanel.environment 保存环境标识，不建数据库。长按隐藏的状态只保留到本次进程结束。</p></div><div class="notes"><aside aria-label="本节主题"><a href="#topic-2">使用范围</a><a href="#topic-8">图片来源与许可</a></aside><div class="topics"><article id="topic-2" class="topic"><h3>使用范围</h3><p><code>JobsSwiftUIDebugPanel</code> 是 iOS 17 起可用的本地 <a href="https://www.swift.org/" target="_blank" rel="noopener noreferrer"><strong>Swift</strong></a> / <a href="https://developer.apple.com/xcode/swiftui/" target="_blank" rel="noopener noreferrer"><strong>SwiftUI</strong></a> 调试工具 Pod。</p></article><article id="topic-8" class="topic"><h3>图片来源与许可</h3><p>按规则先检索 <a href="https://www.iconfont.cn/" target="_blank" rel="noopener noreferrer"><strong>iconfont</strong></a>，未取得可核实具体作者许可的素材后，采用 <a href="https://github.com/ant-design/ant-design-icons/blob/master/packages/icons-svg/svg/filled/bug.svg" target="_blank" rel="noopener noreferrer"><strong>Ant Design Icons</strong></a> 官方 bug 矢量。MIT 许可为 Copyright (c) 2018-present Ant UED，完整许可随资源 bundle 打包，来源与处理过程见 <a href=".././Resource/SOURCE.txt" target="_blank" rel="noopener noreferrer">SOURCE.txt</a>。</p><p>最终 <code>JobsDebugPanelButton.png</code> 是 240×240 的淡金黄圆底与黑色 bug 图案，圆外透明，按钮只显示这张图片，无文字叠加或远程加载。入口的 <code>UIViewRepresentable.sizeThatFits</code> 按 SwiftUI 提议尺寸测量为 56×56 点，图片固有尺寸不会扩大按钮或遮挡旁边操作；圆形触摸范围与显示尺寸一致。原图路径未修改，圆底与布局由本项目组合，所有端复用同一图片。</p></article></div></div></section>
+<section id="install"><h2>接入示例</h2><div class="columns"><div><h3>安装到宿主 <a class="installer" href="https://cocoapods.org/" target="_blank" rel="noopener noreferrer">CocoaPods ↗</a></h3><p>在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。</p><div class="code"><details open><summary>Podfile</summary><pre><code>pod 'JobsSwiftUIDebugPanel', :path =&gt; 'JobsByPods/JobsSwiftUIDebugPanel@Pods', :configurations =&gt; ['Debug']</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div>
+<div><h3>调用示例</h3><p>只在 Debug 链接此 Pod。示例把修饰器挂在根视图，两个示例域名只作配置展示。业务网络层可通过 byEnvironmentChanged 接收选择结果。</p><div class="code"><details open><summary>swift</summary><pre><code>#if DEBUG
+import SwiftUI
+import JobsSwiftUIDebugPanel
+
+struct DebugRoot: View {
+    var body: some View {
+        Text(&quot;业务首页&quot;)
+            .jobsSwiftUIDebugPanel()
+            .onAppear {
+                let staging = JobsSwiftUIDebugEnvironment().byIdentifier(&quot;staging&quot;)
+                    .byTitle(&quot;联调&quot;)
+                    .byBaseURL(&quot;https://staging.example.org&quot;)
+                let preview = JobsSwiftUIDebugEnvironment().byIdentifier(&quot;preview&quot;)
+                    .byTitle(&quot;预览&quot;)
+                    .byBaseURL(&quot;https://preview.example.org&quot;)
+                JobsSwiftUIDebugPanel.shared.byEnvironments([staging, preview])
+                    .byDefaultEnvironmentIdentifier(&quot;staging&quot;)
+                    .byStart()
+            }
+    }
+}
+#endif</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div></div><div class="notes"><aside aria-label="本节主题"><a href="#topic-3">功能与边界</a><a href="#topic-5">Debug 接入</a><a href="#topic-6">场景、动作与网络接入</a><a href="#topic-7">Demo 与弱网说明</a></aside><div class="topics"><article id="topic-3" class="topic"><h3>功能与边界</h3><p>圆形 <code>UIButton</code> 通过 <code>UIViewRepresentable</code> 使用一张本地背景图，点击后在 <code>NavigationStack</code> 推出 <code>List</code>，首项固定为 App 环境切换，其后按配置顺序展示自定义动作。入口始终显示在面板上方，再次点击返回打开前的业务页面。</p><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Debug 专用</td>
+<td>Podfile 仅将该 Pod 链接到 Debug；源码及宿主入口均使用 <code>#if DEBUG</code></td>
+</tr>
+<tr>
+<td>前台圆形按钮</td>
+<td>每个已接入的前台场景创建独立透明窗口，窗口层级为 <code>.alert + 100</code>，不抢业务 key window</td>
+</tr>
+<tr>
+<td>拖动与安全区</td>
+<td>单指拖动入口，SwiftUI 将按钮容器放入当前场景的逐边安全区；折叠、分屏、旋转及竖排系统栏变化后按相对位置重算，不从宿主窗口搬用 inset，也不会拖动后误触点击或长按</td>
+</tr>
+<tr>
+<td>主题跟随</td>
+<td>根视图 Hook 观察宿主 <code>colorScheme</code>，同步浮窗、已打开工具页、环境列表和自定义页面；宿主强制白天／黑夜及跟随系统均即时生效</td>
+</tr>
+<tr>
+<td>全局语言</td>
+<td><code>byTextProvider</code> 注入宿主全局本地化查询，覆盖菜单、环境、动作标题与无障碍文案；重新绑定会通知已打开页面刷新，Pod 不创建语言切换入口或私有语言偏好</td>
+</tr>
+<tr>
+<td>点击开关</td>
+<td>浮层自己的 <code>NavigationStack</code> 推出工具列表、环境列表及 SwiftUI 自定义目标页；同一圆形按钮始终可见，再次点击关闭整棵调试导航栈，保留业务页面状态，重开回到工具列表</td>
+</tr>
+<tr>
+<td>长按关闭</td>
+<td>长按 0.8 秒隐藏全部场景的按钮；状态只在本次进程中保留，重新启动 App 后恢复</td>
+</tr>
+<tr>
+<td>环境切换</td>
+<td>环境保存标识、备注和 Base URL；选择后保存标识，触发回调及环境变化通知</td>
+</tr>
+<tr>
+<td>自定义动作</td>
+<td>标题必填、图片可选；支持直接行为或 <code>byDestination</code> 推出 SwiftUI View，按数组顺序展示</td>
+</tr>
+<tr>
+<td>配置快照</td>
+<td>接收配置时复制有效模型，过滤无效 URL、重复环境标识、空标题及无行为动作</td>
+</tr>
+</tbody></table><p>长按隐藏后前后台切换不会恢复按钮。环境选择会跨进程保存，恢复顺序为“仍存在的已保存标识 → 默认标识 → 第一项”；已删除的环境配置不会继续作为当前环境。环境列表始终提供空态说明和重新加载入口。</p></article><article id="topic-5" class="topic"><h3>Debug 接入</h3><p>在宿主工程 <code>Podfile.deps</code> 声明：<a href="https://guides.cocoapods.org/syntax/podfile.html#pod" target="_blank" rel="noopener noreferrer"><strong>CocoaPods</strong></a> 的 <code>:configurations</code> 限制该 Pod 只参与 Debug 链接和资源拷贝。</p><div class="code"><details open><summary>ruby</summary><pre><code>pod 'JobsSwiftUIDebugPanel',
+    :path =&gt; 'JobsByPods/JobsSwiftUIDebugPanel@Pods',
+    :configurations =&gt; ['Debug']</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>宿主和 Pod 的 Debug 配置均需要 <code>SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) DEBUG</code>。本工程在既有 <code>post_install</code> 中只为该 Pod 的 Debug 配置补入 <code>DEBUG</code>，Release 不增加该条件。不要把 <code>DEBUG</code> 写进全配置的 podspec xcconfig。</p><p>在项目根目录安装、刷新本地 Pod：</p><div class="code"><details open><summary>shell</summary><pre><code>JOBS_SKIP_CODEGRAPH=1 pod install --no-repo-update</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>配置放在 <code>AppDelegate</code> 的 <code>didFinishLaunchingWithOptions</code>，完整示例位于 <a target="_blank" rel="noopener noreferrer">JobsSwiftUIDebugAppDelegate.swift</a>：</p><div class="code"><details><summary>swift</summary><pre><code>#if DEBUG
+import JobsSwiftUIDebugPanel
+
+JobsSwiftUIDebugPanel.shared
+    .byTextProvider { key in
+        // 接入宿主 App 的全局本地化查询；不配置时默认保留原文。
+        AppText.text(key)
+    }
+    .byEnvironments([
+        JobsSwiftUIDebugEnvironment()
+            .byIdentifier(&quot;local&quot;)
+            .byTitle(&quot;本地 Mock&quot;)
+            .byBaseURL(&quot;http://127.0.0.1:18080&quot;),
+        JobsSwiftUIDebugEnvironment()
+            .byIdentifier(&quot;httpbin&quot;)
+            .byTitle(&quot;公共测试&quot;)
+            .byBaseURL(&quot;https://httpbin.org&quot;),
+        JobsSwiftUIDebugEnvironment()
+            .byIdentifier(&quot;postman&quot;)
+            .byTitle(&quot;联调测试&quot;)
+            .byBaseURL(&quot;https://postman-echo.com&quot;)
+    ])
+    .byDefaultEnvironmentIdentifier(&quot;local&quot;)
+    .byEnvironmentChanged { environment in
+        // 将 environment.baseURL 交给宿主自己的网络配置。
+    }
+    .byActions([
+        JobsSwiftUIDebugAction()
+            .byTitle(&quot;功能页面&quot;)
+            .byDestination {
+                Text(&quot;自定义 SwiftUI 页面&quot;)
+            },
+        JobsSwiftUIDebugAction()
+            .byTitle(&quot;查看当前环境&quot;)
+            .byAction {
+                let current = JobsSwiftUIDebugPanel.shared.currentEnvironment
+                JobsSwiftUIDebugPanel.shared.byFeedback(current?.baseURL ?? &quot;未配置&quot;)
+            }
+    ])
+    .byStart()
+#endif</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>App 使用 <code>@UIApplicationDelegateAdaptor</code> 注册该 delegate，并对 <code>WindowGroup</code> 根视图应用 <code>.jobsSwiftUIDebugPanel()</code>；所有 import、属性及修饰符入口置于 <code>#if DEBUG</code>。完整入口见 <a target="_blank" rel="noopener noreferrer">JobsSwiftUIBaseConfigDemoApp.swift</a>。</p></article><article id="topic-6" class="topic"><h3>场景、动作与网络接入</h3><p>窗口适配器绑定业务窗口所在的 <code>UIWindowScene</code>。只有已接入且处于前台的场景显示按钮；业务窗口更换时重建对应浮层，场景失活隐藏浮层，断开时释放窗口。圆形 <code>UIButton</code> 由 SwiftUI 布局，通过窗口坐标单指拖动；保存场景内的相对位置，尺寸或安全区域改变时重新钳制，整枚按钮距安全边界至少 8 点。位置仅在当前场景的本次运行保留，冷启动回到默认位置。几何测量后的圆形命中范围之外全部穿透到业务窗口。工具页推出后由浮层接收页面交互；按钮放在导航栈外的顶层，菜单、环境页和自定义页都能再次点击关闭并恢复穿透。关闭清除调试页及临时提示，再次打开回到工具列表，不改变业务 Tab、导航位置或所选环境。子页面注入的 <code>jobsSwiftUIDebugOpenPanel</code> 保持单向打开，重复调用不会关闭面板。</p><p>根视图 Hook 观察实际宿主 <code>@Environment(\.colorScheme)</code>，不读取特定宿主的偏好键或依赖主题管理器。外层的 <code>preferredColorScheme</code> 与系统外观变化均同步到浮窗的 UIKit trait 和 SwiftUI environment；已打开的导航栈、列表、文字、背景及弹窗会同时刷新，不重新创建页面或丢失环境选择。</p><p>导航根页面也必须透明：iOS 18 起使用 Apple 的 <a href="https://developer.apple.com/documentation/swiftui/view/containerbackground(_:for:)" target="_blank" rel="noopener noreferrer">containerBackground(_:for:)</a> 设置 <code>.navigation</code> 容器背景；iOS 17 只清理本框架浮层内部的祖先背景，避免默认导航背景遮住主界面。</p><p><code>byTitle</code>、<code>byImage</code>、<code>byAction</code>、<code>byDestination</code> 返回当前模型，可继续链式调用。<code>byAction</code> 和 <code>byDestination</code> 是互斥行为，后配置的行为生效。默认环境项始终第一行，自定义数组先配置的项先出现。闭包可直接执行宿主逻辑；推出目标页时使用 <code>byDestination</code>，不需要创建 UIKit VC。</p><p>管理器和 UI 操作在主线程执行；<code>byEnvironmentChanged</code> 启动时会收到恢复后的环境，选择时再次调用。网络请求属于宿主，本 Pod 不拦截或改写全 App 请求。Demo 的 <a target="_blank" rel="noopener noreferrer">JobsSwiftUIDebugNetworkEnvironment.swift</a> 接收 Base URL，正在执行的请求保留发起时 URL 快照，环境变化取消旧任务并发起新请求。</p></article><article id="topic-7" class="topic"><h3>Demo 与弱网说明</h3><p>Debug 的 Demo 列表和速览页新增“SwiftUI Debug 调试面板”。面板自定义项为“SwiftUI 调试面板使用示例”和“查看当前环境”。使用示例提供“跟随系统／白天／黑夜”主题选择；该演示偏好由宿主 App 根视图消费，面板只观察最终外观。使用示例显示当前备注与 Base URL，进入页面或点击重新请求时真实发起 <code>GET /get</code>，超时 3 秒。</p><p>页面先显示本地示例，请求成功后展示服务器 JSON；失败、超时或解析失败继续显示本地示例，并提供重新请求入口，后续成功请求自动覆盖为真实结果。本地 Mock 默认 <code>http://127.0.0.1:18080</code>，模拟器可连接开发 Mac 的对应服务；真机需将地址配置为可访问的开发机 IP。本地服务未部署也可完整演示页面和环境切换。</p><p>本次未提供模拟全 App 带宽、丢包的默认弱网项。普通 App 的公开 API 无法承诺控制所有 URLSession、WebKit、Socket 和设备流量，这是本实现的能力判断。Apple 明确自定义 <a href="https://developer.apple.com/documentation/foundation/urlsessionconfiguration/protocolclasses" target="_blank" rel="noopener noreferrer"><strong>URLProtocol</strong></a> 不支持后台 URLSession，无法用它覆盖所有请求路径。</p><p>需要设备级弱网时使用 Apple 的 <a href="https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/On_Demand_Resources_Guide/TestingPerformance.html" target="_blank" rel="noopener noreferrer"><strong>Network Link Conditioner</strong></a>：在开发设备的 <code>Settings &gt; Developer</code> 中启用并选择网络配置。该官方文档直接说明开关、配置及设备流量范围。</p></article></div></div></section>
+<section id="design"><h2>架构与流程</h2><div class="charts"><div class="chart"><div class="chartbar"><strong>架构图</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="架构图，加减键缩放，方向键平移，数字零复位"><svg xmlns="http://www.w3.org/2000/svg" id="diagram0" class="flowchart" viewBox="0 0 293.90625 306" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram0{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram0 .error-icon{fill:hsl(45, 100%, 100%);}#diagram0 .error-text{fill:#000000;stroke:#000000;}#diagram0 .edge-thickness-normal{stroke-width:1px;}#diagram0 .edge-thickness-thick{stroke-width:3.5px;}#diagram0 .edge-pattern-solid{stroke-dasharray:0;}#diagram0 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram0 .edge-pattern-dashed{stroke-dasharray:3;}#diagram0 .edge-pattern-dotted{stroke-dasharray:2;}#diagram0 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram0 .marker.cross{stroke:#6c82b2;}#diagram0 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram0 p{margin:0;}#diagram0 .label{font-family:Arial,sans-serif;color:#132756;}#diagram0 .cluster-label text{fill:#000000;}#diagram0 .cluster-label span{color:#000000;}#diagram0 .cluster-label span p{background-color:transparent;}#diagram0 .label text,#diagram0 span{fill:#132756;color:#132756;}#diagram0 .node rect,#diagram0 .node circle,#diagram0 .node ellipse,#diagram0 .node polygon,#diagram0 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram0 .rough-node .label text,#diagram0 .node .label text,#diagram0 .image-shape .label,#diagram0 .icon-shape .label{text-anchor:middle;}#diagram0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram0 .rough-node .label,#diagram0 .node .label,#diagram0 .image-shape .label,#diagram0 .icon-shape .label{text-align:center;}#diagram0 .node.clickable{cursor:pointer;}#diagram0 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram0 .arrowheadPath{fill:#0b0b0b;}#diagram0 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram0 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram0 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram0 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram0 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram0 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram0 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram0 .cluster text{fill:#000000;}#diagram0 .cluster span{color:#000000;}#diagram0 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram0 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram0 rect.text{fill:none;stroke-width:0;}#diagram0 .icon-shape,#diagram0 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram0 .icon-shape p,#diagram0 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram0 .icon-shape .label rect,#diagram0 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram0 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram0 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram0 .node .neo-node{stroke:#546dcc;}#diagram0 [data-look="neo"].node rect,#diagram0 [data-look="neo"].cluster rect,#diagram0 [data-look="neo"].node polygon{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram0 [data-look="neo"].node path{stroke:url(#diagram0-gradient);stroke-width:1px;}#diagram0 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram0 [data-look="neo"].node circle{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram0 [data-look="neo"].icon-shape .icon{fill:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram0_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram0_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M146.953,58L146.953,60.5C146.953,63,146.953,68,146.953,72.333C146.953,76.667,146.953,80.333,146.953,82.167L146.953,84" id="diagram0-L_H_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H_P_0" data-points="W3sieCI6MTQ2Ljk1MzEyNSwieSI6NTh9LHsieCI6MTQ2Ljk1MzEyNSwieSI6NzN9LHsieCI6MTQ2Ljk1MzEyNSwieSI6ODh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/><path d="M146.953,138L146.953,140.5C146.953,143,146.953,148,146.953,152.333C146.953,156.667,146.953,160.333,146.953,162.167L146.953,164" id="diagram0-L_P_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_A_0" data-points="W3sieCI6MTQ2Ljk1MzEyNSwieSI6MTM4fSx7IngiOjE0Ni45NTMxMjUsInkiOjE1M30seyJ4IjoxNDYuOTUzMTI1LCJ5IjoxNjh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/><path d="M146.953,218L146.953,220.5C146.953,223,146.953,228,146.953,232.333C146.953,236.667,146.953,240.333,146.953,242.167L146.953,244" id="diagram0-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTQ2Ljk1MzEyNSwieSI6MjE4fSx7IngiOjE0Ni45NTMxMjUsInkiOjIzM30seyJ4IjoxNDYuOTUzMTI1LCJ5IjoyNDh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_H_P_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_P_A_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram0-flowchart-H-0" data-look="classic" transform="translate(146.953125, 33)"><rect class="basic label-container" style="" x="-57.5625" y="-25" width="115.125" height="50"/><g class="label" style="" transform="translate(-31.5625, -12)"><rect/><foreignObject width="63.125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>iOS 宿主</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-P-1" data-look="classic" transform="translate(146.953125, 113)"><rect class="basic label-container" style="" x="-112.2734375" y="-25" width="224.546875" height="50"/><g class="label" style="" transform="translate(-86.2734375, -12)"><rect/><foreignObject width="172.546875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsSwiftUIDebugPanel</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-A-3" data-look="classic" transform="translate(146.953125, 193)"><rect class="basic label-container" style="" x="-138.953125" y="-25" width="277.90625" height="50"/><g class="label" style="" transform="translate(-112.953125, -12)"><rect/><foreignObject width="225.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>JobsSwiftUIDebugPanel.shared</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-B-5" data-look="classic" transform="translate(146.953125, 273)"><rect class="basic label-container" style="" x="-98" y="-25" width="196" height="50"/><g class="label" style="" transform="translate(-72, -12)"><rect/><foreignObject width="144" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>选择有效的环境配置</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram0-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram0-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram0-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+  H[&quot;iOS 宿主&quot;] --&gt; P[&quot;JobsSwiftUIDebugPanel&quot;]
+  P --&gt; A[&quot;JobsSwiftUIDebugPanel.shared&quot;]
+  A --&gt; B[&quot;选择有效的环境配置&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div><div class="chart"><div class="chartbar"><strong>关键流程</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="关键流程，加减键缩放，方向键平移，数字零复位"><svg xmlns="http://www.w3.org/2000/svg" id="diagram1" class="flowchart" viewBox="0 0 1019.90625 66" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram1{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram1 .error-icon{fill:hsl(45, 100%, 100%);}#diagram1 .error-text{fill:#000000;stroke:#000000;}#diagram1 .edge-thickness-normal{stroke-width:1px;}#diagram1 .edge-thickness-thick{stroke-width:3.5px;}#diagram1 .edge-pattern-solid{stroke-dasharray:0;}#diagram1 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram1 .edge-pattern-dashed{stroke-dasharray:3;}#diagram1 .edge-pattern-dotted{stroke-dasharray:2;}#diagram1 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram1 .marker.cross{stroke:#6c82b2;}#diagram1 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram1 p{margin:0;}#diagram1 .label{font-family:Arial,sans-serif;color:#132756;}#diagram1 .cluster-label text{fill:#000000;}#diagram1 .cluster-label span{color:#000000;}#diagram1 .cluster-label span p{background-color:transparent;}#diagram1 .label text,#diagram1 span{fill:#132756;color:#132756;}#diagram1 .node rect,#diagram1 .node circle,#diagram1 .node ellipse,#diagram1 .node polygon,#diagram1 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram1 .rough-node .label text,#diagram1 .node .label text,#diagram1 .image-shape .label,#diagram1 .icon-shape .label{text-anchor:middle;}#diagram1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram1 .rough-node .label,#diagram1 .node .label,#diagram1 .image-shape .label,#diagram1 .icon-shape .label{text-align:center;}#diagram1 .node.clickable{cursor:pointer;}#diagram1 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram1 .arrowheadPath{fill:#0b0b0b;}#diagram1 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram1 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram1 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram1 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram1 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram1 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram1 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram1 .cluster text{fill:#000000;}#diagram1 .cluster span{color:#000000;}#diagram1 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram1 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram1 rect.text{fill:none;stroke-width:0;}#diagram1 .icon-shape,#diagram1 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram1 .icon-shape p,#diagram1 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram1 .icon-shape .label rect,#diagram1 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram1 .node .neo-node{stroke:#546dcc;}#diagram1 [data-look="neo"].node rect,#diagram1 [data-look="neo"].cluster rect,#diagram1 [data-look="neo"].node polygon{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram1 [data-look="neo"].node path{stroke:url(#diagram1-gradient);stroke-width:1px;}#diagram1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram1 [data-look="neo"].node circle{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram1 [data-look="neo"].icon-shape .icon{fill:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M220,33L222.5,33C225,33,230,33,234.333,33C238.667,33,242.333,33,244.167,33L246,33" id="diagram1-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MjIwLCJ5IjozM30seyJ4IjoyMzUsInkiOjMzfSx7IngiOjI1MCwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/><path d="M527.906,33L530.406,33C532.906,33,537.906,33,542.24,33C546.573,33,550.24,33,552.073,33L553.906,33" id="diagram1-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6NTI3LjkwNjI1LCJ5IjozM30seyJ4Ijo1NDIuOTA2MjUsInkiOjMzfSx7IngiOjU1Ny45MDYyNSwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/><path d="M753.906,33L756.406,33C758.906,33,763.906,33,768.24,33C772.573,33,776.24,33,778.073,33L779.906,33" id="diagram1-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6NzUzLjkwNjI1LCJ5IjozM30seyJ4Ijo3NjguOTA2MjUsInkiOjMzfSx7IngiOjc4My45MDYyNSwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram1-flowchart-A-0" data-look="classic" transform="translate(114, 33)"><rect class="basic label-container" style="" x="-106" y="-25" width="212" height="50"/><g class="label" style="" transform="translate(-80, -12)"><rect/><foreignObject width="160" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>为根视图绑定调试入口</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-B-1" data-look="classic" transform="translate(388.953125, 33)"><rect class="basic label-container" style="" x="-138.953125" y="-25" width="277.90625" height="50"/><g class="label" style="" transform="translate(-112.953125, -12)"><rect/><foreignObject width="225.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>JobsSwiftUIDebugPanel.shared</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-C-2" data-look="classic" transform="translate(655.90625, 33)"><rect class="basic label-container" style="" x="-98" y="-25" width="196" height="50"/><g class="label" style="" transform="translate(-72, -12)"><rect/><foreignObject width="144" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>选择有效的环境配置</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-D-3" data-look="classic" transform="translate(897.90625, 33)"><rect class="basic label-container" style="" x="-114" y="-25" width="228" height="50"/><g class="label" style="" transform="translate(-88, -12)"><rect/><foreignObject width="176" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>保存环境标识并通知宿主</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg><svg xmlns="http://www.w3.org/2000/svg" id="diagram2" class="flowchart" viewBox="0 0 293.90625 306" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram2{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram2 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram2 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram2 .error-icon{fill:hsl(45, 100%, 100%);}#diagram2 .error-text{fill:#000000;stroke:#000000;}#diagram2 .edge-thickness-normal{stroke-width:1px;}#diagram2 .edge-thickness-thick{stroke-width:3.5px;}#diagram2 .edge-pattern-solid{stroke-dasharray:0;}#diagram2 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram2 .edge-pattern-dashed{stroke-dasharray:3;}#diagram2 .edge-pattern-dotted{stroke-dasharray:2;}#diagram2 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram2 .marker.cross{stroke:#6c82b2;}#diagram2 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram2 p{margin:0;}#diagram2 .label{font-family:Arial,sans-serif;color:#132756;}#diagram2 .cluster-label text{fill:#000000;}#diagram2 .cluster-label span{color:#000000;}#diagram2 .cluster-label span p{background-color:transparent;}#diagram2 .label text,#diagram2 span{fill:#132756;color:#132756;}#diagram2 .node rect,#diagram2 .node circle,#diagram2 .node ellipse,#diagram2 .node polygon,#diagram2 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram2 .rough-node .label text,#diagram2 .node .label text,#diagram2 .image-shape .label,#diagram2 .icon-shape .label{text-anchor:middle;}#diagram2 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram2 .rough-node .label,#diagram2 .node .label,#diagram2 .image-shape .label,#diagram2 .icon-shape .label{text-align:center;}#diagram2 .node.clickable{cursor:pointer;}#diagram2 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram2 .arrowheadPath{fill:#0b0b0b;}#diagram2 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram2 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram2 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram2 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram2 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram2 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram2 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram2 .cluster text{fill:#000000;}#diagram2 .cluster span{color:#000000;}#diagram2 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram2 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram2 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram2 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram2 rect.text{fill:none;stroke-width:0;}#diagram2 .icon-shape,#diagram2 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram2 .icon-shape p,#diagram2 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram2 .icon-shape .label rect,#diagram2 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram2 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram2 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram2 .node .neo-node{stroke:#546dcc;}#diagram2 [data-look="neo"].node rect,#diagram2 [data-look="neo"].cluster rect,#diagram2 [data-look="neo"].node polygon{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram2 [data-look="neo"].node path{stroke:url(#diagram2-gradient);stroke-width:1px;}#diagram2 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram2 [data-look="neo"].node circle{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram2 [data-look="neo"].icon-shape .icon{fill:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram2_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M146.953,58L146.953,60.5C146.953,63,146.953,68,146.953,72.333C146.953,76.667,146.953,80.333,146.953,82.167L146.953,84" id="diagram2-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTQ2Ljk1MzEyNSwieSI6NTh9LHsieCI6MTQ2Ljk1MzEyNSwieSI6NzN9LHsieCI6MTQ2Ljk1MzEyNSwieSI6ODh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/><path d="M146.953,138L146.953,140.5C146.953,143,146.953,148,146.953,152.333C146.953,156.667,146.953,160.333,146.953,162.167L146.953,164" id="diagram2-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6MTQ2Ljk1MzEyNSwieSI6MTM4fSx7IngiOjE0Ni45NTMxMjUsInkiOjE1M30seyJ4IjoxNDYuOTUzMTI1LCJ5IjoxNjh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/><path d="M146.953,218L146.953,220.5C146.953,223,146.953,228,146.953,232.333C146.953,236.667,146.953,240.333,146.953,242.167L146.953,244" id="diagram2-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6MTQ2Ljk1MzEyNSwieSI6MjE4fSx7IngiOjE0Ni45NTMxMjUsInkiOjIzM30seyJ4IjoxNDYuOTUzMTI1LCJ5IjoyNDh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram2-flowchart-A-0" data-look="classic" transform="translate(146.953125, 33)"><rect class="basic label-container" style="" x="-106" y="-25" width="212" height="50"/><g class="label" style="" transform="translate(-80, -12)"><rect/><foreignObject width="160" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>为根视图绑定调试入口</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-B-1" data-look="classic" transform="translate(146.953125, 113)"><rect class="basic label-container" style="" x="-138.953125" y="-25" width="277.90625" height="50"/><g class="label" style="" transform="translate(-112.953125, -12)"><rect/><foreignObject width="225.90625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>JobsSwiftUIDebugPanel.shared</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-C-2" data-look="classic" transform="translate(146.953125, 193)"><rect class="basic label-container" style="" x="-98" y="-25" width="196" height="50"/><g class="label" style="" transform="translate(-72, -12)"><rect/><foreignObject width="144" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>选择有效的环境配置</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-D-3" data-look="classic" transform="translate(146.953125, 273)"><rect class="basic label-container" style="" x="-114" y="-25" width="228" height="50"/><g class="label" style="" transform="translate(-88, -12)"><rect/><foreignObject width="176" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>保存环境标识并通知宿主</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram2-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram2-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram2-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+  A[&quot;为根视图绑定调试入口&quot;] --&gt; B[&quot;JobsSwiftUIDebugPanel.shared&quot;] --&gt; C[&quot;选择有效的环境配置&quot;] --&gt; D[&quot;保存环境标识并通知宿主&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div></div><div class="notes single"><div class="topics"><article id="topic-4" class="topic"><h3>目录与职责</h3><p>面板 UI、环境列表和自定义目标页均使用 SwiftUI。原生 <a href="https://developer.apple.com/documentation/uikit" target="_blank" rel="noopener noreferrer"><strong>UIKit</strong></a> 仅用于场景窗口绑定、最高浮层、圆形入口的点击／拖动／长按仲裁、触摸穿透和 <code>UIHostingController</code> 承载，不依赖 UIKit 版调试面板，也没有其它业务 Pod 依赖。</p><div class="code"><details><summary>text</summary><pre><code>.
+├── JobsSwiftUIDebugPanel.podspec
+├── LICENSE
+├── README.md
+├── Core
+│   ├── JobsSwiftUIDebugPanel/JobsSwiftUIDebugPanel.swift
+│   ├── JobsSwiftUIDebugEnvironment/JobsSwiftUIDebugEnvironment.swift
+│   ├── JobsSwiftUIDebugAction/JobsSwiftUIDebugAction.swift
+│   ├── JobsSwiftUIDebugMenuView/JobsSwiftUIDebugMenuView.swift
+│   ├── JobsSwiftUIDebugHostModifier/JobsSwiftUIDebugHostModifier.swift
+│   ├── JobsSwiftUIDebugSceneState/JobsSwiftUIDebugSceneState.swift
+│   ├── JobsSwiftUIDebugEnvironmentsView/JobsSwiftUIDebugEnvironmentsView.swift
+│   ├── JobsSwiftUIDebugOverlayWindow/JobsSwiftUIDebugOverlayWindow.swift
+│   ├── JobsSwiftUIDebugOverlayView/JobsSwiftUIDebugOverlayView.swift
+│   ├── JobsSwiftUIDebugResource/JobsSwiftUIDebugResource.swift
+│   └── UIImage+Make/UIImage+Make.swift
+└── Resource
+    ├── JobsDebugPanelButton.png
+    ├── JobsDebugPanelButton-round.svg
+    ├── ant-design-bug-filled.svg
+    ├── AntDesignIcons-LICENSE
+    └── SOURCE.txt</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>本地 Swift Pod 采用“类型同名目录 / 同名文件”，通过 <code>Core/**/*.swift</code> 纳入源码。Swift 的 <code>public</code> / <code>internal</code> / <code>private</code> 控制接口可见性；生成的模块头由 CocoaPods 管理。</p><table>
+  <thead><tr><th>层次</th><th>公开接口 / 内部类型</th><th>职责</th><th>依赖方向</th></tr></thead>
+  <tbody>
+    <tr><td>宿主接入</td><td>公开 jobsSwiftUIDebugPanel()、jobsSwiftUIDebugOpenPanel</td><td>WindowGroup 根视图绑定当前业务窗口，向子 View 注入打开行为</td><td>场景状态 → 管理器</td></tr>
+    <tr><td>配置模型</td><td>公开 JobsSwiftUIDebugEnvironment、JobsSwiftUIDebugAction</td><td>环境 URL / 备注与标题 / 可选图片 / 行为的链式配置</td><td>管理器读取配置快照</td></tr>
+    <tr><td>调试管理</td><td>公开 JobsSwiftUIDebugPanel</td><td>环境恢复、顺序动作、选择回调、场景生命周期与进程隐藏</td><td>模型 → 场景浮层</td></tr>
+    <tr><td>面板 UI</td><td>公开 JobsSwiftUIDebugMenuView；内部 EnvironmentsView、OverlayView</td><td>SwiftUI Button / List / NavigationStack，推出二级环境及自定义目标页</td><td>视图观察管理器与场景状态</td></tr>
+    <tr><td>底层适配</td><td>内部 SceneState、OverlayWindow、Resource、UIImage 工厂</td><td>窗口绑定、圆形命中范围、资源 bundle 定位与 PNG 解码</td><td>原生窗口承载 SwiftUI，图片交给 SwiftUI Image</td></tr>
+  </tbody>
+</table><p>资源只将 PNG 与许可打入 <code>JobsSwiftUIDebugPanelResources.bundle</code>；SVG 和来源记录留在源码目录供审计。<code>Support</code> 目录没有实际需要，未创建空目录或重复 subspec。</p></article></div></div></section>
+<section id="score"><h2>工程评分</h2><div class="marks"><div><strong>接入就绪度</strong><div class="total">95<small> / 100</small></div><p class="rubric">清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。</p> <a href="./验证记录.json" target="_blank" rel="noopener noreferrer">查看验证记录 ↗</a></div>
+<div><div class="row"><strong>发布信息</strong><span class="points">20 / 20</span><div>JobsSwiftUIDebugPanel.podspec 标明版本和适用环境。</div></div><div class="row"><strong>入口与授权</strong><span class="points">15 / 15</span><div>JobsSwiftUIDebugPanel.podspec 可查。LICENSE 可查。</div></div><div class="row"><strong>宿主接入</strong><span class="points">20 / 20</span><div>JobsByPods/JobsSwiftUIDebugPanel@Pods 已出现在宿主依赖清单。</div></div><div class="row"><strong>使用说明</strong><span class="points">15 / 15</span><div>提供安装、调用、边界说明和两张可编辑图。</div></div><div class="row"><strong>自动化验证</strong><span class="points">25 / 25</span><div>2026-12-26 · Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64。XCTest 通过 2 项，失败 0，跳过 0。环境配置过滤无效地址并按标识保留首项，调试动作快照保留有效回调且仅执行一次。</div></div><div class="row"><strong>应用联验</strong><span class="points">0 / 5</span><div><mark>待验证宿主流程「选择有效的环境配置 → 保存环境标识并通知宿主」。</mark></div></div></div></div><div class="notes single"><div class="topics"><article id="topic-9" class="topic"><h3>验证与维护</h3><p>Debug 验证宿主三态主题及已打开页面刷新、系统与宿主强制主题不一致时的文字／背景对比、拖动后点击／长按互斥、安全区域与旋转钳制、按钮在菜单／二级环境页／自定义页打开与关闭、关闭重开回到工具列表、环境二级选择与重启恢复、自定义动作顺序、真实 <code>GET /get</code>、长按隐藏及冷启动恢复；Release 验证宿主不链接该 Pod、不复制其资源 bundle，Demo 注册表和 App 入口均没有调试代码。</p><p>改变公开 API 时同步本 README、宿主 <a target="_blank" rel="noopener noreferrer">配置方案</a> 与公共 Xcode CodeSnippet <code>SwiftUI@JobsSwiftUIDebugPanel</code>。当前 Pod 是 <code>:path</code> 本地模块，podspec 的本地 source 不可直接作为远程发布配置。</p></article></div></div></section>
+</main>
+<footer class="wrap" id="bottom"><span>JobsSwiftUIDebugPanel · 1.0.0</span><span>Three.js r180 · Mermaid 11.17.2</span><a href="../README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a></footer>
+<div class="jump" hidden><button aria-label="回到顶部">↑</button><button aria-label="到底部">↓</button></div>
+</body></html>

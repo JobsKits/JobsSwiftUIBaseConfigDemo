@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftUIDebugPanel@Pods",
+  "hostTests": [],
+  "digest": "104cd4b9dfc51136bf6a819da6421af3e99f146f07a1850f47e80e713d83646e",
+  "runs": [
+    {
+      "kind": "XCTest",
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsSwiftUIDebugPanelStabilityTests/testActionsKeepSnapshotOfValidHandler()",
+        "JobsSwiftUIDebugPanelStabilityTests/testEnvironmentsRejectInvalidURLsAndKeepFirstConfiguration()"
+      ],
+      "root": "SwiftUI 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsSwiftUIDebugPanel-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\" -parallel-testing-enabled NO -jobs 2 -derivedDataPath \"$(mktemp -d)\" CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 ENABLE_TESTABILITY=YES 'OTHER_SWIFT_FLAGS=$(inherited) -j1'",
+      "scope": "环境配置过滤无效地址并按标识保留首项，调试动作快照保留有效回调且仅执行一次。"
+    }
+  ]
+}

@@ -57,7 +57,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：449（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：450（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<span id="component-sites"></span>**[SwiftUI/JobsByPods](./JobsByPods/官网/index.html)** · [在线组件目录](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/)　15 个本地组件和 6 个共享组件。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。共享站点依赖同级 Swift UIKit 工程。[目录与维护说明](./JobsByPods/README.md)
 
 **JobsSwiftUIBaseConfigDemo** 是面向 [**iOS**](https://developer.apple.com/ios/) 开发者的 [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 示例工程。你可以在「功能实验室」体验导航、媒体交互和本地存储，再从[功能清单](#swiftui-features)打开对应源码。
 

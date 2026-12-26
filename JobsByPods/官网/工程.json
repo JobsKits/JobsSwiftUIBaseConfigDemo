@@ -1,0 +1,8 @@
+{
+  "platform": "SwiftUI",
+  "name": "SwiftUI",
+  "label": "Swift · SwiftUI",
+  "accent": "#5341bb",
+  "dark": "#c3b7ff",
+  "note": "本地组件使用 SwiftUI 工程的清单和验证记录。共享项直接打开同级 Swift UIKit 工程中的组件官网，不复制源码或重复计数。"
+}

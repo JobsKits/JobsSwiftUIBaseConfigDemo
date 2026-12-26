@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftUIMediaGrid@Pods",
+  "hostTests": [],
+  "digest": "b34a5005eff150caabe012b1dde43b31ea55eb0d9f0161b3e113e53cc3a1d0f5",
+  "runs": [
+    {
+      "kind": "XCTest",
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsSwiftUIMediaGridStabilityTests/testEditingPropagatesOrderAndCollapsesAfterRemovingAnItem()",
+        "JobsSwiftUIMediaGridStabilityTests/testReadOnlyDoesNotAppendAnAddTile()"
+      ],
+      "root": "SwiftUI 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsSwiftUIMediaGrid-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\" -parallel-testing-enabled NO -jobs 2 -derivedDataPath \"$(mktemp -d)\" CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 ENABLE_TESTABILITY=YES 'OTHER_SWIFT_FLAGS=$(inherited) -j1'",
+      "scope": "编辑后顺序回传，删除条目后网格收为一行，只读状态不显示添加入口。"
+    }
+  ]
+}

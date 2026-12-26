@@ -1,0 +1,22 @@
+{
+  "package": "JobsSwiftUISearcher@Pods",
+  "hostTests": [],
+  "digest": "cd99310f8891bc5d9bad5288584a1220b639e76ab409028ec1a4f57a0b159423",
+  "runs": [
+    {
+      "kind": "XCTest",
+      "date": "2026-12-26",
+      "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsSwiftUISearcherStabilityTests/testCaseInsensitiveMatchingHighlightsEveryUnicodeRange()",
+        "JobsSwiftUISearcherStabilityTests/testWhitespaceOnlyQueryLeavesTextUnstyled()"
+      ],
+      "root": "SwiftUI 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsSwiftUISearcher-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\" -parallel-testing-enabled NO -jobs 2 -derivedDataPath \"$(mktemp -d)\" CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS=arm64 ENABLE_TESTABILITY=YES 'OTHER_SWIFT_FLAGS=$(inherited) -j1'",
+      "scope": "空白查询不添加样式，忽略大小写匹配时能高亮全部 Unicode 命中区间。"
+    }
+  ]
+}
