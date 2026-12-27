@@ -1,4 +1,4 @@
-# JobsSwiftUIBaseConfigDemo · 依赖数据中心
+# JobsSwiftUIBaseConfigDemo · 交互体验与依赖数据中心
 
 ![Jobs出品，必属精品](../icon.png)
 
@@ -19,6 +19,14 @@
 ## 🔥 <span id="前言">前言</span>
 
 [主站](./index.html) · [组件目录](../JobsByPods/官网/index.html) · [数据底稿](./Dependencies/graph.json) · [项目规约](../AGENTS.md) · [Pages 工作流](../.github/workflows/website-pages.yml)
+
+**[首屏手机](./index.html#overview) · [交互体验](./index.html#lab) · [直接试用示例](./index.html#lab/controlValues)**
+
+点[轮播图](./Reel/)可在旁边的手机里打开对应页面。手动切图会暂停轮播，离屏和减少动态效果时不自动播放。拖动机框或在聚焦后按方向键可旋转，Home 复位。下方搜索支持分组、标题、路由和源码路径，回车打开首项。两处独立导航，返回时保留体验区的关键词与分组。
+
+按本工程目录提供 39 个入口，含调试项。可试用选择器、进度、计时、文本输入等。数据与硬件示例为本地预览，未逐项验证原生服务。 请勿输入真实账户信息。路由条目含下级或条件入口，不能据此推算真机已验证的功能数。
+
+[设备投影和目录](./lab.js)使用随站提供的 [**Three.js**](https://threejs.org/) 将屏幕投影到机身。[应用交互](./phone.js)读取[本工程目录](./Phone/routes.js)。在工程根目录执行 [生成工具](./Tools/routes.mjs)对应的 `node 官网/Tools/routes.mjs` 更新目录与本地资源，追加 `--check` 只核对。调整 [首页](./index.html) 的 `data-previews` 时，同步按顺序截取六个对应示例的 390 × 800 网页画面。执行 `node 官网/Tools/site.mjs --check` 核对主站清单、图片和脚本。
 
 查看 SwiftUI 组件的声明与实际锁定的 Pod，定位共享组件的使用方。 点击立方体或名称原地展开，可以切换依赖项与使用方。箭头由使用方指向依赖方。拖动或按左右键旋转，双指或加减键缩放，Home 复位。图中最多预览六个直连节点，下方清单可查看全部及间接关系。无 WebGL 时仍可操作标签和清单。
 

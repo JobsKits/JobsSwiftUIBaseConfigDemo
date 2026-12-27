@@ -61,7 +61,7 @@
 
 **iOS 离线文字识别**　[OCR 构建规则](./BUILD.bazel)仅使用本仓的 SDK。在装有 Xcode 和 rustup 的 Mac 上，从仓库根执行 `./bazelw build //:ocr_ios` 可生成真机与模拟器库。需要替换本地 iOS SDK 时执行 `./bazelw run //:install_ocr`，旧产物备份到 SDK 下的 `.build-rust-ocr`。原宿主构建入口保持不变。
 
-[项目官网](./官网/index.html) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/)
+[项目官网](./官网/index.html) · [交互体验](./官网/index.html#lab) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/)
 
 <span id="component-sites"></span>**[SwiftUI/JobsByPods](./JobsByPods/官网/index.html)** · [在线组件目录](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/)　15 个本地组件和 6 个共享组件。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。共享站点依赖同级 Swift UIKit 工程。[目录与维护说明](./JobsByPods/README.md)
 

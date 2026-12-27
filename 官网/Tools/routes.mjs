@@ -1,0 +1,73 @@
+// 导出官网的离线路由和手机控件词典，双击首页无需 fetch。
+import assert from 'node:assert/strict'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+const project = resolve(import.meta.dirname, '../..')
+const read = path => readFileSync(resolve(project, path), 'utf8')
+const languages = ['zh-CN', 'zh-TW', 'bo', 'en', 'ja', 'fr', 'es', 'de', 'ru', 'ko']
+
+function publish(platform, routes, translate) {
+  assert.equal(routes.length, new Set(routes.map(item => item.id)).size, '路由存在重复标识')
+  const keys = new Set('功能实验室 菜单 更多 搜索 取消 设置 全部展开 全部收缩 点击展开 已展开 数据库 组件速览 当前时间 世界时钟 最近使用 关于 侧滑菜单 悬浮时间 悬浮时间按钮 返回首页时收缩分组 主题切换 跟随系统 白天 黑夜 全部 清空历史 搜索历史 没有匹配的功能 置顶 取消置顶 开始 暂停 重置 确定 删除 保存 添加 用户信息 崩溃日志 返回 点我填充示例数据 修改 数量'.split(' '))
+  for (const route of routes) {
+    const {id, title, group, source, subtitle, section} = route
+    assert.ok(id && title && group, JSON.stringify(route))
+    assert.ok(source && !source.startsWith('/') && !source.includes('..') && existsSync(resolve(project, source)), id + ' ' + source)
+    for (const value of [title, group, subtitle, section]) if (value) keys.add(value)
+  }
+  const labels = {}
+  for (const key of keys) {
+    const values = {}
+    for (const lang of languages.slice(1)) {
+      const value = translate(key, lang)
+      if (value && value !== key) values[lang] = value
+    }
+    if (Object.keys(values).length) labels[key] = values
+  }
+  const remote = read('JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@JobsRemoteKits/JobsRemoteKitsDemo.html')
+  const page = resolve(project, '官网/Phone/Remote.html')
+  if (process.argv.includes('--check')) assert.equal(remote, read(page), 'JobsRemoteKits 练习需要同步')
+  else writeFileSync(page, remote)
+  const output = resolve(project, '官网/Phone/routes.js')
+  const code = '// 来源为本仓工程目录。用 node 官网/Tools/routes.mjs 更新。\nwindow.JobsPhoneData = ' +
+    JSON.stringify({ platform, routes, labels }, null, 2) + '\n'
+  if (process.argv.includes('--check')) assert.ok(read(output) === code, '官网路由需要更新')
+  else writeFileSync(output, code)
+  console.log(platform, routes.length, 'routes,', Object.keys(labels).length, 'localized labels')
+}
+
+import { globSync } from 'node:fs'
+const root = 'JobsSwiftUIBaseConfigDemo'
+const catalog = root + '/DemoFeature.swift'
+const source = read(catalog)
+const dictionary = JSON.parse(read(root + '/Resources/AppText.json'))
+const files = globSync(root + '/Demos/**/*.swift', {cwd: project})
+const database = source.match(/static let databaseFeatures[^=]+= \[([^\]]+)\]/)[1].match(/\w+/g)
+function fields(name) {
+  const text = source.split('var ' + name + ':')[1].split('\n    }')[0]
+  const map = {}
+  for (const [, items, value] of text.matchAll(/case ([.\w, ]+):\s*(?:AppText\.text\()?"([^"]+)"/g)) {
+    for (const key of items.match(/\w+/g)) map[key] = value
+  }
+  return map
+}
+const titles = fields('title')
+const subtitles = fields('subtitle')
+const symbols = fields('symbol')
+const destinations = source.split('var destination:')[1]
+const filesByName = new Map(files.map(file => [file.split('/').pop(), file]))
+const routes = [...source.split('var id:')[0].matchAll(/^    case (\w+)(?: = "([^"]+)")?/gm)].map(([, key, raw]) => {
+  const name = destinations.match(new RegExp('case \\.' + key + ':\\s*(\\w+)\\('))[1]
+  return {
+    id: raw || key,
+    title: titles[key],
+    group: database.includes(key) ? '数据库' : '实用UI@Sys',
+    subtitle: subtitles[key] || (key === 'jobsMobileDB' ? 'SQLite · WAL' : ''),
+    symbol: symbols[key],
+    source: filesByName.get(name + '.swift') || catalog,
+    ...(key === 'debugPanel' && {debug: true})
+  }
+})
+routes.sort((a, b) => Number(database.includes(b.id)) - Number(database.includes(a.id)))
+publish('SwiftUI', routes, (key, lang) => dictionary[lang === 'zh-TW' ? 'zh-Hant' : lang]?.[key])
