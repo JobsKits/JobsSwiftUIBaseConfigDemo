@@ -43,11 +43,13 @@ public final class JobsAdvancedMessageDeletePanel: UIViewController {
         prompt.adjustsFontForContentSizeCategory = true
         prompt.textAlignment = .center
         prompt.numberOfLines = 0
-        let actions = UIStackView(arrangedSubviews: [button(delete: true), button(delete: false)])
+        let actions = UIStackView(arrangedSubviews: [button(delete: true),
+                                                     button(delete: false)])
         actions.semanticContentAttribute = .forceLeftToRight
         actions.distribution = .fillEqually
         actions.spacing = 12
-        let panel = UIStackView(arrangedSubviews: [prompt, actions])
+        let panel = UIStackView(arrangedSubviews: [prompt,
+                                                   actions])
         panel.axis = .vertical
         panel.spacing = 18
         panel.isLayoutMarginsRelativeArrangement = true
@@ -61,12 +63,11 @@ public final class JobsAdvancedMessageDeletePanel: UIViewController {
         let safe = view.safeAreaLayoutGuide
         let preferredWidth = panel.widthAnchor.constraint(equalToConstant: 360)
         preferredWidth.priority = .defaultHigh
-        NSLayoutConstraint.activate([
-            preferredWidth,
-            panel.widthAnchor.constraint(lessThanOrEqualTo: safe.widthAnchor, constant: -32),
-            panel.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
-            panel.centerYAnchor.constraint(equalTo: safe.centerYAnchor),
-        ])
+        NSLayoutConstraint.activate([preferredWidth,
+                                     panel.widthAnchor.constraint(lessThanOrEqualTo: safe.widthAnchor,
+                                                                  constant: -32),
+                                     panel.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
+                                     panel.centerYAnchor.constraint(equalTo: safe.centerYAnchor),])
     }
 
     private func button(delete: Bool) -> UIButton {

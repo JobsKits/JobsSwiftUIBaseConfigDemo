@@ -23,7 +23,8 @@ final class JobsSwiftUIAppDoorStabilityTests: XCTestCase {
 
     @MainActor
     func testNameSuggestionLeavesBlankAndUnmatchedQueriesUnstyled() async {
-        for query in ["", "other"] {
+        for query in ["",
+                      "other"] {
             let highlighted = JobsAppDoorCard.highlighted("Élodie", query: query)
             XCTAssertEqual(String(highlighted.characters), "Élodie")
             XCTAssertTrue(highlighted.runs.allSatisfy { $0.swiftUI.foregroundColor == nil })

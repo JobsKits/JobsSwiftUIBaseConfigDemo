@@ -11,7 +11,7 @@
 - [媒体九宫格与朋友圈](#media-grid-and-moments)
 - [一、最近使用资产](#recent-assets)
 - [二、验证与后续维护](#verification)
-- [三、项目相关报告 Xcode 物理目录入口](#report-folder)
+- [三、项目报告存放位置](#report-folder)
 - [四、Core Data 本地数据库资产](#coredata-assets)
 - [五、首页悬浮时钟核查边界](#floating-clock-scope)
   - [5.1、世界时钟与首页标识新需求](#world-clock-requirement)
@@ -51,7 +51,17 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：179（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：184（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+2026-12-27 · [iOS OCR 构建](../BUILD.bazel) 已从仓内共享源码独立生成 XCFramework，并通过真机 arm64 与模拟器 arm64、x86_64 的 C 接口和 ONNX Runtime 链接检查。仅涉及构建输入，识别入口、界面、默认值、存储和生命周期不变。本轮未作该宿主的设备识别验收。
+
+**共享组件路径**　[依赖声明](../Podfile.deps)优先读取同级 Swift UIKit 工程的 `JobsModules/`，旧版回退到 `JobsByPods/`。本工程的本地组件、页面入口、默认值、存储与生命周期保持原样。已核对六个共享 Pod 在新、旧及双目录下的路径，并复核[工作流](../.github/workflows/build_simulator_app.yml)固定提交的稀疏检出、依赖图及站点导出。本次未重新构建 SwiftUI 应用。
+
+**集合字面量**　[主工程](../JobsSwiftUIBaseConfigDemo/)和[自有组件](../JobsByPods/README.md)的多元素 `Set`、`Array` 逐项对齐，嵌套项按各自层级排版。首页路由、交互、默认值、存储和生命周期未变。Swift 解析、格式复查与隔离的 arm64 模拟器 Debug 构建通过。原工作区的两份锁文件只有 Podfile 校验值不同，隔离副本按既有安装清单验证，原件保留。未复测界面和真机。
+
+<span id="component-sites"></span>**[SwiftUI/JobsByPods](../JobsByPods/官网/index.html)**　15 个本地组件和 6 个共享组件。[汇总页生成器](../JobsByPods/官网/生成目录.mjs)从当前工程清单与各组件资料读取统计，支持 Three.js 分类环图、搜索、排序、卡片与列表切换。桌面 Chrome 断网实测 320、375、912、1440 像素布局、主题、无 WebGL 回退和所有卡片新标签页跳转。筛选仅保留在当前页面。[组件说明](../JobsByPods/README.md)列出站点和接入方式。自建组件从各包 `官网/index.html` 离线打开，顶栏并排选择主题和语言，默认跟随系统，浏览器允许时在本地保留两项偏好。页头显示清单名。Three.js 演示响应具体操作，离屏暂停，没有 WebGL 时仍可用按钮。卡片居中，标题不编号，清单按来源分色链接官网和 GitHub。正文按主题常显，代码块单独折叠和复制。README 与官网按 `AGENTS.md` 同步，`官网/验证记录.json` 提供评分依据。已在桌面 Chrome 验证离线加载、宽窄布局、演示状态、图表和复制接口。SwiftUI 的 15 个本地组件累计通过 36 项 XCTest。新增 7 个站点的 14 项由 iPhone 17 模拟器在 iOS 27.3 上独立复测，共享组件沿用源工程记录。主应用与真机另验。使用 Swift UIKit 工程的[生成器](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/Scripts/组件官网.mjs/README.md)复验。接入示例在宽窄屏均先展示安装，再展示调用。README 与官网的闭包正文逐层缩进。调用代码右上角的「体验调用」打开本页 Three.js 模拟，关闭后焦点回到按钮。演示状态不持久化。离线核对本目录下 21 处体验入口的开关、操作反馈、折叠状态和无 WebGL 回退。[Pages 工作流](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/actions/runs/51934659900) 已部署并核对线上页面和目录跳转。
+
+**2026-12-27 官网主题与语言**　[工程首页](../官网/index.html)实测 320、390、768、1080、1360 像素宽度，检查三项主题、十种语言、刷新恢复及存储受限时的操作。[组件站控件](../JobsByPods/官网/Language.js)和[离线词典](../JobsByPods/官网/LanguageData.js)覆盖目录与子页。桌面浏览器断网逐页打开本地导出的 16 页，在 375 像素下切换中英文及明暗外观。目录、本地数据库组件另验十语切换和 1300 像素刷新恢复，目录支持按译文搜索。组件标题和导航支持十语，简介有简中、繁中和英文，技术长文、部分演示和图表保留原文。本轮未发布或验证真机。
 
 首页导航核对日期为 2026-11-24。本文记录 App 骨架增量及各阶段验证证据，当前首页、侧滑和搜索接线汇总于 [首页 UI 对齐](#swiftui-home-ui-alignment)。
 
@@ -93,13 +103,13 @@ Xcode 27.3 Debug 构建与 95 项时钟断言通过。iOS 27.3 Duo 模拟器运�
 - 新增或删除注册项时保持已有稳定ID；以后每次改 App，在同一任务更新对应行为、入口、默认、持久化、源码位置与验证结果。报告归本目录，根目录README保留。
 - 本次没有迁移无关文档、修改第三方／生成代码、执行依赖安装或重生成巡检JSON。
 
-## 三、<span id="report-folder">项目相关报告 Xcode 物理目录入口</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+## 三、<span id="report-folder">项目报告存放位置</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 **2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
 
 | 编号 | 入口／资产 | 当前行为／默认 | 状态与边界 | 工程依据 |
 | --- | --- | --- | --- | --- |
-| SUI-REPORT-01 | 根导航的 `.项目相关报告/` | 使用 [**Xcode**](https://developer.apple.com/xcode/) 蓝色文件系统同步文件夹 `PBXFileSystemSynchronizedRootGroup`，按磁盘自动发现文件和子目录，增删报告后无需逐个维护文件引用 | 仅工程导航；不属于任何 target，不进入 Sources、Resources 或 Copy Files；没有 App 偏好或运行时生命周期。四工程结构已核查；仅Swift UIKit已实看蓝色展开与5份物理报告，本SwiftUI及OC新旧尚未实看，四工程文件增删跟随均未实测 | [project.pbxproj](../JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 中 `.项目相关报告` 同步组与主导航引用 |
+| SUI-REPORT-01 | 仓库根目录 `.项目相关报告/` | 直接从磁盘查阅，[**Xcode**](https://developer.apple.com/xcode/) 工程导航不显示报告目录 | 不关联任何 target，不参与编译、资源复制或打包。无 App 偏好或运行时生命周期。已解析工程配置，未实看 SwiftUI 导航 | [project.pbxproj](../JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) |
 
 ## 四、<span id="coredata-assets">Core Data 本地数据库资产</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

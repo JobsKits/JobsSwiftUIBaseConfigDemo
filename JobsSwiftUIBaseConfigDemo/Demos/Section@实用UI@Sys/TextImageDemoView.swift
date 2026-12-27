@@ -28,7 +28,8 @@ struct TextImageDemoView: View {
                         .foregroundStyle(
                             /// foregroundStyle 接受 ShapeStyle，因此不只可以传单色，也可以直接传渐变。
                             LinearGradient(
-                                colors: [AppPalette.interactive, Color.primary],
+                                colors: [AppPalette.interactive,
+                                         Color.primary],
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )

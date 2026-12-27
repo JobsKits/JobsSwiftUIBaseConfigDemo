@@ -115,10 +115,13 @@ export function inventory(){
   const lock=profile.pub||!existsSync(lockFile)?'':read(lockFile)
   // 仅接受明确的本地路径，忽略被注释的历史依赖，子规格以真实目录去重。
   for(const line of deps.split('\n')){
-    const match=line.match(/^\s*pod\s+['"]([^'"]+)['"].*?:path\s*=>\s*['"]([^'"]*JobsByPods\/[^'"]+)['"]/)
+    const match=line.match(/^\s*pod\s+['"]([^'"]+)['"].*?:path\s*=>\s*['"]([^'"]*(?:JobsByPods|JobsModules)\/[^'"]+)['"]/)
     if(!match)continue
     const [,dependency,path]=match
-    const dir=realpathSync(resolve(host,path))
+    const current='../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/'
+    const local=path.startsWith(current)&&!existsSync(resolve(host,current))
+      ?path.replace('/JobsModules/','/JobsByPods/'):path
+    const dir=realpathSync(resolve(host,local))
     if(declared.has(dir))continue
     declared.add(dir)
     if(basename(dirname(dir)).startsWith('ManualBy')){

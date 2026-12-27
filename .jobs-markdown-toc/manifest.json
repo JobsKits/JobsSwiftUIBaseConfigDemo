@@ -67,7 +67,10 @@
     "JobsByPods/JobsPhotoSourceSheet@Pods/AGENTS.md",
     "JobsByPods/JobsSwiftUISideDrawer@Pods/AGENTS.md",
     "JobsByPods/JobsSwiftUISideDrawer@Pods/README.md",
-    "JobsByPods/JobsAdvancedMessageList@Pods/AGENTS.md"
+    "JobsByPods/JobsAdvancedMessageList@Pods/AGENTS.md",
+    "官网/README.md",
+    "AGENTS.md",
+    "Scripts/ScriptsByPods/generate_graph.rb/README.md"
   ],
   "countOnly": [
     ".github/README.md",

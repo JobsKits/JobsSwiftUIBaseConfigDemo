@@ -231,21 +231,21 @@ private struct JobsMomentPost: Identifiable {
     let comments: [String]
 
     static func examples() -> [Self] {
-        let authors = ["林晴", "Alex", "👩🏽‍💻 周远", "叶舒", "宋岚"]
-        let stories = [
-            "顺路走到街角的咖啡店，想把今天的风景留作纪念。先在窗边停了一会儿，又沿着河往北散步，傍晚才把一路的照片整理好。下次还想在同一个地方等太阳下山。",
-            "通勤路上，看见天边一点晚霞。",
-            "",
-            "终于读完借来的书。最后一章从城市写回童年，合上书时没有急着找下一本。",
-            "把去年的照片重新整理了几页，想起了之前写在纸上的那些日期。"
-        ]
-        let albums = [
-            JobsMediaGridDemoMedia.mixed,
-            Array(JobsMediaGridDemoMedia.photos.prefix(1)),
-            Array(JobsMediaGridDemoMedia.photos.prefix(3)),
-            [],
-            Array(JobsMediaGridDemoMedia.photos.suffix(4))
-        ]
+        let authors = ["林晴",
+                       "Alex",
+                       "👩🏽‍💻 周远",
+                       "叶舒",
+                       "宋岚"]
+        let stories = ["顺路走到街角的咖啡店，想把今天的风景留作纪念。先在窗边停了一会儿，又沿着河往北散步，傍晚才把一路的照片整理好。下次还想在同一个地方等太阳下山。",
+                       "通勤路上，看见天边一点晚霞。",
+                       "",
+                       "终于读完借来的书。最后一章从城市写回童年，合上书时没有急着找下一本。",
+                       "把去年的照片重新整理了几页，想起了之前写在纸上的那些日期。"]
+        let albums = [JobsMediaGridDemoMedia.mixed,
+                      Array(JobsMediaGridDemoMedia.photos.prefix(1)),
+                      Array(JobsMediaGridDemoMedia.photos.prefix(3)),
+                      [],
+                      Array(JobsMediaGridDemoMedia.photos.suffix(4))]
         return (0..<15).map { index in
             let kind = index % authors.count
             let minutes = 10 * 60 + 9 - index * 4

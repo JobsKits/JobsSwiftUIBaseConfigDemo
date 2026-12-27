@@ -53,7 +53,8 @@ public final class JobsSwiftUIDebugPanel: ObservableObject {
         environments = values.compactMap { value in
             guard let url = URL(string: value.baseURL),
                   let scheme = url.scheme?.lowercased(),
-                  ["http", "https"].contains(scheme),
+                  ["http",
+                   "https"].contains(scheme),
                   let host = url.host, !host.isEmpty,
                   identifiers.insert(value.id).inserted else {
                 return nil
@@ -105,11 +106,12 @@ public final class JobsSwiftUIDebugPanel: ObservableObject {
             return self
         }
         started = true
-        let names: [Notification.Name] = [
-            UIScene.didActivateNotification, UIScene.willDeactivateNotification,
-            UIScene.didDisconnectNotification, UIWindow.didBecomeKeyNotification,
-            UIWindow.didBecomeVisibleNotification, UIApplication.didBecomeActiveNotification
-        ]
+        let names: [Notification.Name] = [UIScene.didActivateNotification,
+                                          UIScene.willDeactivateNotification,
+                                          UIScene.didDisconnectNotification,
+                                          UIWindow.didBecomeKeyNotification,
+                                          UIWindow.didBecomeVisibleNotification,
+                                          UIApplication.didBecomeActiveNotification]
         observers = names.map { name in
             NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                 Task { @MainActor in

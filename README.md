@@ -57,7 +57,11 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：450（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：452（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+**iOS 离线文字识别**　[OCR 构建规则](./BUILD.bazel)仅使用本仓的 SDK。在装有 Xcode 和 rustup 的 Mac 上，从仓库根执行 `./bazelw build //:ocr_ios` 可生成真机与模拟器库。需要替换本地 iOS SDK 时执行 `./bazelw run //:install_ocr`，旧产物备份到 SDK 下的 `.build-rust-ocr`。原宿主构建入口保持不变。
+
+[项目官网](./官网/index.html) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/)
 
 <span id="component-sites"></span>**[SwiftUI/JobsByPods](./JobsByPods/官网/index.html)** · [在线组件目录](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/)　15 个本地组件和 6 个共享组件。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。共享站点依赖同级 Swift UIKit 工程。[目录与维护说明](./JobsByPods/README.md)
 
@@ -677,7 +681,7 @@ PY_STATS
 | [**JobsMobileDB**](./JobsByPods/JobsMobileDB@Pods/README.md) | 0.1.0-dev | 本仓本地模块 | [组件声明](./JobsByPods/JobsMobileDB@Pods/JobsMobileDB.podspec) | [Apache-2.0](./JobsByPods/JobsMobileDB@Pods/LICENSE) | 直接 | 离线写入、重开与回执 | [调用与释放](./JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemoStore.swift) |
 | JobsRustOCR | 0.1.0 | 本地 path，按 Apple SDK 存在性接入 | `./JobsByPods/JobsRustOCR@Pods` | 见 podspec 与随附依赖许可 | 条件直接 | OCR 核心与资源 | [本地构建说明](./JobsByPods/JobsRustOCR@Pods/Scripts/README.md) |
 
-本地 path 依赖的实际内容随工作树变化。当前 [依赖声明](./Podfile.deps) 还引用同级目录 `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/` 下的六个共享 Pod。复现构建时按 [CI 说明](./.github/README.md) 准备[工作流](./.github/workflows/build_simulator_app.yml)中 `SWIFT_PODS_SHA` 指定的提交，并保留本地 Pod 目录。
+本地 path 依赖的实际内容随工作树变化。当前 [依赖声明](./Podfile.deps) 还引用同级目录 `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/` 下的六个共享 Pod。若同级 Swift UIKit 工程只有旧目录 `JobsByPods/`，本地安装自动从旧目录读取。复现构建时按 [CI 说明](./.github/README.md) 准备[工作流](./.github/workflows/build_simulator_app.yml)中 `SWIFT_PODS_SHA` 指定的提交，并保留本地 Pod 目录。
 
 ### 10.8、<span id="statistics-run">运行、构建、测试与常见问题</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

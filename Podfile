@@ -259,8 +259,36 @@ rescue SystemCallError => error
   warn "[ScriptsByAI] 无法启动安装入口：#{error.message}"
 end
 
+# post_integrate 在锁文件落盘前执行，成功退出时再按最终版本生成官网数据。
+def jobs_schedule_dependency_sync
+  return unless File.basename($PROGRAM_NAME) == 'pod'
+  return unless %w[install update].include?(ARGV.find { |arg| !arg.start_with?('-') })
+  return unless ENV.fetch('JOBS_POD_INSTALL_INTERACTION', 'interactive').strip.downcase == 'interactive'
+  return if %w[1 on yes true y].include?(ENV.fetch('JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY', '').strip.downcase)
+
+  at_exit do
+    failure = $!
+    next unless failure.nil? || (failure.is_a?(SystemExit) && failure.success?)
+
+    begin
+      unless File.file?(File.join(__dir__, 'Podfile.lock'))
+        warn '[PodGraph] 未写入 Podfile.lock，保留上次依赖数据。'
+        next
+      end
+      # 共用当前 Ruby 进程，精简模式也不启动外部工具或网络请求。
+      require File.join(__dir__, 'Scripts/ScriptsByPods/generate_graph.rb/generate_graph.rb')
+      unless ::PodGraph.run(['--root', __dir__]).zero?
+        warn '[PodGraph] 官网依赖数据未同步，请检查 Podspec 和锁文件。'
+      end
+    rescue LoadError, SyntaxError, StandardError => error
+      warn "[PodGraph] 官网数据更新失败，保留安装结果：#{error.message}"
+    end
+  end
+end
+
 post_integrate do |installer|
   recover_xcode_pif_after_pod_install! unless installer.update
   run_codegraph_init_script
   jobs_install_project_ai_skills unless installer.update
+  jobs_schedule_dependency_sync
 end

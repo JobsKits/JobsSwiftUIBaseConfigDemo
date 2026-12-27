@@ -53,7 +53,9 @@ enum CoreDataDemoStoreTests {
         expect(FileManager.default.fileExists(atPath: database.path), "确实生成SQLite文件")
         let process = Process()
         process.executableURL = URL(fileURLWithPath: CommandLine.arguments[0])
-        process.arguments = [modelURL.path, database.path, "--restore"]
+        process.arguments = [modelURL.path,
+                             database.path,
+                             "--restore"]
         try process.run()
         process.waitUntilExit()
         expect(process.terminationStatus == 0, "独立进程从SQLite恢复成功")

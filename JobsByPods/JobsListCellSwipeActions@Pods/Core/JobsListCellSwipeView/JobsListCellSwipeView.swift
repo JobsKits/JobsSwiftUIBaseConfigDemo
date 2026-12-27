@@ -88,16 +88,14 @@ public final class JobsListCellSwipeView: UIView, UIGestureRecognizerDelegate {
         menuWidth?.isActive = true
         menu.addSubview(actionsStack)
         actionsStack.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            menu.trailingAnchor.constraint(equalTo: trailingAnchor),
-            menu.topAnchor.constraint(equalTo: topAnchor),
-            menu.bottomAnchor.constraint(equalTo: bottomAnchor),
-            actionsStack.leadingAnchor.constraint(equalTo: menu.contentLayoutGuide.leadingAnchor),
-            actionsStack.trailingAnchor.constraint(equalTo: menu.contentLayoutGuide.trailingAnchor),
-            actionsStack.topAnchor.constraint(equalTo: menu.contentLayoutGuide.topAnchor),
-            actionsStack.bottomAnchor.constraint(equalTo: menu.contentLayoutGuide.bottomAnchor),
-            actionsStack.heightAnchor.constraint(equalTo: menu.frameLayoutGuide.heightAnchor),
-        ])
+        NSLayoutConstraint.activate([menu.trailingAnchor.constraint(equalTo: trailingAnchor),
+                                     menu.topAnchor.constraint(equalTo: topAnchor),
+                                     menu.bottomAnchor.constraint(equalTo: bottomAnchor),
+                                     actionsStack.leadingAnchor.constraint(equalTo: menu.contentLayoutGuide.leadingAnchor),
+                                     actionsStack.trailingAnchor.constraint(equalTo: menu.contentLayoutGuide.trailingAnchor),
+                                     actionsStack.topAnchor.constraint(equalTo: menu.contentLayoutGuide.topAnchor),
+                                     actionsStack.bottomAnchor.constraint(equalTo: menu.contentLayoutGuide.bottomAnchor),
+                                     actionsStack.heightAnchor.constraint(equalTo: menu.frameLayoutGuide.heightAnchor),])
     }
 
     public override func layoutSubviews() {
@@ -209,11 +207,9 @@ private extension UIView {
     func embed(_ child: UIView) {
         addSubview(child)
         child.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            child.leadingAnchor.constraint(equalTo: leadingAnchor),
-            child.trailingAnchor.constraint(equalTo: trailingAnchor),
-            child.topAnchor.constraint(equalTo: topAnchor),
-            child.bottomAnchor.constraint(equalTo: bottomAnchor),
-        ])
+        NSLayoutConstraint.activate([child.leadingAnchor.constraint(equalTo: leadingAnchor),
+                                     child.trailingAnchor.constraint(equalTo: trailingAnchor),
+                                     child.topAnchor.constraint(equalTo: topAnchor),
+                                     child.bottomAnchor.constraint(equalTo: bottomAnchor),])
     }
 }

@@ -88,7 +88,7 @@
 - iOS 有限集成已验：独立 `JobsCoreDataDemo` 测试设备使用 iOS 27.2，首次空库到页截图 `first-launch.png` 已实看完整空态与数量 0，Device Hub 也可读取这些元素。终止测试 App 后，使用同一实际 `CoreDataDemoStore` 编译的测试可执行文件 `--seed`，配合 App 包内的真实 `.momd` 向该测试 App 沙盒写入 `CoreData process persistence`；重新启动 App 并以 `--jobs-coverage-route coreData` 到页后，`cold-readback.png` 实看标题、日期与数量 1，`sqlite3 -readonly` 对同一存储读得相同标题及未完成状态。此过程未手工修改 SQLite，证明模型入包、真实数据库及进程重启读取展示，不能称为点击“新增”已通过。
 - UI 待验与限制：后续按钮自动操作遇到元素失效、窗口切换及超时，完整 UI CRUD、清空取消／确认、普通列表／搜索／速览点击入口和全局十语／三主题设置切换仍待验。iOS 26.5 仅启动模拟器，未运行本 App，不计入 App 验证。首屏与读回截图不能扩写为全部页面交互已验收。
 - 验证证据保存在本次会话的外部 `coredata-demo/` 目录，包含 `build-final.log`、`store-tests.log`、`first-launch.png`、`cold-readback.png`、`final-cold-readback.png` 与 `review.json`；报告不把本机绝对路径固化为工程依赖。最后的标题标签／输入框排版调整版已重新完整构建、安装，并实看确认冷启动后同一记录的标题、日期与数量 1，标签和输入框位于同一 cell；此最终画面验证仍不替代完整 UI 点击验收。
-- 四工程根导航的报告目录 `.项目相关报告/` 使用 [**Xcode**](https://developer.apple.com/xcode/) 蓝色文件系统同步文件夹，按磁盘自动显示文件和子目录；不属于任何 target，不进入 Sources、Resources 或 Copy Files。四份工程配置已只读解析核对；迁移前仅 Swift UIKit 实看过蓝色目录展开与 5 份物理报告。迁移后四工程的目录展开及文件增删跟随均待实测。
+- 直接从各仓库根目录的 `.项目相关报告/` 查阅报告。2026-12-26 已核对 OC 新旧工程、Swift UIKit 和 SwiftUI 的工程配置，报告均未加入 [**Xcode**](https://developer.apple.com/xcode/) 导航或构建目标。
 - 本文、[资产盘点](./App骨架功能盘点.md)及各工程根 `README.md` 是核查与后续维护入口；旧报告与既有正文保留。验证结果更新在本节与资产表，不把源码已实现与实际已验混写。
 
 ## 六、<span id="native-integration">OC 新旧与 Swift UIKit 本轮实际接入</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

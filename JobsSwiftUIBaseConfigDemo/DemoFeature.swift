@@ -59,7 +59,10 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     /// rawValue 对每个 case 唯一且稳定，适合作为视图身份和持久化值。
     var id: String { rawValue }
 
-    static let databaseFeatures: [DemoFeature] = [.fmdb, .realm, .coreData, .jobsMobileDB]
+    static let databaseFeatures: [DemoFeature] = [.fmdb,
+                                                  .realm,
+                                                  .coreData,
+                                                  .jobsMobileDB]
 
     /// Swift 允许只含一个表达式的分支省略 `return`。
     var title: String {

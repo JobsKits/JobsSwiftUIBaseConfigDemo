@@ -19,18 +19,24 @@ enum DemoRecentHistoryTests {
         }
         let known = (0..<45).map { "feature-\($0)" }
         let key = "history"
-        defaults.set(["removed", known[2], known[2], known[1]], forKey: key)
+        defaults.set(["removed",
+                      known[2],
+                      known[2],
+                      known[1]], forKey: key)
         let history = DemoRecentHistory(availableIDs: known, defaults: defaults, key: key)
-        expect(history.featureIDs == [known[2], known[1]], "恢复时过滤未知和重复ID")
+        expect(history.featureIDs == [known[2],
+                                      known[1]], "恢复时过滤未知和重复ID")
         expect(defaults.stringArray(forKey: key) == history.featureIDs, "净化后回写存储")
 
         history.record(known[1])
-        expect(history.featureIDs == [known[1], known[2]], "重新打开已有项去重并前插")
+        expect(history.featureIDs == [known[1],
+                                      known[2]], "重新打开已有项去重并前插")
         let restored = DemoRecentHistory(availableIDs: known, defaults: defaults, key: key)
         expect(restored.featureIDs == history.featureIDs, "新实例恢复持久顺序")
         history.record(known[3])
         restored.record(known[4])
-        expect(restored.featureIDs.prefix(2) == [known[4], known[3]], "不同Scene实例合并最新落盘顺序")
+        expect(restored.featureIDs.prefix(2) == [known[4],
+                                                 known[3]], "不同Scene实例合并最新落盘顺序")
 
         known.forEach(history.record)
         expect(history.featureIDs.count == 30, "容量最多30")
@@ -42,8 +48,10 @@ enum DemoRecentHistoryTests {
         history.record("removed")
         expect(history.featureIDs == before, "未知ID不会产生访问记录")
 
-        let current = DemoRecentHistory(availableIDs: [known[20], known[44]], defaults: defaults, key: key)
-        expect(current.featureIDs == [known[20], known[44]], "删除或隐藏注册项后不生成失效路由")
+        let current = DemoRecentHistory(availableIDs: [known[20],
+                                                       known[44]], defaults: defaults, key: key)
+        expect(current.featureIDs == [known[20],
+                                      known[44]], "删除或隐藏注册项后不生成失效路由")
         expect(defaults.stringArray(forKey: key) == current.featureIDs, "失效项清理持久化")
         defaults.set(123, forKey: key)
         current.reload()

@@ -131,22 +131,22 @@ DEPENDENCIES:
   - "JobsAvatarInitials/Stability (from `JobsByPods/JobsAvatarInitials@Pods`)"
   - "JobsContactIndex (from `JobsByPods/JobsContactIndex@Pods`)"
   - "JobsContactIndex/Stability (from `JobsByPods/JobsContactIndex@Pods`)"
-  - "JobsGetWindow (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsGetWindow@Pods`)"
+  - "JobsGetWindow (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsGetWindow@Pods`)"
   - "JobsListCellContextMenu (from `JobsByPods/JobsListCellContextMenu@Pods`)"
   - "JobsListCellContextMenu/Stability (from `JobsByPods/JobsListCellContextMenu@Pods`)"
   - "JobsListCellSwipeActions (from `JobsByPods/JobsListCellSwipeActions@Pods`)"
   - "JobsListCellSwipeActions/Stability (from `JobsByPods/JobsListCellSwipeActions@Pods`)"
-  - "JobsMediaGrid (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid@Pods`)"
-  - "JobsMediaGrid/Stability (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid@Pods`)"
+  - "JobsMediaGrid (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsMediaGrid@Pods`)"
+  - "JobsMediaGrid/Stability (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsMediaGrid@Pods`)"
   - "JobsMobileDB (from `JobsByPods/JobsMobileDB@Pods`)"
   - "JobsMobileDB/Stability (from `JobsByPods/JobsMobileDB@Pods`)"
   - "JobsPhotoSourceSheet (from `JobsByPods/JobsPhotoSourceSheet@Pods`)"
   - "JobsPhotoSourceSheet/Stability (from `JobsByPods/JobsPhotoSourceSheet@Pods`)"
   - "JobsRustOCR (from `JobsByPods/JobsRustOCR@Pods`)"
   - "JobsRustOCR/Stability (from `JobsByPods/JobsRustOCR@Pods`)"
-  - "JobsSwiftBaseDefines (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBaseDefines@Pods`)"
-  - "JobsSwiftBlock (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBlock@Pods`)"
-  - "JobsSwiftDSL (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftDSL@Pods`)"
+  - "JobsSwiftBaseDefines (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBaseDefines@Pods`)"
+  - "JobsSwiftBlock (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBlock@Pods`)"
+  - "JobsSwiftDSL (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftDSL@Pods`)"
   - "JobsSwiftUIAppDoor (from `JobsByPods/JobsSwiftUIAppDoor@Pods`)"
   - "JobsSwiftUIAppDoor/Stability (from `JobsByPods/JobsSwiftUIAppDoor@Pods`)"
   - "JobsSwiftUIAvatarHistory (from `JobsByPods/JobsSwiftUIAvatarHistory@Pods`)"
@@ -162,11 +162,11 @@ DEPENDENCIES:
   - "JobsSwiftUISideDrawer/Stability (from `JobsByPods/JobsSwiftUISideDrawer@Pods`)"
   - "JobsSwiftUIVoicePlayback (from `JobsByPods/JobsSwiftUIVoicePlayback@Pods`)"
   - "JobsSwiftUIVoicePlayback/Stability (from `JobsByPods/JobsSwiftUIVoicePlayback@Pods`)"
-  - "JobsTextTools (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsTextTools@Pods`)"
+  - "JobsTextTools (from `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsTextTools@Pods`)"
   - Realm
 
 SPEC REPOS:
-  trunk:
+  https://github.com/CocoaPods/Specs.git:
     - Alamofire
     - BMPlayer
     - FMDB
@@ -189,13 +189,13 @@ EXTERNAL SOURCES:
   JobsContactIndex:
     :path: "JobsByPods/JobsContactIndex@Pods"
   JobsGetWindow:
-    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsGetWindow@Pods"
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsGetWindow@Pods"
   JobsListCellContextMenu:
     :path: "JobsByPods/JobsListCellContextMenu@Pods"
   JobsListCellSwipeActions:
     :path: "JobsByPods/JobsListCellSwipeActions@Pods"
   JobsMediaGrid:
-    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid@Pods"
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsMediaGrid@Pods"
   JobsMobileDB:
     :path: "JobsByPods/JobsMobileDB@Pods"
   JobsPhotoSourceSheet:
@@ -203,11 +203,11 @@ EXTERNAL SOURCES:
   JobsRustOCR:
     :path: "JobsByPods/JobsRustOCR@Pods"
   JobsSwiftBaseDefines:
-    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBaseDefines@Pods"
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBaseDefines@Pods"
   JobsSwiftBlock:
-    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBlock@Pods"
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBlock@Pods"
   JobsSwiftDSL:
-    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftDSL@Pods"
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftDSL@Pods"
   JobsSwiftUIAppDoor:
     :path: "JobsByPods/JobsSwiftUIAppDoor@Pods"
   JobsSwiftUIAvatarHistory:
@@ -225,7 +225,7 @@ EXTERNAL SOURCES:
   JobsSwiftUIVoicePlayback:
     :path: "JobsByPods/JobsSwiftUIVoicePlayback@Pods"
   JobsTextTools:
-    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsTextTools@Pods"
+    :path: "../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsTextTools@Pods"
 
 SPEC CHECKSUMS:
   Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
@@ -264,6 +264,6 @@ SPEC CHECKSUMS:
   SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
   SnapKit: 97b92857e3df3a0c71833cce143274bf6ef8e5eb
 
-PODFILE CHECKSUM: ca0c265f11a6ce8b9accdb97ad1cbdbc0e186afc
+PODFILE CHECKSUM: f03f98db7323e5ea10cad4ef543d7a90539ae2a5
 
 COCOAPODS: 1.17.0

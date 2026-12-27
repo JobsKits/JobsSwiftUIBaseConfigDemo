@@ -41,7 +41,8 @@ struct PresentationDemoView: View {
         /// sheet 依附于当前 View；presentationDetents 定义用户可以停留的高度档位。
         .sheet(isPresented: $showSheet) {
             PresentationContentView(title: "Sheet", symbol: "rectangle.bottomthird.inset.filled")
-                .presentationDetents([.medium, .large])
+                .presentationDetents([.medium,
+                                      .large])
         }
         .fullScreenCover(isPresented: $showFullScreenCover) {
             PresentationContentView(title: "FullScreenCover", symbol: "rectangle.fill")

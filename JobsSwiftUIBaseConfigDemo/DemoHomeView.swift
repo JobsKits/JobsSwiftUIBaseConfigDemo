@@ -260,11 +260,9 @@ private struct DemoNavigationControls<Actions: View>: ViewModifier {
 
     let actions: Actions
 
-    private let themes = [
-        (value: "light", title: "白天", image: "sun.max"),
-        (value: "dark", title: "黑夜", image: "moon"),
-        (value: "system", title: "跟随系统", image: "circle.lefthalf.filled")
-    ]
+    private let themes = [(value: "light", title: "白天", image: "sun.max"),
+                          (value: "dark", title: "黑夜", image: "moon"),
+                          (value: "system", title: "跟随系统", image: "circle.lefthalf.filled")]
 
     func body(content: Content) -> some View {
         content

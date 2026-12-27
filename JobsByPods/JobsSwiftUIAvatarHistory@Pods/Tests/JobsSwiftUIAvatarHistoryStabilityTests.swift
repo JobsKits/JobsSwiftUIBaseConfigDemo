@@ -26,7 +26,8 @@ final class JobsSwiftUIAvatarHistoryStabilityTests: XCTestCase {
     private func makeHistory(currentID: String?, videoIDs: Set<String>)
         -> JobsSwiftUIAvatarHistory<EmptyView, EmptyView, EmptyView> {
         return JobsSwiftUIAvatarHistory(
-            history: ["previous", "older"],
+            history: ["previous",
+                      "older"],
             editLabel: "Edit",
             expandLabel: "Expand",
             collapseLabel: "Collapse",

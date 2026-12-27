@@ -20,7 +20,8 @@ final class JobsAdvancedMessageRow {
     init() {
         swipeView.foreground.backgroundColor = .secondarySystemGroupedBackground
 
-        let horizontal = UIStackView(arrangedSubviews: [selection, contentHost])
+        let horizontal = UIStackView(arrangedSubviews: [selection,
+                                                        contentHost])
         horizontal.alignment = .center
         horizontal.spacing = 8
         swipeView.foreground.jobsMessageFill(horizontal, insets: NSDirectionalEdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))

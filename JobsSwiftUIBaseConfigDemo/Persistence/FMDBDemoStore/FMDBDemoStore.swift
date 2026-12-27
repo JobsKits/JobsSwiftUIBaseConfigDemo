@@ -26,7 +26,8 @@ struct FMDBDemoStore: LocalDatabaseDemoStore {
                 WHERE ? = '' OR instr(title, ?) > 0
                 ORDER BY created_at DESC, id
                 """,
-                values: [query, query]
+                values: [query,
+                         query]
             )
             defer { rows.close() }
             var records: [LocalDatabaseDemoRecord] = []
@@ -46,7 +47,9 @@ struct FMDBDemoStore: LocalDatabaseDemoStore {
         try withDatabase { database in
             try database.executeUpdate(
                 "INSERT INTO records (id, title, created_at) VALUES (?, ?, ?)",
-                values: [UUID().uuidString, title, Date().timeIntervalSince1970]
+                values: [UUID().uuidString,
+                         title,
+                         Date().timeIntervalSince1970]
             )
         }
     }
@@ -54,7 +57,8 @@ struct FMDBDemoStore: LocalDatabaseDemoStore {
     func rename(id: String, title: String) throws {
         let title = try validatedTitle(title)
         try withDatabase { database in
-            try database.executeUpdate("UPDATE records SET title = ? WHERE id = ?", values: [title, id])
+            try database.executeUpdate("UPDATE records SET title = ? WHERE id = ?", values: [title,
+                                                                                             id])
             guard database.changes > 0 else { throw LocalDatabaseDemoError.missingRecord }
         }
     }

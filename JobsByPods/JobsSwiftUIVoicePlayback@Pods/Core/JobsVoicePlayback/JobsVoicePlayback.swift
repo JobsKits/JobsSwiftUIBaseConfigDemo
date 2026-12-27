@@ -22,7 +22,10 @@ public final class JobsVoicePlayback: NSObject, ObservableObject {
     public var onChange: ((State?) -> Void)?
     @Published public private(set) var state: State?
 
-    private static let rates: [Float] = [1, 2, 3, 5]
+    private static let rates: [Float] = [1,
+                                         2,
+                                         3,
+                                         5]
     private var engine: AVAudioEngine?
     private var node: AVAudioPlayerNode?
     private var speed: AVAudioUnitTimePitch?

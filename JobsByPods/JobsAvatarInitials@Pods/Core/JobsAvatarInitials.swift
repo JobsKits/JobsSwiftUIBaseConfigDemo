@@ -9,10 +9,16 @@ import Foundation
 
 @objc public final class JobsAvatarInitials: NSObject {
     private static let locale = Locale(identifier: "en_US_POSIX")
-    private static let palette: [UInt32] = [
-        0xA33549, 0xA45225, 0x8B6416, 0x397348, 0x216F6D,
-        0x236B9B, 0x4859A4, 0x6A4B94, 0x8D4779, 0x546580,
-    ]
+    private static let palette: [UInt32] = [0xA33549,
+                                            0xA45225,
+                                            0x8B6416,
+                                            0x397348,
+                                            0x216F6D,
+                                            0x236B9B,
+                                            0x4859A4,
+                                            0x6A4B94,
+                                            0x8D4779,
+                                            0x546580,]
 
     @objc(textForName:)
     public static func text(for name: String) -> String {

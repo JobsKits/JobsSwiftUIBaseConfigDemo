@@ -29,7 +29,8 @@ final class JobsListCellContextMenuStabilityTests: XCTestCase {
         let menu = JobsListCellContextMenu.deleteAndPin(deleteTitle: "Delete", pinTitle: "Unpin",
                                                         isPinned: true, delete: {}, togglePin: {})
         let actions = menu.children.compactMap { $0 as? UIAction }
-        XCTAssertEqual(actions.map(\.title), ["Delete", "Unpin"])
+        XCTAssertEqual(actions.map(\.title), ["Delete",
+                                              "Unpin"])
         XCTAssertTrue(actions.first?.attributes.contains(.destructive) == true)
         XCTAssertNotNil(actions.last?.image)
     }

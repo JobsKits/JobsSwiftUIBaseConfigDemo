@@ -31,7 +31,9 @@ final class JobsRustOCRStabilityTests: XCTestCase {
     }
 
     func testCorruptInputReturnsPublicErrorOnMainThread() async {
-        let input = Data([0xff, 0x00, 0x01])
+        let input = Data([0xff,
+                          0x00,
+                          0x01])
         XCTAssertNil(JobsRustOCR.image(from: input))
 
         let completed = expectation(description: "损坏图片在主线程返回解码错误")

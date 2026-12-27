@@ -25,7 +25,8 @@ struct JobsAppDoorDemoView: View {
     var body: some View {
         ScrollView {
             JobsAppDoorCard(localize: AppText.text, usernameSuggestions: { query in
-                ["JobsDemo", "JobsTester"].filter { query.isEmpty || $0.localizedStandardContains(query) }
+                ["JobsDemo",
+                 "JobsTester"].filter { query.isEmpty || $0.localizedStandardContains(query) }
             }, onModeChanged: { _ in
                 if let modeSound = Self.modeSound {
                     AudioServicesPlaySystemSound(modeSound)

@@ -42,7 +42,8 @@ final class WebSocketDemoConnection: ObservableObject {
         guard socket == nil else { return }
         let candidate = address.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let url = URL(string: candidate),
-              let scheme = url.scheme?.lowercased(), ["ws", "wss"].contains(scheme),
+              let scheme = url.scheme?.lowercased(), ["ws",
+                                                      "wss"].contains(scheme),
               let host = url.host, !host.isEmpty,
               url.user == nil, url.password == nil, url.fragment == nil else {
             status = AppText.text("连接失败")

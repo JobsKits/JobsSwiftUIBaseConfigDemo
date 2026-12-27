@@ -73,7 +73,12 @@ export function exportSites(host,output){
     return html
   }
   const index=page(join(root,'index.html'),'index.html')
-  for(const asset of ['Site.css','Directory.js','Three.js']){
+  const assets=['Site.css','Directory.js','Three.js']
+  // OC 配对分支可能尚未切换模板，只导出页面实际引用的独立语言资源。
+  for(const file of ['LanguageData.js','Language.js']){
+    if(index.includes('src="./'+file+'"'))assets.push(file)
+  }
+  for(const asset of assets){
     const file=join(root,asset)
     register(file,asset,read(host,file))
   }
@@ -92,9 +97,10 @@ export function exportSites(host,output){
     const file=resolve(root,decodeURIComponent(href))
     if(kind==='shared'){
       const source=relative(host,resolve(file,'../..'))
-      check(source.startsWith('../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/')&&
-        file===resolve(host,source,'官网/index.html')&&shared.get(name)===source,'共享清单不匹配 '+href)
-      register(file,'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/'+name+'/')
+      const current=source.replace('/JobsByPods/','/JobsModules/')
+      check(current.startsWith('../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/')&&
+        file===resolve(host,source,'官网/index.html')&&shared.get(name)===current,'共享清单不匹配 '+href)
+      register(file,'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/'+name+'/')
     }else if(kind==='manual'){
       check(Object.hasOwn(profile.manual||{},name)&&file===join(root,'接入',name+'.html'),'手工接入页不匹配 '+href)
       page(file,'接入/'+name+'.html',name)

@@ -16,12 +16,18 @@ struct TabPageDemoView: View {
 
     /// 页面模型使用 struct 表达不可变展示数据。
     private var pages: [DemoPage] {
-        return [
-            DemoPage(title: AppText.text("第一页"), symbol: "1.circle.fill", color: AppPalette.accent),
-            DemoPage(title: AppText.text("第二页"), symbol: "2.circle.fill", color: AppPalette.success),
-            DemoPage(title: AppText.text("第三页"), symbol: "3.circle.fill", color: AppPalette.violet),
-            DemoPage(title: AppText.text("第四页"), symbol: "4.circle.fill", color: AppPalette.warm)
-        ]
+        return [DemoPage(title: AppText.text("第一页"),
+                         symbol: "1.circle.fill",
+                         color: AppPalette.accent),
+                DemoPage(title: AppText.text("第二页"),
+                         symbol: "2.circle.fill",
+                         color: AppPalette.success),
+                DemoPage(title: AppText.text("第三页"),
+                         symbol: "3.circle.fill",
+                         color: AppPalette.violet),
+                DemoPage(title: AppText.text("第四页"),
+                         symbol: "4.circle.fill",
+                         color: AppPalette.warm)]
     }
     
     var body: some View {

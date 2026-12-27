@@ -57,15 +57,13 @@ public final class JobsPhotoSourceSheet: UIViewController {
         panel.translatesAutoresizingMaskIntoConstraints = false
         panel.alpha = 0
         view.addSubview(panel)
-        NSLayoutConstraint.activate([
-            backdrop.topAnchor.constraint(equalTo: view.topAnchor),
-            backdrop.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            backdrop.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            backdrop.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            panel.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            panel.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            panel.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-        ])
+        NSLayoutConstraint.activate([backdrop.topAnchor.constraint(equalTo: view.topAnchor),
+                                     backdrop.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                                     backdrop.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                                     backdrop.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+                                     panel.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                                     panel.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                                     panel.bottomAnchor.constraint(equalTo: view.bottomAnchor),])
     }
 
     public override func viewDidAppear(_ animated: Bool) {
@@ -119,12 +117,10 @@ public final class JobsPhotoSourceSheet: UIViewController {
         let cancel = button(cancelTitle, identifier: "cancel", minimumHeight: 60, action: nil)
         cancel.translatesAutoresizingMaskIntoConstraints = false
         cancelRegion.addSubview(cancel)
-        NSLayoutConstraint.activate([
-            cancel.leadingAnchor.constraint(equalTo: cancelRegion.leadingAnchor),
-            cancel.trailingAnchor.constraint(equalTo: cancelRegion.trailingAnchor),
-            cancel.topAnchor.constraint(equalTo: cancelRegion.topAnchor),
-            cancel.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-        ])
+        NSLayoutConstraint.activate([cancel.leadingAnchor.constraint(equalTo: cancelRegion.leadingAnchor),
+                                     cancel.trailingAnchor.constraint(equalTo: cancelRegion.trailingAnchor),
+                                     cancel.topAnchor.constraint(equalTo: cancelRegion.topAnchor),
+                                     cancel.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),])
     }
 
     private func button(_ title: String,

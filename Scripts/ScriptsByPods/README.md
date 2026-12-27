@@ -23,7 +23,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：30（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：31（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 `ScriptsByPods` 存放由 [**CocoaPods**](https://cocoapods.org/) 生命周期挂载的辅助脚本。
 
@@ -33,6 +33,7 @@
 
 | 脚本 | 触发方式 | 作用 |
 | --- | --- | --- |
+| [官网依赖图谱](./generate_graph.rb/README.md) | 安装或更新成功退出后 | 从工程声明和最终锁文件同步数据，精简模式仍执行，跳过和只读不写入。 |
 | [Xcode 当前工程通用入口](<./【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>) | `Xcode → Behaviors → 🫘当前工程 · Pod Install` 手动调用 | 识别当前工程；空回车启动基础 `pod install`，集成完成后自动恢复 Xcode PIF 会话，跳过附加探测、报告与可选辅助任务。精确输入大写 `YES` 才走原完整流程，保留各子任务确认与已有开关。其它输入、Ctrl+C 或输入结束（EOF）取消；`--check` 只读定位。复用现有 CocoaPods，独立临时日志与真实退出码；不加入 Podfile 钩子或构建流程，随本目录复制 |
 | [Xcode 当前工程更新入口](<./【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>) | `Xcode → Behaviors → 🫘当前工程 · Pod Update` 手动调用 | 空回车仅基础 `pod update`；大写 `YES` 检查现有 CocoaPods 后执行目标 Podfile 对 update 的完整流程，保留已有开关与子脚本确认。按 Podfile 范围更新全部依赖，可能更新锁文件；基础跳可选增强，必要工程配置保留。`--check` 只读定位，独立更新日志及真实退出码；本机已接入工程相对路径；用户级设置不随工程分发，换电脑首次登记 |
 | [CocoaPods 网络适配](<./【MacOS】🌐CocoaPods网络适配.command/README.md>) | Podfile 顶部，选源前同步执行 | 实测已有链路 / 已启用代理，本次安装进程及后续源码下载继承相同配置；已核验 AMPopTip 网络失败有官方固定归档回退 |

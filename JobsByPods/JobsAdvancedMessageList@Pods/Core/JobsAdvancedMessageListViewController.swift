@@ -61,7 +61,11 @@ public final class JobsAdvancedMessageListViewController: UIViewController,
     private let titleLabel = UILabel()
     private let emptyLabel = UILabel()
     private let listHost = UIView()
-    private lazy var toolbar = UIStackView(arrangedSubviews: [editButton, titleLabel, layoutButton, closeButton, deleteButton])
+    private lazy var toolbar = UIStackView(arrangedSubviews: [editButton,
+                                                              titleLabel,
+                                                              layoutButton,
+                                                              closeButton,
+                                                              deleteButton])
     private lazy var table = makeTable()
 
     private func makeTable() -> UITableView {
@@ -258,16 +262,17 @@ public final class JobsAdvancedMessageListViewController: UIViewController,
         let top = listHost.topAnchor.constraint(equalTo: toolbar.bottomAnchor, constant: 4)
         toolbarHeight = height
         listTop = top
-        NSLayoutConstraint.activate([
-            toolbar.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8),
-            toolbar.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
-            toolbar.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
-            height,
-            top,
-            listHost.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
-            listHost.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
-            listHost.bottomAnchor.constraint(equalTo: safe.bottomAnchor),
-        ])
+        NSLayoutConstraint.activate([toolbar.topAnchor.constraint(equalTo: safe.topAnchor,
+                                                                  constant: 8),
+                                     toolbar.leadingAnchor.constraint(equalTo: safe.leadingAnchor,
+                                                                      constant: 16),
+                                     toolbar.trailingAnchor.constraint(equalTo: safe.trailingAnchor,
+                                                                       constant: -16),
+                                     height,
+                                     top,
+                                     listHost.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
+                                     listHost.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
+                                     listHost.bottomAnchor.constraint(equalTo: safe.bottomAnchor),])
     }
 
     private func toolButton(identifier: String, action: @escaping () -> Void) -> UIButton {
@@ -277,7 +282,8 @@ public final class JobsAdvancedMessageListViewController: UIViewController,
         let width = button.widthAnchor.constraint(equalToConstant: 44)
         width.priority = .defaultHigh
         let height = button.heightAnchor.constraint(equalToConstant: 44)
-        NSLayoutConstraint.activate([width, height])
+        NSLayoutConstraint.activate([width,
+                                     height])
         return button
     }
 
@@ -407,12 +413,14 @@ public final class JobsAdvancedMessageListViewController: UIViewController,
         let title = messageLabel(item.title, style: .headline, color: .label)
         let footnote = messageLabel(item.time, style: .footnote, color: .secondaryLabel)
         footnote.setContentHuggingPriority(.required, for: .horizontal)
-        let headline = UIStackView(arrangedSubviews: [title, footnote])
+        let headline = UIStackView(arrangedSubviews: [title,
+                                                      footnote])
         headline.spacing = 8
         headline.alignment = .firstBaseline
         let subtitle = messageLabel(item.subtitle, style: .subheadline, color: .secondaryLabel)
         subtitle.numberOfLines = 2
-        let content = UIStackView(arrangedSubviews: [headline, subtitle])
+        let content = UIStackView(arrangedSubviews: [headline,
+                                                     subtitle])
         content.axis = .vertical
         content.spacing = 5
         return content

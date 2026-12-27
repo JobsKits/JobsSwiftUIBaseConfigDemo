@@ -75,4 +75,16 @@
 "/JobsByPods/JobsSwiftUISideDrawer@Pods/AGENTS.md" filter=jobs-markdown-toc
 "/JobsByPods/JobsSwiftUISideDrawer@Pods/README.md" filter=jobs-markdown-toc
 "/JobsByPods/JobsAdvancedMessageList@Pods/AGENTS.md" filter=jobs-markdown-toc
+"/官网/README.md" filter=jobs-markdown-toc
+"/AGENTS.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByPods/generate_graph.rb/README.md" filter=jobs-markdown-toc
 # jobs-markdown-toc:end
+
+# jobs-pages:start
+"/官网/index.html" jobs-pages
+"/官网/style.css" jobs-pages
+"/官网/preferences.js" jobs-pages
+"/官网/scene.js" jobs-pages
+"/官网/explorer.js" jobs-pages
+"/官网/Dependencies/graph.json" jobs-pages
+# jobs-pages:end

@@ -48,6 +48,12 @@ jobs:
           path: JobsBaseConfig@JobsSwiftBaseConfigDemo
           persist-credentials: false
           sparse-checkout: |
+            JobsModules/JobsGetWindow@Pods
+            JobsModules/JobsMediaGrid@Pods
+            JobsModules/JobsSwiftBaseDefines@Pods
+            JobsModules/JobsSwiftBlock@Pods
+            JobsModules/JobsSwiftDSL@Pods
+            JobsModules/JobsTextTools@Pods
             JobsByPods/JobsGetWindow@Pods
             JobsByPods/JobsMediaGrid@Pods
             JobsByPods/JobsSwiftBaseDefines@Pods
@@ -78,8 +84,14 @@ jobs:
           swift_repo=../JobsBaseConfig@JobsSwiftBaseConfigDemo
           test "$(git -C "$swift_repo" rev-parse HEAD)" = "$SWIFT_PODS_SHA"
           git -C "$swift_repo" sparse-checkout list > "$RUNNER_TEMP/swiftui-evidence/swift-pods.txt"
-          ruby -ryaml - "$swift_repo" "$RUNNER_TEMP/swiftui-evidence/swift-pods.txt" <<'RUBY'
+          ruby -ryaml -rfileutils - "$swift_repo" "$RUNNER_TEMP/swiftui-evidence/swift-pods.txt" <<'RUBY'
           repo, inventory = ARGV
+          # 原提交使用 JobsByPods。只在 runner 的临时检出中补齐锁文件使用的路径。
+          current = File.join(repo, 'JobsModules')
+          legacy = File.join(repo, 'JobsByPods')
+          if !File.exist?(current) && File.directory?(legacy)
+            FileUtils.cp_r(legacy, current)
+          end
           sources = YAML.safe_load_file("Podfile.lock", permitted_classes: [Symbol]).fetch("EXTERNAL SOURCES")
           locked = sources.filter_map do |name, source|
             path = source[:path]
@@ -88,7 +100,9 @@ jobs:
             abort "Missing locked podspec: #{spec}" unless File.file?(spec) && File.size?(spec)
             path
           end
-          checked_out = File.readlines(inventory, chomp: true).map { |path| File.join(repo, path) }
+          checked_out = File.readlines(inventory, chomp: true).map do |path|
+            File.join(repo, path.sub(%r{\AJobsByPods/}, 'JobsModules/'))
+          end.uniq
           abort "Swift Pods differ from Podfile.lock: #{checked_out} vs #{locked}" unless checked_out.sort == locked.sort
           RUBY
 

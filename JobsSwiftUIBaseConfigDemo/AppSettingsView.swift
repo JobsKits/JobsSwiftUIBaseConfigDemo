@@ -15,11 +15,9 @@ struct AppSettingsView: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    private static let appearanceOptions = [
-        (value: "system", title: "跟随系统"),
-        (value: "light", title: "白天"),
-        (value: "dark", title: "黑夜")
-    ]
+    private static let appearanceOptions = [(value: "system", title: "跟随系统"),
+                                            (value: "light", title: "白天"),
+                                            (value: "dark", title: "黑夜")]
 
     private var appearanceIndex: Int {
         Self.appearanceOptions.firstIndex { $0.value == preferences.appearance } ?? 0

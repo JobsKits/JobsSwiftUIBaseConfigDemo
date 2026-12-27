@@ -1,0 +1,10 @@
+load("//Bazel/OCR:defs.bzl", "jobs_ocr_ios")
+load("//Bazel/OCR:inputs.bzl", "jobs_ocr_inputs")
+
+# Standalone iOS OCR support only. The host keeps its existing entry points.
+SDK = "JobsByPods/JobsRustOCR@Pods"
+
+jobs_ocr_ios(
+    sdk = SDK,
+    srcs = jobs_ocr_inputs(SDK),
+)

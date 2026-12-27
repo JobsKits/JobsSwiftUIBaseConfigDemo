@@ -23,7 +23,7 @@ SwiftUI 本地组件按各自版本提供接入示例。共享组件直接使用
 ## 一、<span id="sites">按组件查阅</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 <!-- catalog -->
-**[SwiftUI/JobsByPods 汇总官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/)** · [本地目录](./官网/index.html)　共 21 个组件，本地自建 15 个，共享引用 6 个。可按功能和名称筛选，点击组件在新标签页查看详情。
+**[SwiftUI/JobsByPods 汇总官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/)** · [本地目录](./官网/index.html)　共 21 个组件，本地自建 15 个，共享引用 6 个。可按功能和名称筛选，点击组件在新标签页查看详情。顶栏可并排选择主题和语言，默认跟随系统，浏览器允许时会保留选择。
 
 | 组件 | 用途 | 使用方式 | 官网 |
 | --- | --- | --- | --- |
@@ -42,12 +42,12 @@ SwiftUI 本地组件按各自版本提供接入示例。共享组件直接使用
 | [`JobsSwiftUISearcher`](<./JobsSwiftUISearcher@Pods/README.md>) | 搜索与本地历史 | 本地组件 | [查看官网](<https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsSwiftUISearcher/>) · [本地](<./JobsSwiftUISearcher@Pods/官网/index.html>) |
 | [`JobsSwiftUISideDrawer`](<./JobsSwiftUISideDrawer@Pods/README.md>) | 四向侧边抽屉 | 本地组件 | [查看官网](<https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsSwiftUISideDrawer/>) · [本地](<./JobsSwiftUISideDrawer@Pods/官网/index.html>) |
 | [`JobsSwiftUIVoicePlayback`](<./JobsSwiftUIVoicePlayback@Pods/README.md>) | 语音播放与倍速控制 | 本地组件 | [查看官网](<https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsSwiftUIVoicePlayback/>) · [本地](<./JobsSwiftUIVoicePlayback@Pods/官网/index.html>) |
-| [`JobsGetWindow`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsGetWindow@Pods/README.md>) | 场景窗口定位 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsGetWindow/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsGetWindow@Pods/官网/index.html>) |
-| [`JobsMediaGrid`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid@Pods/README.md>) | 媒体九宫格 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid@Pods/官网/index.html>) |
-| [`JobsSwiftBaseDefines`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBaseDefines@Pods/README.md>) | 界面语义色与字体 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBaseDefines/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBaseDefines@Pods/官网/index.html>) |
-| [`JobsSwiftBlock`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBlock@Pods/README.md>) | 类型化闭包与对象工厂 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBlock/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBlock@Pods/官网/index.html>) |
-| [`JobsSwiftDSL`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftDSL@Pods/README.md>) | 链式控件配置 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftDSL/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftDSL@Pods/官网/index.html>) |
-| [`JobsTextTools`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsTextTools@Pods/README.md>) | 富文本组合 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsTextTools/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsTextTools@Pods/官网/index.html>) |
+| [`JobsGetWindow`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsGetWindow@Pods/README.md>) | 场景窗口定位 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/JobsGetWindow/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsGetWindow@Pods/官网/index.html>) |
+| [`JobsMediaGrid`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsMediaGrid@Pods/README.md>) | 媒体九宫格 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/JobsMediaGrid/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsMediaGrid@Pods/官网/index.html>) |
+| [`JobsSwiftBaseDefines`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBaseDefines@Pods/README.md>) | 界面语义色与字体 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBaseDefines/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBaseDefines@Pods/官网/index.html>) |
+| [`JobsSwiftBlock`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBlock@Pods/README.md>) | 类型化闭包与对象工厂 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBlock/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBlock@Pods/官网/index.html>) |
+| [`JobsSwiftDSL`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftDSL@Pods/README.md>) | 链式控件配置 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftDSL/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftDSL@Pods/官网/index.html>) |
+| [`JobsTextTools`](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsTextTools@Pods/README.md>) | 富文本组合 | 共享路径 | [查看官网](<https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/JobsTextTools/>) · [本地](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsTextTools@Pods/官网/index.html>) |
 <!-- /catalog -->
 
 ## 二、<span id="sync">同步目录</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>

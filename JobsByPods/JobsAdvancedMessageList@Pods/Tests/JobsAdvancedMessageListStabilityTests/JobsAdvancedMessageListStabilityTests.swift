@@ -29,14 +29,18 @@ final class JobsAdvancedMessageListStabilityTests: XCTestCase {
                 XCTFail("Duplicate ID replaced the first message")
             }
         let controller = JobsAdvancedMessageListViewController()
-            .byItems([regular, JobsAdvancedMessageItem(id: ""), pinned, duplicate])
+            .byItems([regular,
+                      JobsAdvancedMessageItem(id: ""),
+                      pinned,
+                      duplicate])
         controller.loadViewIfNeeded()
 
         let table = try XCTUnwrap(findView(UITableView.self, in: controller.view))
         XCTAssertEqual(table.numberOfRows(inSection: 0), 2)
         controller.tableView(table, didSelectRowAt: IndexPath(row: 0, section: 0))
         controller.tableView(table, didSelectRowAt: IndexPath(row: 1, section: 0))
-        XCTAssertEqual(tapped, ["pinned", "regular"])
+        XCTAssertEqual(tapped, ["pinned",
+                                "regular"])
     }
 
     @MainActor
@@ -61,7 +65,8 @@ final class JobsAdvancedMessageListStabilityTests: XCTestCase {
         XCTAssertTrue(delete.isEnabled)
 
         controller.byLayout(.collection(columns: 2))
-            .byItems([JobsAdvancedMessageItem(id: selected.id), pinned])
+            .byItems([JobsAdvancedMessageItem(id: selected.id),
+                      pinned])
         XCTAssertTrue(table.isHidden)
         XCTAssertFalse(collection.isHidden)
         XCTAssertTrue(delete.isEnabled)
@@ -136,10 +141,12 @@ final class JobsAdvancedMessageListStabilityTests: XCTestCase {
     @MainActor
     func testEmptySectionsDoNotOccupySpaceAndToolbarFollowsRemainingItems() throws {
         let controller = JobsAdvancedMessageListViewController()
-            .bySections([
-                JobsAdvancedMessageSection(id: "samples", title: "Samples", items: []),
-                JobsAdvancedMessageSection(id: "real", title: "Reports", items: [JobsAdvancedMessageItem(id: "1")])
-            ])
+            .bySections([JobsAdvancedMessageSection(id: "samples",
+                                                    title: "Samples",
+                                                    items: []),
+                         JobsAdvancedMessageSection(id: "real",
+                                                    title: "Reports",
+                                                    items: [JobsAdvancedMessageItem(id: "1")])])
             .byTableStyle(.plain)
             .byHidesToolbarWhenEmpty(true)
         controller.loadViewIfNeeded()

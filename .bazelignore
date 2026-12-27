@@ -1,0 +1,8 @@
+.git
+.codegraph
+.dart_tool
+Pods
+build
+node_modules
+ios/Pods
+macos/Pods

@@ -12,7 +12,12 @@ struct CellContextMenuDemoView: View {
     @ObservedObject private var appPreferences = AppPreferences.shared
     @State private var selectedIndex = 0
 
-    private let venues = ["DG體育", "DG真人", "DG電子", "DG彩票", "DG棋牌", "DA電子"]
+    private let venues = ["DG體育",
+                          "DG真人",
+                          "DG電子",
+                          "DG彩票",
+                          "DG棋牌",
+                          "DA電子"]
 
     var body: some View {
         List {

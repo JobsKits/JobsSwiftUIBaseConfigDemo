@@ -32,7 +32,9 @@ struct JobsAvatarHistoryDemoView: View {
     }
 
     @State private var current = "person.crop.circle.fill"
-    @State private var history = ["leaf.fill", "gif", "video"]
+    @State private var history = ["leaf.fill",
+                                  "gif",
+                                  "video"]
     @State private var importedAvatars: [String: UIImage] = [:]
     @State private var importedVideos: [String: URL] = [:]
     @State private var requestedHistoryID: String?
@@ -77,7 +79,16 @@ struct JobsAvatarHistoryDemoView: View {
                     .padding(.horizontal, 20)
                     .padding(.vertical, 16)
                     .accessibilityIdentifier("jobs.swiftui.avatarHistory.current." + current)
-                ForEach(["个人资料", "通知", "隐私", "聊天", "主题", "语言", "数据与储存", "安全", "设备", "关于"], id: \.self) { name in
+                ForEach(["个人资料",
+                         "通知",
+                         "隐私",
+                         "聊天",
+                         "主题",
+                         "语言",
+                         "数据与储存",
+                         "安全",
+                         "设备",
+                         "关于"], id: \.self) { name in
                     Divider().padding(.leading, 20)
                     Text(AppText.text(name))
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -327,7 +338,8 @@ private struct AvatarAlbumPicker: UIViewControllerRepresentable {
 
     func makeUIViewController(context: Context) -> PHPickerViewController {
         var configuration = PHPickerConfiguration()
-        configuration.filter = .any(of: [.images, .videos])
+        configuration.filter = .any(of: [.images,
+                                         .videos])
         configuration.selectionLimit = 1
         let picker = PHPickerViewController(configuration: configuration)
         picker.delegate = context.coordinator

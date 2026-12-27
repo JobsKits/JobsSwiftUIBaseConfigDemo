@@ -72,7 +72,9 @@ enum WorldClockText {
     static func time(at date: Date, zone: TimeZone, twelveHour: Bool = false) -> String {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
-        let parts = calendar.dateComponents([.hour, .minute, .second], from: date)
+        let parts = calendar.dateComponents([.hour,
+                                             .minute,
+                                             .second], from: date)
         if twelveHour {
             let hour = parts.hour ?? 0
             return String(format: "%02d:%02d:%02d %@",

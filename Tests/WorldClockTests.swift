@@ -14,7 +14,8 @@ enum WorldClockTests {
     static func main() throws {
         let winter = try date("2026-01-15T12:00:00Z")
         let summer = try date("2026-07-15T12:00:00Z")
-        for now in [winter, summer] {
+        for now in [winter,
+                    summer] {
             let entries = WorldClockCatalog.entries(at: now)
             let offsets = entries.map(\.offset)
             let expected = Set((TimeZone.knownTimeZoneIdentifiers + ["Etc/GMT+12"]).compactMap(TimeZone.init(identifier:))
@@ -50,7 +51,16 @@ enum WorldClockTests {
         expect(WorldClockText.time(at: noon, zone: utc, twelveHour: true) == "12:05:09 PM", "正午12PM")
         expect(WorldClockText.time(at: evening, zone: utc, twelveHour: true) == "11:59:59 PM", "十二小时夜间")
         expect(WorldClockText.time(at: midnight, zone: utc) == "00:05:09", "首页默认仍24小时")
-        for language in ["zh-Hans", "zh-Hant", "bo", "en", "ja", "fr", "es", "de", "ru", "ko"] {
+        for language in ["zh-Hans",
+                         "zh-Hant",
+                         "bo",
+                         "en",
+                         "ja",
+                         "fr",
+                         "es",
+                         "de",
+                         "ru",
+                         "ko"] {
             let city = WorldClockText.city(at: summer, zone: paris, locale: Locale(identifier: language))
             expect(!city.isEmpty && city != paris.identifier, "十语ICU代表城市可用")
         }
@@ -61,8 +71,16 @@ enum WorldClockTests {
         let kathmandu = TimeZone(identifier: "Asia/Kathmandu")!
         expect(WorldClockCatalog.localEntry(at: summer, timeZone: kathmandu).offsetLabel == "UTC+05:45", "非整点偏移文案")
 
-        for area in [CGSize(width: 240, height: 320), CGSize(width: 390, height: 700), CGSize(width: 844, height: 250)] {
-            for size in [CGSize(width: 130, height: 65), CGSize(width: area.width - 16, height: 200)] {
+        for area in [CGSize(width: 240,
+                            height: 320),
+                     CGSize(width: 390,
+                            height: 700),
+                     CGSize(width: 844,
+                            height: 250)] {
+            for size in [CGSize(width: 130,
+                                height: 65),
+                         CGSize(width: area.width - 16,
+                                height: 200)] {
                 for edge in FloatingClockGeometry.Edge.allCases {
                     let point = FloatingClockGeometry.position(CGPoint(x: 9999, y: -100), size: size, area: area, edge: edge)
                     expect(point.x >= 8 && point.y >= 8 && point.x + size.width <= area.width - 8,

@@ -13,25 +13,20 @@ struct DisclosureOutlineDemoView: View {
     @ObservedObject private var appPreferences = AppPreferences.shared
 
     /// children 仍是同类型数组，这种“递归模型”可以表达任意层级的树。
-    private let nodes = [
-        DemoTreeNode(
-            title: "SwiftUI",
-            symbol: "swift",
-            children: [
-                DemoTreeNode(title: "Controls", symbol: "slider.horizontal.3"),
-                DemoTreeNode(title: "Layout", symbol: "square.grid.3x3"),
-                DemoTreeNode(title: "Navigation", symbol: "point.forward.to.point.capsulepath")
-            ]
-        ),
-        DemoTreeNode(
-            title: "Foundation",
-            symbol: "shippingbox",
-            children: [
-                DemoTreeNode(title: "Timer", symbol: "timer"),
-                DemoTreeNode(title: "URL", symbol: "link")
-            ]
-        )
-    ]
+    private let nodes = [DemoTreeNode(title: "SwiftUI",
+                                      symbol: "swift",
+                                      children: [DemoTreeNode(title: "Controls",
+                                                              symbol: "slider.horizontal.3"),
+                                                 DemoTreeNode(title: "Layout",
+                                                              symbol: "square.grid.3x3"),
+                                                 DemoTreeNode(title: "Navigation",
+                                                              symbol: "point.forward.to.point.capsulepath")]),
+                         DemoTreeNode(title: "Foundation",
+                                      symbol: "shippingbox",
+                                      children: [DemoTreeNode(title: "Timer",
+                                                              symbol: "timer"),
+                                                 DemoTreeNode(title: "URL",
+                                                              symbol: "link")])]
     
     var body: some View {
         List {

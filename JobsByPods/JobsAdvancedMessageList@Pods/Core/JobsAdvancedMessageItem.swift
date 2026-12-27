@@ -151,11 +151,13 @@ extension UIView {
     func jobsMessageFill(_ child: UIView, insets: NSDirectionalEdgeInsets = .zero) {
         addSubview(child)
         child.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            child.topAnchor.constraint(equalTo: topAnchor, constant: insets.top),
-            child.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -insets.bottom),
-            child.leadingAnchor.constraint(equalTo: leadingAnchor, constant: insets.leading),
-            child.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -insets.trailing),
-        ])
+        NSLayoutConstraint.activate([child.topAnchor.constraint(equalTo: topAnchor,
+                                                                constant: insets.top),
+                                     child.bottomAnchor.constraint(equalTo: bottomAnchor,
+                                                                   constant: -insets.bottom),
+                                     child.leadingAnchor.constraint(equalTo: leadingAnchor,
+                                                                    constant: insets.leading),
+                                     child.trailingAnchor.constraint(equalTo: trailingAnchor,
+                                                                     constant: -insets.trailing),])
     }
 }

@@ -36,7 +36,10 @@ final class JobsContactIndexStabilityTests: XCTestCase {
 
     @MainActor
     func testAccessibilitySkipsUnavailableSectionsAndSelectionReturnsTheOriginalName() throws {
-        let controller = JobsIndexedContactsViewController(contacts: ["张伟", "Élodie", "Eva", "9号"])
+        let controller = JobsIndexedContactsViewController(contacts: ["张伟",
+                                                                      "Élodie",
+                                                                      "Eva",
+                                                                      "9号"])
         var selected: [String] = []
         controller.contactSelectionHandler = { name in
             selected.append(name)

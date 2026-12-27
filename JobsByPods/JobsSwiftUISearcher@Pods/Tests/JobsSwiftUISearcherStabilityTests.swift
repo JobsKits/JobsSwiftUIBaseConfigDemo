@@ -29,7 +29,8 @@ final class JobsSwiftUISearcherStabilityTests: XCTestCase {
         XCTAssertEqual(query.text, "jobS")
         XCTAssertTrue(query.matches("jobs"))
         XCTAssertFalse(query.matches("job"))
-        XCTAssertEqual(matches.map { String(title[$0.range].characters) }, ["Jobs", "JOBS"])
+        XCTAssertEqual(matches.map { String(title[$0.range].characters) }, ["Jobs",
+                                                                            "JOBS"])
         XCTAssertTrue(matches.allSatisfy { $0.swiftUI.foregroundColor == .black })
     }
 }

@@ -22,9 +22,12 @@ final class JobsSwiftUIMediaGridStabilityTests: XCTestCase {
         let oneRow = CGFloat(96)
         XCTAssertEqual(nativeGrid.height(for: 300), 2 * oneRow + 6)
         nativeGrid.bySwappingItem(at: 0, with: 2)
-        XCTAssertEqual(edited.map(\.id), [items[2].id, items[1].id, items[0].id])
+        XCTAssertEqual(edited.map(\.id), [items[2].id,
+                                          items[1].id,
+                                          items[0].id])
         nativeGrid.byRemovingItem(at: 1)
-        XCTAssertEqual(edited.map(\.id), [items[2].id, items[0].id])
+        XCTAssertEqual(edited.map(\.id), [items[2].id,
+                                          items[0].id])
         XCTAssertEqual(nativeGrid.height(for: 300), oneRow)
     }
 

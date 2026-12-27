@@ -33,6 +33,7 @@ struct JobsSwiftUIHomeWidget: Widget {
         }
         .configurationDisplayName(Text("功能实验室", tableName: "Widget"))
         .description(Text("轻点打开 SwiftUI 功能实验室。", tableName: "Widget"))
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall,
+                            .systemMedium])
     }
 }

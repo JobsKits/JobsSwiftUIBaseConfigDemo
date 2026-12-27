@@ -74,11 +74,16 @@ final class AppPreferences: ObservableObject {
         }
     }
 
-    static let languages: [(code: String, name: String)] = [
-        ("zh-Hans", "简体中文"), ("zh-Hant", "繁體中文"), ("bo", "བོད་ཡིག"),
-        ("en", "English"), ("ja", "日本語"), ("fr", "Français"),
-        ("es", "Español"), ("de", "Deutsch"), ("ru", "Русский"), ("ko", "한국어")
-    ]
+    static let languages: [(code: String, name: String)] = [("zh-Hans", "简体中文"),
+                                                            ("zh-Hant", "繁體中文"),
+                                                            ("bo", "བོད་ཡིག"),
+                                                            ("en", "English"),
+                                                            ("ja", "日本語"),
+                                                            ("fr", "Français"),
+                                                            ("es", "Español"),
+                                                            ("de", "Deutsch"),
+                                                            ("ru", "Русский"),
+                                                            ("ko", "한국어")]
 
     static func normalized(_ code: String) -> String {
         if code.hasPrefix("zh") {

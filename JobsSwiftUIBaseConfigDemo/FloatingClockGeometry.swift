@@ -45,12 +45,10 @@ enum FloatingClockGeometry {
 
     static func nearestEdge(_ point: CGPoint, size: CGSize, area: CGSize) -> Edge {
         let point = clamp(point, size: size, area: area)
-        let distances: [(Edge, CGFloat)] = [
-            (.left, point.x - 8),
-            (.right, area.width - point.x - size.width - 8),
-            (.top, point.y - 8),
-            (.bottom, area.height - point.y - size.height - 8)
-        ]
+        let distances: [(Edge, CGFloat)] = [(.left, point.x - 8),
+                                            (.right, area.width - point.x - size.width - 8),
+                                            (.top, point.y - 8),
+                                            (.bottom, area.height - point.y - size.height - 8)]
         return distances.min(by: { $0.1 < $1.1 })?.0 ?? .left
     }
 }

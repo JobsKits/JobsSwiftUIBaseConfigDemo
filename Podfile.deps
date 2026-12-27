@@ -16,13 +16,18 @@ def jobsSwiftUIBaseConfigDemoPods
   pod 'JobsSwiftUISearcher',      :path => 'JobsByPods/JobsSwiftUISearcher@Pods',        :testspecs => ['Stability']
   pod 'JobsSwiftUIAppDoor',       :path => 'JobsByPods/JobsSwiftUIAppDoor@Pods',         :testspecs => ['Stability']
   pod 'JobsPhotoSourceSheet',     :path => 'JobsByPods/JobsPhotoSourceSheet@Pods',       :testspecs => ['Stability']
-  pod 'JobsMediaGrid',            :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsMediaGrid@Pods',         :testspecs => ['Stability']
-  pod 'JobsSwiftDSL',             :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftDSL@Pods'
-  pod 'JobsSwiftBlock',           :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBlock@Pods'
-  pod 'JobsGetWindow',            :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsGetWindow@Pods'
-  pod 'JobsSwiftBaseDefines',     :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsSwiftBaseDefines@Pods'
-  pod 'JobsTextTools',            :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/JobsTextTools@Pods'
-  pod 'JobsSwiftUIMediaGrid',      :path => 'JobsByPods/JobsSwiftUIMediaGrid@Pods',       :testspecs => ['Stability']
+
+  # 保留清单中的完整路径供官网解析。只有旧版 Swift 基座仍使用 JobsByPods。
+  swift_demo = File.expand_path('../JobsBaseConfig@JobsSwiftBaseConfigDemo', __dir__)
+  swift_modules = %w[JobsModules JobsByPods].find { |dir| File.directory?(File.join(swift_demo, dir)) } || 'JobsModules'
+  pod 'JobsMediaGrid',            :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsMediaGrid@Pods'.sub('JobsModules', swift_modules), :testspecs => ['Stability']
+  pod 'JobsSwiftDSL',             :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftDSL@Pods'.sub('JobsModules', swift_modules)
+  pod 'JobsSwiftBlock',           :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBlock@Pods'.sub('JobsModules', swift_modules)
+  pod 'JobsGetWindow',            :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsGetWindow@Pods'.sub('JobsModules', swift_modules)
+  pod 'JobsSwiftBaseDefines',     :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBaseDefines@Pods'.sub('JobsModules', swift_modules)
+  pod 'JobsTextTools',            :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsTextTools@Pods'.sub('JobsModules', swift_modules)
+
+  pod 'JobsSwiftUIMediaGrid',     :path => 'JobsByPods/JobsSwiftUIMediaGrid@Pods',       :testspecs => ['Stability']
   pod 'JobsSwiftUIAvatarHistory', :path => 'JobsByPods/JobsSwiftUIAvatarHistory@Pods',   :testspecs => ['Stability']
   pod 'JobsSwiftUIVoicePlayback', :path => 'JobsByPods/JobsSwiftUIVoicePlayback@Pods',   :testspecs => ['Stability']
   pod 'JobsAvatarInitials',       :path => 'JobsByPods/JobsAvatarInitials@Pods',         :testspecs => ['Stability']

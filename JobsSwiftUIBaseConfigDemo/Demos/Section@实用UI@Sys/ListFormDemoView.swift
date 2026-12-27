@@ -15,13 +15,11 @@ struct ListFormDemoView: View {
     @State private var notificationsEnabled = true
     @State private var accountType = "个人"
     
-    private let items = [
-        AppText.text("列表行"),
-        AppText.text("分组标题"),
-        AppText.text("系统图标"),
-        AppText.text("只读信息"),
-        AppText.text("表单输入")
-    ]
+    private let items = [AppText.text("列表行"),
+                         AppText.text("分组标题"),
+                         AppText.text("系统图标"),
+                         AppText.text("只读信息"),
+                         AppText.text("表单输入")]
     
     var body: some View {
         /// Form 会根据平台自动采用表单样式，并为 Toggle、Picker 等控件提供合适布局。

@@ -17,7 +17,8 @@ public enum JobsListCellContextMenu {
         let pinAction = UIAction(title: pinTitle, image: UIImage(systemName: isPinned ? "pin.slash" : "pin")) { _ in
             togglePin()
         }
-        return UIMenu(children: [deleteAction, pinAction])
+        return UIMenu(children: [deleteAction,
+                                 pinAction])
     }
 
     public static func suppressLongPress(in view: UIView) -> UILongPressGestureRecognizer {

@@ -348,7 +348,9 @@ struct DemoListView: View {
 
     private func functionMenuOverlay(button: CGRect, availableSize: CGSize) -> some View {
         let font = UIFont.systemFont(ofSize: functionMenuFontSize)
-        let titles = [AppText.text("搜索 Demo"), functionMenuFoldTitle, AppText.text("设置")]
+        let titles = [AppText.text("搜索 Demo"),
+                      functionMenuFoldTitle,
+                      AppText.text("设置")]
         let titleWidth = titles.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
         let width = min(max(112, ceil(titleWidth) + 76), max(0, availableSize.width - 16))
         let x = min(max(8, button.maxX - width), max(8, availableSize.width - width - 8))

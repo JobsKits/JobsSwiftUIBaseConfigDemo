@@ -49,7 +49,9 @@ final class JobsPhotoSourceSheetStabilityTests: XCTestCase {
 
             let bounds = sheet.view.bounds
             sheet.view.layoutIfNeeded()
-            let frames = [camera, album, cancel].map { $0.convert($0.bounds, to: sheet.view) }
+            let frames = [camera,
+                          album,
+                          cancel].map { $0.convert($0.bounds, to: sheet.view) }
             for frame in frames {
                 XCTAssertEqual(frame.minX, bounds.minX, accuracy: 0.5)
                 XCTAssertEqual(frame.width, bounds.width, accuracy: 0.5)
@@ -58,7 +60,9 @@ final class JobsPhotoSourceSheetStabilityTests: XCTestCase {
             XCTAssertLessThan(frames[0].maxY, frames[1].minY)
             XCTAssertEqual(frames[2].minY - frames[1].maxY, 8, accuracy: 0.5)
             XCTAssertEqual(frames[2].maxY, sheet.view.safeAreaLayoutGuide.layoutFrame.maxY, accuracy: 0.5)
-            for option in [album, camera, cancel] {
+            for option in [album,
+                           camera,
+                           cancel] {
                 var primaryActions = 0
                 option.enumerateEventHandlers { action, _, events, _ in
                     if action != nil, events.contains(.primaryActionTriggered) {

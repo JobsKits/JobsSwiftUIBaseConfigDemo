@@ -7,7 +7,7 @@
 > 当前总行数：85（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**本地数据库**　[Swift 官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsMobileDB/) · [SwiftUI 官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsMobileDB/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**本地数据库**　[Swift 官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/JobsMobileDB/) · [SwiftUI 官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsMobileDB/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 在本地文件中离线写入并重开核对数据。
 

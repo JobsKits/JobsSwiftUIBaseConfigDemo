@@ -17,11 +17,11 @@ final class JobsSwiftUIDebugPanelStabilityTests: XCTestCase {
         let source = JobsSwiftUIDebugEnvironment()
             .byIdentifier(" local ")
             .byBaseURL(" https://example.test ")
-        panel.byEnvironments([
-            JobsSwiftUIDebugEnvironment().byIdentifier("invalid").byBaseURL("file:///tmp"),
-            source,
-            JobsSwiftUIDebugEnvironment().byIdentifier("local").byBaseURL("https://other.test")
-        ])
+        panel.byEnvironments([JobsSwiftUIDebugEnvironment().byIdentifier("invalid")
+            .byBaseURL("file:///tmp"),
+                              source,
+                              JobsSwiftUIDebugEnvironment().byIdentifier("local")
+                                  .byBaseURL("https://other.test")])
         source.byTitle("Changed").byBaseURL("https://changed.test")
 
         XCTAssertEqual(panel.environments.map(\.identifier), ["local"])
@@ -38,11 +38,9 @@ final class JobsSwiftUIDebugPanelStabilityTests: XCTestCase {
         let source = JobsSwiftUIDebugAction().byTitle(" Run ").byAction {
             calls += 1
         }
-        panel.byActions([
-            JobsSwiftUIDebugAction().byAction {},
-            JobsSwiftUIDebugAction().byTitle("Missing action"),
-            source
-        ])
+        panel.byActions([JobsSwiftUIDebugAction().byAction {},
+                         JobsSwiftUIDebugAction().byTitle("Missing action"),
+                         source])
         source.byTitle("Changed").byAction {
             calls += 10
         }
