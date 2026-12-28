@@ -139,6 +139,7 @@ tmp/
 ############################################################
 
 # Graphify generated output files; can be regenerated locally.
+.graphify-out/
 graphify-out/
 
 # ScriptsByAI — 本机项目级 Codex Skills

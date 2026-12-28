@@ -40,10 +40,10 @@ function prepare(parent,output){
 export function exportSites(host,output){
   host=resolve(host)
   output=resolve(output)
-  const matches=['JobsByPods','JobsByPubs'].filter(d=>existsSync(join(host,d,'官网','工程.json')))
+  const matches=['JobsByPods','JobsByPubs'].filter(d=>existsSync(join(host,d,'.官网','工程.json')))
   check(matches.length===1,'无法唯一定位工程.json '+host)
   const collection=matches[0]
-  const root=join(host,collection,'官网')
+  const root=join(host,collection,'.官网')
   const profile=JSON.parse(read(host,join(root,'工程.json')))
   const {platform}=profile
   const branch=platform==='OC'?profile.branch:'main'
@@ -99,14 +99,14 @@ export function exportSites(host,output){
       const source=relative(host,resolve(file,'../..'))
       const current=source.replace('/JobsByPods/','/JobsModules/')
       check(current.startsWith('../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/')&&
-        file===resolve(host,source,'官网/index.html')&&shared.get(name)===current,'共享清单不匹配 '+href)
+        file===resolve(host,source,'.官网/index.html')&&shared.get(name)===current,'共享清单不匹配 '+href)
       register(file,'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/'+name+'/')
     }else if(kind==='manual'){
       check(Object.hasOwn(profile.manual||{},name)&&file===join(root,'接入',name+'.html'),'手工接入页不匹配 '+href)
       page(file,'接入/'+name+'.html',name)
     }else{
       const dir=resolve(file,'../..')
-      check(dirname(dir)===dirname(root)&&file===join(dir,'官网/index.html'),'组件入口路径不符 '+href)
+      check(dirname(dir)===dirname(root)&&file===join(dir,'.官网/index.html'),'组件入口路径不符 '+href)
       const spec=join(dir,profile.pub?'pubspec.yaml':name+'.podspec')
       // 允许单独发布已登记的文档。源码入库后自动使用真实清单和代码链接。
       if(!existsSync(spec)&&profile.docsOnly?.includes(name)){

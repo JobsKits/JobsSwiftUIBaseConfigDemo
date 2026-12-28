@@ -27,14 +27,14 @@ jobs:
       - name: Verify project dependency data
         run: |
           ruby Scripts/ScriptsByPods/generate_graph.rb/generate_graph.rb --root . --check
-          node 官网/Tools/site.mjs --check
+          node .官网/Tools/site.mjs --check
       - name: Export component sites and check links
         shell: bash
         run: |
           node --check .github/ComponentPages/Export.mjs
           node .github/ComponentPages/Build.mjs "$RUNNER_TEMP/site"
       - name: Merge the project site with its component directory
-        run: node 官网/Tools/site.mjs --export "$RUNNER_TEMP/site"
+        run: node .官网/Tools/site.mjs --export "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site

@@ -1,6 +1,8 @@
 {
   "version": 1,
   "files": [
+    "Scripts/fastlane/README.md",
+    "Scripts/fastlane/【MacOS】🚀Fastlane.command/README.md",
     "Scripts/README.md",
     "Scripts/ScriptsByDevTools/README.md",
     "Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md",
@@ -68,7 +70,7 @@
     "JobsByPods/JobsSwiftUISideDrawer@Pods/AGENTS.md",
     "JobsByPods/JobsSwiftUISideDrawer@Pods/README.md",
     "JobsByPods/JobsAdvancedMessageList@Pods/AGENTS.md",
-    "官网/README.md",
+    ".官网/README.md",
     "AGENTS.md",
     "Scripts/ScriptsByPods/generate_graph.rb/README.md"
   ],

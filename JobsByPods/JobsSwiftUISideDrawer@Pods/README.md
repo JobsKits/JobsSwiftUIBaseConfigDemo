@@ -22,7 +22,7 @@
 > 当前总行数：65（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**四向侧边抽屉**　[组件官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsSwiftUISideDrawer/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**四向侧边抽屉**　[组件官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsSwiftUISideDrawer/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 通过一个布尔绑定控制抽屉，支持从四个方向拖出菜单，并选择主页跟随移动或保持原位。
 
@@ -80,7 +80,7 @@ flowchart LR
 
 **数据库与版本**　开关由宿主的 Binding 提供，拖动进度只保存在视图状态中。组件不建库，若需记住布局偏好可由宿主单独保存。
 
-**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |

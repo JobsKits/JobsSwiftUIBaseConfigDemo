@@ -166,7 +166,7 @@ DEPENDENCIES:
   - Realm
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
+  trunk:
     - Alamofire
     - BMPlayer
     - FMDB
