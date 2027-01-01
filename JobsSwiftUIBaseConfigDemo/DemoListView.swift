@@ -83,6 +83,14 @@ struct DemoListView: View {
         return AppPalette.foldCard
     }
 
+    /// iPad 的系统导航栏会为窗口控件留出位置，避免缩窄时遮住菜单按钮。
+    private var usesWindowToolbar: Bool {
+        if #available(iOS 26.0, *) {
+            return UIDevice.current.userInterfaceIdiom == .pad
+        }
+        return false
+    }
+
     var body: some View {
         ScrollViewReader { proxy in
             demoList
@@ -93,7 +101,9 @@ struct DemoListView: View {
                 }
         }
         .safeAreaInset(edge: .top, spacing: 0) {
-            homeHeader
+            if !usesWindowToolbar {
+                homeHeader
+            }
         }
         .overlay {
             if showsFunctionMenu, !functionMenuButtonFrame.isEmpty {
@@ -105,7 +115,22 @@ struct DemoListView: View {
             }
         }
         .navigationTitle(AppText.text("功能实验室"))
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(usesWindowToolbar ? .visible : .hidden,
+                 for: .navigationBar)
+        .toolbar {
+            if usesWindowToolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    drawerButton
+                }
+                ToolbarItem(placement: .principal) {
+                    homeTitle
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    functionButton
+                }
+            }
+        }
         .onDisappear {
             showsFunctionMenu = false
         }
@@ -286,50 +311,60 @@ struct DemoListView: View {
         }
     }
 
+    private var homeTitle: some View {
+        VStack(spacing: 3) {
+            HStack(spacing: 6) {
+                Image("AppHeaderIcon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: homeIconSize, height: homeIconSize)
+                    .clipShape(RoundedRectangle(cornerRadius: homeIconSize * 0.23))
+                    .accessibilityHidden(true)
+                Text(AppText.text("功能实验室"))
+                    .font(.headline)
+            }
+            Text("JobsSwiftUIBaseConfigDemo")
+                .font(.caption2)
+                .foregroundStyle(Color.primary.opacity(0.72))
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+        }
+        .multilineTextAlignment(.center)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private var drawerButton: some View {
+        Button(action: openMenu) {
+            homeActionLabel(title: AppText.text("侧滑菜单"), icon: "list.bullet")
+        }
+        .accessibilityIdentifier("jobs.demo.drawer.open")
+    }
+
+    private var functionButton: some View {
+        Button {
+            showsFunctionMenu.toggle()
+        } label: {
+            homeActionLabel(title: AppText.text("功能菜单"), icon: "ellipsis.circle")
+        }
+        .accessibilityIdentifier("jobs.demo.function.open")
+        .accessibilityAddTraits(showsFunctionMenu ? .isSelected : [])
+        .onGeometryChange(for: CGRect.self) { proxy in
+            proxy.frame(in: .global)
+        } action: { frame in
+            functionMenuButtonFrame = frame
+        }
+    }
+
     private var homeHeader: some View {
         ZStack(alignment: .top) {
-            VStack(spacing: 3) {
-                HStack(spacing: 6) {
-                    Image("AppHeaderIcon")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: homeIconSize, height: homeIconSize)
-                        .clipShape(RoundedRectangle(cornerRadius: homeIconSize * 0.23))
-                        .accessibilityHidden(true)
-                    Text(AppText.text("功能实验室"))
-                        .font(.headline)
-                }
-                Text("JobsSwiftUIBaseConfigDemo")
-                    .font(.caption2)
-                    .foregroundStyle(Color.primary.opacity(0.72))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.65)
-            }
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 52)
-            .padding(.vertical, 6)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
-
+            homeTitle.padding(.horizontal, 52)
+                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity, minHeight: 44)
             HStack {
-                Button(action: openMenu) {
-                    homeActionLabel(title: AppText.text("侧滑菜单"), icon: "list.bullet")
-                }
-                .accessibilityIdentifier("jobs.demo.drawer.open")
+                drawerButton
                 Spacer(minLength: 0)
-                Button {
-                    showsFunctionMenu.toggle()
-                } label: {
-                    homeActionLabel(title: AppText.text("功能菜单"), icon: "ellipsis.circle")
-                }
-                .accessibilityIdentifier("jobs.demo.function.open")
-                .accessibilityAddTraits(showsFunctionMenu ? .isSelected : [])
-                .onGeometryChange(for: CGRect.self) { proxy in
-                    proxy.frame(in: .global)
-                } action: { frame in
-                    functionMenuButtonFrame = frame
-                }
+                functionButton
             }
             .buttonStyle(.plain)
         }

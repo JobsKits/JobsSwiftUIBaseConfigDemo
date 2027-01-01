@@ -11,6 +11,7 @@ function publish(platform, routes, translate) {
   assert.equal(routes.length, new Set(routes.map(item => item.id)).size, '路由存在重复标识')
   const keys = new Set('功能实验室 菜单 更多 搜索 取消 设置 全部展开 全部收缩 点击展开 已展开 数据库 组件速览 当前时间 世界时钟 最近使用 关于 侧滑菜单 悬浮时间 悬浮时间按钮 返回首页时收缩分组 主题切换 跟随系统 白天 黑夜 全部 清空历史 搜索历史 没有匹配的功能 置顶 取消置顶 开始 暂停 重置 确定 删除 保存 添加 用户信息 崩溃日志 返回 点我填充示例数据 修改 数量'.split(' '))
   for (const word of ['搜索功能名','输入关键词，查找 Demo。','清空搜索历史','清空','没有匹配的 Demo','请尝试其他关键词。','清除搜索']) keys.add(word)
+  for (const word of ['输入消息','发送到网页','发送给 Flutter','发送到 Unity','回传给 SwiftUI','等待操作','网页仅演示消息流程，不启动原生引擎。']) keys.add(word)
   for (const route of routes) {
     const {id, title, group, source, subtitle, section} = route
     assert.ok(id && title && group, JSON.stringify(route))

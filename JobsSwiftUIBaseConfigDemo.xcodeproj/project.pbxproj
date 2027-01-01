@@ -39,6 +39,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5CC30574FC87413DB5108473 /* JobsFlutter.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = JobsFlutter.xcconfig; path = my_flutter/JobsFlutter.xcconfig; sourceTree = "<group>"; };
 		103DC2224F0E9D7329961FB9 /* interaction_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = interaction_test.rb; sourceTree = "<group>"; };
 		141070F7733C5C069A857A7C /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		1925762410BC9B6EC0220117 /* Pods-JobsSwiftUIBaseConfigDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsSwiftUIBaseConfigDemo.release.xcconfig"; path = "Target Support Files/Pods-JobsSwiftUIBaseConfigDemo/Pods-JobsSwiftUIBaseConfigDemo.release.xcconfig"; sourceTree = "<group>"; };
@@ -244,6 +245,7 @@
 		A00000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				5CC30574FC87413DB5108473 /* JobsFlutter.xcconfig */,
 				EB01CCB94A30824F657B0CEB /* Scripts/ScriptsByPods */,
 				295AF2495EF63E5CAFF57593 /* JobsSwiftUIBaseConfigDemo */,
 				80023A98CCD749DA089BA462 /* JobsSwiftUIWidgetExtension */,
@@ -411,6 +413,7 @@
 				A00000000000000000000009 /* Resources */,
 				374068C26B3A8D8A521173CC /* [CP] Copy Pods Resources */,
 				EDD159D12CE693E2C37E118F /* Embed App Extensions */,
+				22D41777391043328CF219BD /* Embed Optional Runtimes */,
 				A2D000042026092500000004 /* Save Build IPA */,
 			);
 			buildRules = (
@@ -488,6 +491,19 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		22D41777391043328CF219BD /* Embed Optional Runtimes */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Embed Optional Runtimes";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n/usr/bin/ruby \"$SRCROOT/my_flutter/prepare.rb\" --embed\n/usr/bin/ruby \"$SRCROOT/Unity/embed.rb\"\n";
+			showEnvVarsInLog = 0;
+		};
 		161EC2D3640D2FD5CD40BAD6 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -627,6 +643,7 @@
 		};
 		D00000000000000000000004 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5CC30574FC87413DB5108473 /* JobsFlutter.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -681,6 +698,7 @@
 		};
 		D00000000000000000000005 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5CC30574FC87413DB5108473 /* JobsFlutter.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -739,6 +757,10 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(JOBS_FLUTTER_FRAMEWORKS)",
+				);
 				INFOPLIST_FILE = JobsSwiftUIBaseConfigDemo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JobsSwiftUIBaseConfigDemo;
 				INFOPLIST_KEY_LSRequiresIPhoneOS = YES;
@@ -778,6 +800,10 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(JOBS_FLUTTER_FRAMEWORKS)",
+				);
 				INFOPLIST_FILE = JobsSwiftUIBaseConfigDemo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JobsSwiftUIBaseConfigDemo;
 				INFOPLIST_KEY_LSRequiresIPhoneOS = YES;

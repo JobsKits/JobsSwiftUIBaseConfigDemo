@@ -39,7 +39,7 @@
 | [CocoaPods 网络适配](<./【MacOS】🌐CocoaPods网络适配.command/README.md>) | Podfile 顶部，选源前同步执行 | 实测已有链路 / 已启用代理，本次安装进程及后续源码下载继承相同配置；已核验 AMPopTip 网络失败有官方固定归档回退 |
 | [CocoaPods 源自动选择](<./【MacOS】🌐CocoaPods源自动选择.command/README.md>) | Podfile 的 `source` 声明前同步执行 | 测试官方 CDN 与 Git Specs，选择当前可用公共源，保留私有源与锁定版本 |
 | `./JobsSwiftUICodeGraphHook/` | `Podfile.deps` | 本地脚本锚点 Pod，让 CocoaPods 完整走 install 生命周期 |
-| [恢复 Xcode PIF 构建会话](<./【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) | `pod install` 的 `post_integrate`，前台同步执行 | 工作区集成后自动解锁并验证，失败时安装返回非零 |
+| [恢复 Xcode PIF 构建会话](<./【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) | `pod install` 的 `post_integrate`，前台同步执行 | 工作区集成后自动解锁并验证，失败时安装返回非零。[Bazel 准备步骤](../../Bazel/workspace.rb)设置 `JOBS_BAZEL_PREPARE=1` 跳过恢复，同时跳过网络探测和可选工具安装。 |
 | `./【MacOS】codegraph_init.command/【MacOS】codegraph_init.command` | `Podfile` 的 `post_integrate`，按可选模式前台执行 | 完整体检工具链、按需安装，初始化 / 同步 `.codegraph/codegraph.db`，并导出 Markdown |
 | `./【MacOS】codegraph_export_md.command/【MacOS】codegraph_export_md.command` | `【MacOS】codegraph_init.command` 调用 | 从 `.codegraph/codegraph.db` 导出 `.codegraph/codegraph.md/` |
 

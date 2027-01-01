@@ -6,3 +6,6 @@ build
 node_modules
 ios/Pods
 macos/Pods
+
+.jobs-bazel-cache
+JobsSwiftUIBazel.xcodeproj

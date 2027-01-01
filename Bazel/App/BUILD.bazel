@@ -1,0 +1,40 @@
+load("//Bazel:native.bzl", "PODS_ONLY")
+load("//JobsModules:modules.bzl", "MODULES")
+load("@rules_apple//apple:ios.bzl", "ios_application")
+load("@rules_swift//swift:swift.bzl", "swift_library")
+load("@rules_xcodeproj//xcodeproj:xcodeproj.bzl", "xcodeproj")
+
+swift_library(
+    name = "AvatarDemo",
+    srcs = ["AvatarDemo.swift"],
+    copts = ["-parse-as-library", "-swift-version", "5"],
+    deps = ["//JobsModules:native_JobsAvatarInitials"],
+)
+
+ios_application(
+    name = "JobsSwiftUIBazel",
+    bundle_id = "com.jobskits.JobsSwiftUIBazel",
+    families = ["iphone", "ipad"],
+    infoplists = ["Info.plist"],
+    minimum_os_version = "17.0",
+    # Link the entire migrated set in one Apple configuration, including component resources.
+    deps = [":AvatarDemo"] + ["//JobsModules:native_" + name for name in MODULES if name not in PODS_ONLY],
+    visibility = ["//visibility:public"],
+)
+
+# Switch indexing scope without changing what the simulator binary depends on.
+[
+    xcodeproj(
+        name = name,
+        bazel_path = "./bazelw",
+        focused_targets = focus,
+        install_directory = "",
+        project_name = "JobsSwiftUIBazel",
+        tags = ["manual"],
+        top_level_targets = [":JobsSwiftUIBazel"],
+    )
+    for name, focus in [
+        ("xcodeproj", [":JobsSwiftUIBazel", ":AvatarDemo", "//JobsModules:native_JobsAvatarInitials"]),
+        ("xcodeproj_all", []),
+    ]
+]

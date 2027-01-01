@@ -7,7 +7,7 @@
 
 import SwiftUI
 #if DEBUG
-import JobsSwiftUIDebugPanel  // SwiftUI 调试面板
+import JobsSwiftUIDebugPanel
 #endif
 
 /// Demo 的单一数据源：一个枚举值同时提供标题、说明、图标和目标页面。
@@ -38,6 +38,9 @@ enum DemoFeature: String, CaseIterable, Identifiable {
     case disclosureOutline
     case asyncLinkShare
     case externalURL
+    case flutterBridge
+    case unityBridge
+    case webBridge
     case webSocket
     case pdfPreview
     case traitChange
@@ -108,6 +111,9 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         /// 异步图片、链接与分享 Demo 的列表标题。
         case .asyncLinkShare: "AsyncImage / Link / ShareLink"
         case .externalURL: AppText.text("打开外部 URL")
+        case .flutterBridge: AppText.text("Flutter 双向通信")
+        case .unityBridge: "Unity as a Library"
+        case .webBridge: "SwiftUI ↔ JavaScript"
         /// 局域网 WebSocket 文本通信。
         case .webSocket: AppText.text("WebSocket 双向通信")
         case .pdfPreview: AppText.text("PDF 预览")
@@ -176,6 +182,9 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         /// 概括异步与系统服务页面的能力。
         case .asyncLinkShare: AppText.text("远程图片、外链打开和系统分享")
         case .externalURL: AppText.text("通过系统打开官网或自定义网页地址")
+        case .flutterBridge: AppText.text("向 Flutter 发送文本并接收回传")
+        case .unityBridge: AppText.text("检查运行环境，启动 Unity 并与场景通信")
+        case .webBridge: AppText.text("向本地网页发送消息，点网页按钮回传结果")
         /// 使用同一个连接在设备和终端之间收发消息。
         case .webSocket: AppText.text("在同一局域网内与终端互发文本消息")
         case .pdfPreview: AppText.text("加载本地文档并滚动阅读")
@@ -242,6 +251,9 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         /// 异步与链接页面使用网络图标。
         case .asyncLinkShare: "network"
         case .externalURL: "safari"
+        case .flutterBridge: "arrow.left.arrow.right.square"
+        case .unityBridge: "cube"
+        case .webBridge: "globe"
         /// 双向箭头表示在同一连接上收发。
         case .webSocket: "arrow.left.arrow.right.circle"
         case .pdfPreview: "doc.richtext"
@@ -340,6 +352,9 @@ enum DemoFeature: String, CaseIterable, Identifiable {
         /// 构建异步图片、链接与分享 Demo。
         case .asyncLinkShare: AsyncLinkShareDemoView()
         case .externalURL: ExternalURLDemoView()
+        case .flutterBridge: JobsFlutterDemoView()
+        case .unityBridge: JobsUnityDemoView()
+        case .webBridge: WebBridgeDemoView()
         /// 构建局域网 WebSocket 联调入口。
         case .webSocket: WebSocketDemoView()
         case .pdfPreview: PDFPreviewDemoView()

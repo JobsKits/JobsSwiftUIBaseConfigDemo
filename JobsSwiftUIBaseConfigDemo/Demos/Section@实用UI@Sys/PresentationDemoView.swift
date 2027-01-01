@@ -28,9 +28,10 @@ struct PresentationDemoView: View {
                 }
                 .accessibilityIdentifier("jobs.presentation.open.popover")
                 .popover(isPresented: $showPopover) {
-                    PresentationContentView(title: "Popover", symbol: "bubble.left.and.bubble.right")
-                        .frame(width: 320)
-                        .fixedSize(horizontal: false, vertical: true)
+                    PresentationContentView(title: "Popover",
+                                            symbol: "bubble.left.and.bubble.right")
+                        .frame(idealWidth: 320,
+                               maxWidth: 320)
                 }
                 Button(AppText.text("显示 FullScreenCover")) {
                     showFullScreenCover = true
@@ -60,6 +61,16 @@ private struct PresentationContentView: View {
     let symbol: String
     
     var body: some View {
+        ViewThatFits(in: .vertical) {
+            content.fixedSize(horizontal: false,
+                              vertical: true)
+            ScrollView {
+                content.frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: 16) {
             Image(systemName: symbol)
                 .font(.system(size: 56))

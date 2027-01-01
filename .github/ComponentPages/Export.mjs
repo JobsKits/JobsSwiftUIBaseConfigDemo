@@ -40,7 +40,7 @@ function prepare(parent,output){
 export function exportSites(host,output){
   host=resolve(host)
   output=resolve(output)
-  const matches=['JobsByPods','JobsByPubs'].filter(d=>existsSync(join(host,d,'.官网','工程.json')))
+  const matches=['JobsModules','JobsByPubs'].filter(d=>existsSync(join(host,d,'.官网','工程.json')))
   check(matches.length===1,'无法唯一定位工程.json '+host)
   const collection=matches[0]
   const root=join(host,collection,'.官网')

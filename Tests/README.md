@@ -19,7 +19,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+从工程根目录执行 `./bazelw run //:tests`，在临时目录编译并运行下面三组测试。
 
 ## 一、<span id="recent-history">最近使用存储</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

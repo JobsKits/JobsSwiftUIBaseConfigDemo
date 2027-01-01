@@ -19,25 +19,27 @@
   - [4.3、自定义双色圆形 Gauge](#jobs-toc-heading-8)
   - [4.4、Timer 定时器](#jobs-toc-heading-9)
   - [4.5、四向 Push 预览](#jobs-toc-heading-10)
-  - [4.6、Debug 环境与动作](#jobs-toc-heading-11)
+  - [4.6、Debug 环境与动作](#swiftui-debug-panel)
   - [4.7、全局语言、外观与本地图片](#jobs-toc-heading-12)
   - [4.8、首页交互与世界时钟](#swiftui-home)
   - [4.9、媒体、存储与联调示例](#swiftui-examples)
-- [五、项目配置支持](#jobs-toc-heading-15)
-  - [5.1、当前定位](#jobs-toc-heading-16)
-  - [5.2、安装与构建自动挂载脚本](#jobs-toc-heading-17)
+  - [4.10、控件封装与跨端通信](#swiftui-bridges)
+    - [4.10.1、本地网页双向通信](#web-bridge)
+- [五、项目配置支持](#jobs-toc-heading-17)
+  - [5.1、当前定位](#jobs-toc-heading-18)
+  - [5.2、安装与构建自动挂载脚本](#jobs-toc-heading-19)
     - [5.2.1、真机 Run 构建后的 IPA 留存](#build-ipa-retention)
-    - [5.2.2、Xcode 手动运行 Pod Install](#jobs-toc-heading-19)
-  - [5.3、脚本日志](#jobs-toc-heading-20)
+    - [5.2.2、Xcode 手动运行 Pod Install](#jobs-toc-heading-21)
+  - [5.3、脚本日志](#jobs-toc-heading-22)
   - [5.4、文档目录的源仓维护与首次克隆验收](#markdown-toc-workflow)
 - [六、运行方式](#swiftui-run)
-  - [6.1、使用 Xcode 运行](#jobs-toc-heading-23)
-  - [6.2、使用命令行编译](#jobs-toc-heading-24)
-  - [6.3、生成 CodeGraph](#jobs-toc-heading-25)
-  - [6.4、自动输出构建产物](#jobs-toc-heading-26)
-- [七、扩展 Demo](#jobs-toc-heading-27)
-- [八、注意事项](#jobs-toc-heading-28)
-- [九、排查方式](#jobs-toc-heading-29)
+  - [6.1、使用 Xcode 运行](#jobs-toc-heading-25)
+  - [6.2、使用命令行编译](#jobs-toc-heading-26)
+  - [6.3、生成 CodeGraph](#jobs-toc-heading-27)
+  - [6.4、自动输出构建产物](#jobs-toc-heading-28)
+- [七、扩展 Demo](#jobs-toc-heading-29)
+- [八、注意事项](#jobs-toc-heading-30)
+- [九、排查方式](#jobs-toc-heading-31)
 - [十、项目统计与接手指南](#project-statistics)
   - [10.1、SDK、工具链与锁文件](#statistics-toolchain)
   - [10.2、页面、子页面与路由](#statistics-pages)
@@ -57,29 +59,44 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：453（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：485（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [**Fastlane**](https://fastlane.tools/)　双击[本地任务菜单](./Scripts/fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fastlane.command)检查环境、读取版本、测试、编译模拟器 App 或导出开发 IPA。[使用说明与签名条件](./Scripts/fastlane/README.md)
+
+<span id="bazel"></span>**[Bazel 构建](./Scripts/【MacOS】🚀Bazel一键构建.command/README.md)**　在 Apple Silicon Mac 上安装完整 Xcode。双击 [build-ios.command](./build-ios.command) 前，按[运行方式](#swiftui-run)放好同级 Swift UIKit 工程及 Rust、CocoaPods。默认准备 OCR 和锁定依赖，编译完整的模拟器 App，核对 [15 个本地组件](./JobsModules/modules.bzl)。常规调试仍打开原工作区。两种宿主构建都保留 `build/`，跳过 IPA 快照。
+
+| 任务 | 从工程根目录执行 |
+| --- | --- |
+| 依赖已安装，编译宿主 | `./build-ios.command --quick` |
+| 生成原生示例安装包，含 11 个纯 Swift 组件及两个资源包 | `./build-ios.command --native` |
+| 在独立的 JobsSwiftUIBazel.xcodeproj 调试头像示例 | `./build-ios.command --xcode`，展示所有原生组件用 `--xcode-all` |
+| 按锁文件安装 Pods，跳过 PIF、联网探测、索引和 Skills 安装 | `./bazelw run //:prepare` |
+| 复核依赖图、注册表、锁文件和安装目标 | `./bazelw run //:verify` |
+| 运行最近使用、世界时钟、Core Data 三组[隔离测试](./Tests/README.md) | `./bazelw run //:tests` |
+| 在真实工作区编译单库及其依赖，或批量编译 | `./bazelw build //JobsModules:JobsAdvancedMessageList` 或 `./bazelw build //JobsModules:all_modules` |
+
+独立示例的[构建定义](./Bazel/App/BUILD.bazel)面向 iOS 17 及以上的 iPhone 和 iPad 模拟器。JobsContactIndex、JobsMobileDB、JobsRustOCR、JobsSwiftUIMediaGrid 涉及混编、二进制或同级共享依赖，使用完整工作区构建。新增组件或修改依赖后，先按[官网说明](./.官网/README.md#sync)刷新依赖图，再运行 `ruby Bazel/registry.rb` 更新注册表。
 
 **iOS 离线文字识别**　[OCR 构建规则](./BUILD.bazel)仅使用本仓的 SDK。在装有 Xcode 和 rustup 的 Mac 上，从仓库根执行 `./bazelw build //:ocr_ios` 可生成真机与模拟器库。需要替换本地 iOS SDK 时执行 `./bazelw run //:install_ocr`，旧产物备份到 SDK 下的 `.build-rust-ocr`。原宿主构建入口保持不变。
 
 [项目官网](./.官网/index.html) · [交互体验](./.官网/index.html#lab) · [依赖数据](./.官网/Dependencies/graph.json) · [更新及校验](./.官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/)
 
-<span id="component-sites"></span>**[SwiftUI/JobsByPods](./JobsByPods/.官网/index.html)** · [在线组件目录](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/)　15 个本地组件和 6 个共享组件。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。共享站点依赖同级 Swift UIKit 工程。[目录与维护说明](./JobsByPods/README.md)
+<span id="component-sites"></span>**[SwiftUI/JobsModules](./JobsModules/.官网/index.html)** · [在线组件目录](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsModules/)　15 个本地组件和 6 个共享组件。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。共享站点依赖同级 Swift UIKit 工程。[目录与维护说明](./JobsModules/README.md)
 
 **JobsSwiftUIBaseConfigDemo** 是面向 [**iOS**](https://developer.apple.com/ios/) 开发者的 [**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 示例工程。你可以在「功能实验室」体验导航、媒体交互和本地存储，再从[功能清单](#swiftui-features)打开对应源码。
 
 ## 一、<span id="swiftui-project">工程信息</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- **运行环境**　使用 [**Xcode**](https://developer.apple.com/xcode/) 运行示例。最低系统为 iOS 17.0，支持真机（`iphoneos`）和模拟器（`iphonesimulator`）。
-- **工作区**　安装依赖后打开 [`JobsSwiftUIBaseConfigDemo.xcworkspace`](./JobsSwiftUIBaseConfigDemo.xcworkspace)，选择 `JobsSwiftUIBaseConfigDemo` Scheme。
-- **工程配置**　在 [`JobsSwiftUIBaseConfigDemo.xcodeproj`](./JobsSwiftUIBaseConfigDemo.xcodeproj) 中查看主应用的签名与构建设置。Bundle ID 为 `com.jobs.jobsswiftuibaseconfigdemo`。详见[工程框架配置方案](./SwiftUIDoc.md/SwiftUI工程项目框架配置方案@Jobs.md/SwiftUI工程项目框架配置方案@Jobs.md)。
+- **运行环境**　使用 [**Xcode**](https://developer.apple.com/xcode/) 运行示例。支持 iPhone 和 iPad，最低系统分别为 iOS 17.0 和 iPadOS 17.0。可选真机（`iphoneos`）或模拟器（`iphonesimulator`）。
+- **工作区**　安装依赖后打开 [`JobsSwiftUIBaseConfigDemo.xcworkspace`](./JobsSwiftUIBaseConfigDemo.xcworkspace)，选择 `JobsSwiftUIBaseConfigDemo` Scheme。在 iPad 上旋转屏幕或调整分屏宽度，进入「实用UI@Sys」中的「Sheet / Popover / FullScreenCover」检查浮层与关闭按钮。
+- **工程配置**　在 [`JobsSwiftUIBaseConfigDemo.xcodeproj`](./JobsSwiftUIBaseConfigDemo.xcodeproj) 中查看主应用的签名与构建设置。Bundle ID 为 `com.jobs.jobsswiftuibaseconfigdemo`。依赖与编译入口见 [Bazel 构建](#bazel)和[组件目录](./JobsModules/README.md)。
 - **应用入口**　[`JobsSwiftUIBaseConfigDemoApp.swift`](./JobsSwiftUIBaseConfigDemo/JobsSwiftUIBaseConfigDemoApp.swift) 创建窗口，[DemoHomeView](./JobsSwiftUIBaseConfigDemo/DemoHomeView.swift) 管理导航栈。
 - **功能实验室**　[DemoListView](./JobsSwiftUIBaseConfigDemo/DemoListView.swift) 展示分组列表，[DemoGalleryGrid](./JobsSwiftUIBaseConfigDemo/Demos/Section@组件速览/DemoGalleryGrid.swift) 提供网格速览。两种入口都通过 [DemoFeature](./JobsSwiftUIBaseConfigDemo/DemoFeature.swift) 打开[示例页面](./JobsSwiftUIBaseConfigDemo/Demos/)。
+- **跨端通信**　从「实用UI@Sys」打开 [Flutter 双向通信](./my_flutter/README.md)、[Unity as a Library](./Unity/README.md) 或 [SwiftUI ↔ JavaScript](#web-bridge)。不需要准备外部引擎时，直接从本地网页体验发送和回传。[控件封装与三种接入方式](#swiftui-bridges)
 - [**JobsRemoteKits**](<./.项目相关报告/App骨架功能盘点.md#jobs-remote-kits>)　首页「实用UI@Sys」或「组件速览」打开离线练习。开始共享后点画布验证拦截，申请控制并允许 30 秒，再次点击查看坐标。收回后仍可观看，停止共享清空画布。只操作练习画面。
 - **最近使用**　[DemoRecentHistory](./JobsSwiftUIBaseConfigDemo/DemoRecentHistory.swift) 按功能 ID 去重并保存最近打开的 30 项。[DemoRecentListView](./JobsSwiftUIBaseConfigDemo/DemoRecentListView.swift) 从侧滑菜单打开。
 - **依赖管理**　[**CocoaPods**](https://cocoapods.org/) 从 [Podfile](./Podfile) 加载 [Podfile.deps](./Podfile.deps)。除本仓组件和公共依赖外，还需要同级 <u>[**Swift**](https://www.swift.org/)</u> [UIKit 工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 的共享组件。版本与用途见[直接依赖清单](#statistics-dependencies)。
-- **本地组件**　[侧滑菜单](./JobsByPods/JobsSwiftUISideDrawer@Pods/)、[独立搜索](./JobsByPods/JobsSwiftUISearcher@Pods/)、[认证卡片](./JobsByPods/JobsSwiftUIAppDoor@Pods/)和[离线数据库](./JobsByPods/JobsMobileDB@Pods/README.md)可分别接入。[调试面板](./JobsByPods/JobsSwiftUIDebugPanel@Pods/README.md)仅在 Debug 构建中启用。
+- **本地组件**　[侧滑菜单](./JobsModules/JobsSwiftUISideDrawer@Pods/)、[独立搜索](./JobsModules/JobsSwiftUISearcher@Pods/)、[认证卡片](./JobsModules/JobsSwiftUIAppDoor@Pods/)和[离线数据库](./JobsModules/JobsMobileDB@Pods/README.md)可分别接入。[调试面板](./JobsModules/JobsSwiftUIDebugPanel@Pods/README.md)仅在 Debug 构建中启用。
 - **安装脚本**　[安装脚本](./Scripts/ScriptsByPods/)在下载前检查网络并选择依赖源。[JobsSwiftUICodeGraphHook](./Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook/) 负责接入安装流程，集成完成后可按提示用 [**CodeGraph**](https://github.com/colbymchenry/codegraph) 生成代码地图。
 - **父仓检出**　[JobsBaseConfig](https://github.com/JobsKits/JobsBaseConfig) 在 [`.gitmodules`](https://github.com/JobsKits/JobsBaseConfig/blob/main/.gitmodules) 中将 `main` 分支登记到 `JobsBaseConfig@JobsSwiftUIBaseConfigDemo`。子仓相对地址 `../JobsSwiftUIBaseConfigDemo.git` 按父仓远端解析。复现父仓版本时，子仓须包含父仓锁定的提交。
   - 通过 SSH 从 [GitHub 父仓](https://github.com/JobsKits/JobsBaseConfig) 检出时，子仓为 [`git@github.com:JobsKits/JobsSwiftUIBaseConfigDemo.git`](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo)。
@@ -103,7 +120,7 @@ flowchart TD
     D --> H["关于"]
     R --> I
     I --> J["destination → 对应页面"]
-    J --> K["JobsByPods 本地组件或 Persistence 存储层"]
+    J --> K["JobsModules 本地组件或 Persistence 存储层"]
 ```
 
 - `JobsSwiftUIBaseConfigDemoApp` 使用 `WindowGroup` 加载 `DemoHomeView`。
@@ -145,12 +162,16 @@ flowchart TD
 | `登录与注册` | 账号候选、模式切换和找回密码，验证码仅用于本地演示 | [JobsAppDoorDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/JobsAppDoorDemoView.swift) |
 | `长按 Cell 菜单` | 预览列表项、选用或复制名称 | [CellContextMenuDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/CellContextMenuDemoView.swift) |
 | `打开外部 URL` | 用系统浏览器打开官网或输入的网址 | [ExternalURLDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/ExternalURLDemoView.swift) |
+| [Flutter 双向通信](./my_flutter/README.md) | 弹出编辑页，按本次请求 ID 接收修改后的文本 | [JobsFlutterDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@Flutter/JobsFlutterDemoView/JobsFlutterDemoView.swift) |
+| [Unity as a Library](./Unity/README.md) | 检查框架和场景数据，真机全屏启动、收发消息和返回 | [JobsUnityDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@Unity/JobsUnityDemoView/JobsUnityDemoView.swift) |
+| [SwiftUI ↔ JavaScript](#web-bridge) | 向本地网页发送文本，点网页按钮回传并累计次数 | [WebBridgeDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebBridgeDemoView/WebBridgeDemoView.swift) |
 | `WebSocket 双向通信` | 局域网连接、双向收发文本和断开 | [WebSocketDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebSocketDemoView/WebSocketDemoView.swift) |
 | `PDF 预览` | 加载本地文档并滚动阅读 | [PDFPreviewDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/PDFPreviewDemoView.swift) |
 | `界面环境变化` | 观察明暗、布局和动态字号变化 | [TraitChangeDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/TraitChangeDemoView.swift) |
 | `约束动画` | 位置、尺寸与对齐方式切换 | [ConstraintAnimationsDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/ConstraintAnimationsDemoView.swift) |
 | `倒计时按钮` | 配置起止秒数和前后缀 | [CountdownButtonDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/CountdownButtonDemoView.swift) |
 | `Rust OCR 离线识别` | 从图片识别文字，需先构建本地 OCR 核心 | [RustOCRDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/RustOCRDemoView.swift) |
+| `JobsRemoteKits` | 离线练习共享、控制授权和撤回 | [JobsRemoteDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@JobsRemoteKits/JobsRemoteDemoView.swift) |
 | `应用间跳转` | 打开同一设备上已安装的其他 Demo App | [AppJumpDemoView.swift](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@应用间跳转/AppJumpDemoView/AppJumpDemoView.swift) |
 | `FMDB 本地数据库` | 使用 FMDB 执行参数化 SQLite 增删改查 | [FMDBDemoStore.swift](./JobsSwiftUIBaseConfigDemo/Persistence/FMDBDemoStore/FMDBDemoStore.swift) |
 | `Realm 本地数据库` | 使用 Realm 对象查询、写事务和本地文件 | [RealmDemoStore.swift](./JobsSwiftUIBaseConfigDemo/Persistence/RealmDemoStore/RealmDemoStore.swift) |
@@ -200,7 +221,7 @@ private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect
 
 `DirectionalPushDemoView` 使用分段选择控制 Push 方向，使用 `Slider` 控制 Push 百分比，并在预览区域模拟从上、下、左、右四个方向进入目标 VC 页面。
 
-### <span id="jobs-toc-heading-11" data-jobs-toc="v2">4.6、Debug 环境与动作 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### 4.6、<span id="swiftui-debug-panel">Debug 环境与动作</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 圆形 `UIButton` 由 `UIViewRepresentable` 桥接，只显示本地打包背景图，点击推出工具 `List`，首项固定为“App 环境切换”，再按 `byActions` 数组顺序展示“SwiftUI 调试面板使用示例”和“查看当前环境”。入口保留在调试导航栈上方，菜单、环境页和使用示例中再次点击均关闭面板，返回打开前的业务页面；重新打开回到工具列表，保留业务导航状态与所选环境。入口支持单指拖动并钳制在安全区域，旋转后按相对位置重算；拖动不会额外触发点击或长按。长按隐藏当前进程全部按钮，前后台切换保持隐藏，重新启动 App 恢复。
 
@@ -210,7 +231,7 @@ private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect
 
 Demo 进入或重新请求时真实访问当前环境 `GET /get`，超时 3 秒，先显示本地示例，请求成功后使用服务器 JSON，失败或解析无效继续使用本地示例，重试成功自动恢复真数据。环境变更取消旧任务，避免旧环境响应覆盖新页面。真机使用本地 Mock 时需配置可访问的开发机 IP。
 
-默认弱网项按能力边界省略。设备级弱网使用 Apple [**Network Link Conditioner**](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/On_Demand_Resources_Guide/TestingPerformance.html) 的开发者设置。资源来源、许可、完整 DSL 与窗口穿透说明见 [调试 Pod README](./JobsByPods/JobsSwiftUIDebugPanel@Pods/README.md)。
+默认弱网项按能力边界省略。设备级弱网使用 Apple [**Network Link Conditioner**](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/On_Demand_Resources_Guide/TestingPerformance.html) 的开发者设置。资源来源、许可、完整 DSL 与窗口穿透说明见 [调试 Pod README](./JobsModules/JobsSwiftUIDebugPanel@Pods/README.md)。
 
 ### <span id="jobs-toc-heading-12" data-jobs-toc="v2">4.7、全局语言、外观与本地图片 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -229,15 +250,32 @@ Demo 进入或重新请求时真实访问当前环境 `GET /get`，超时 3 秒�
 
 ### 4.9、<span id="swiftui-examples">媒体、存储与联调示例</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- **媒体交互**　在「九宫格」添加照片或视频，长按拖动可换位或删除，点按进入全屏预览。「朋友圈」复用[媒体网格](./JobsByPods/JobsSwiftUIMediaGrid@Pods/README.md)，还可展开正文、点赞和评论。「下拉头像为轮播图」支持换头像和[横滑预览](./JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md)。在[语音消息](./JobsByPods/JobsSwiftUIVoicePlayback@Pods/README.md)中可录音、拖动波形定位和切换倍速。
-- **消息与联系人**　「一般站内信」使用原生列表，「进阶系统消息」通过模态页面打开[表格组件](./JobsByPods/JobsAdvancedMessageList@Pods/README.md)。搜索[联系人字母索引](./JobsByPods/JobsContactIndex@Pods/README.md)，按住右侧字母条滑动可定位分组。
+- **媒体交互**　在「九宫格」添加照片或视频，长按拖动可换位或删除，点按进入全屏预览。「朋友圈」复用[媒体网格](./JobsModules/JobsSwiftUIMediaGrid@Pods/README.md)，还可展开正文、点赞和评论。「下拉头像为轮播图」支持换头像和[横滑预览](./JobsModules/JobsSwiftUIAvatarHistory@Pods/README.md)。在[语音消息](./JobsModules/JobsSwiftUIVoicePlayback@Pods/README.md)中可录音、拖动波形定位和切换倍速。
+- **消息与联系人**　「一般站内信」使用原生列表，「进阶系统消息」通过模态页面打开[表格组件](./JobsModules/JobsAdvancedMessageList@Pods/README.md)。搜索[联系人字母索引](./JobsModules/JobsContactIndex@Pods/README.md)，按住右侧字母条滑动可定位分组。
 - **本地存储**　分别用 [**FMDB**](https://github.com/ccgus/fmdb)、[**Realm**](https://github.com/realm/realm-swift) 和 [**Core Data**](https://developer.apple.com/documentation/coredata) 新增、重命名和删除记录，重启后核对保存结果。可对照[存储实现](./JobsSwiftUIBaseConfigDemo/Persistence/)查看参数绑定、对象写入和模型保存的区别。
 - **离线消息**　在 [JobsMobileDB](./JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/README.md) 生成 1,000 条样例，再离线发送一条。重启后待发应为 1。点「重复确认两次」，待发变为 0，已发送变为 1，总数保持 1,001。演示库以明文保存数据，请只用样例。
 - **双向通信**　启动[局域网联调终端](https://github.com/JobsKits/JobsBaseConfig/blob/main/README.md#websocket-lan-chat)，搜索「WebSocket 双向通信」。默认地址为 `ws://192.168.1.15:8765`，断开时可改为终端显示的地址。允许本地网络访问后连接，先在手机发送，再从终端回复。参见[连接管理](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebSocketDemoConnection/WebSocketDemoConnection.swift)和[收发巡检](./Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md#websocket-inspection)。
 
-## <span id="jobs-toc-heading-15" data-jobs-toc="v2">五、项目配置支持 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### 4.10、<span id="swiftui-bridges">控件封装与跨端通信</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### <span id="jobs-toc-heading-16" data-jobs-toc="v2">5.1、当前定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+[JobsSwiftUIControls](./JobsSwiftUIBaseConfigDemo/JobsSwiftUIControls/JobsSwiftUIControls.swift) 在主应用内扩展 `View`。例如，Flutter 的「发送给 Flutter」用 `.byPrimaryAction()`，Unity 把可启动状态与非空输入传给 `.byPrimaryAction(enabled:)`。输入框用 `.byField` 指定提交动作，按下键盘完成键收起焦点。[实用 UI 目录](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/README.md#swiftui-controls)列出五个修饰符的参数和默认值。
+
+| 打开示例 | 先准备 | 怎样确认回传 |
+| --- | --- | --- |
+| [**Flutter**](https://flutter.dev/) 双向通信 | 按[模块指南](./my_flutter/README.md)在工程根目录运行 `ruby my_flutter/prepare.rb`，再编译 Debug 模拟器或真机宿主 | 点「发送给 Flutter」，把 `Hello, Jobs!` 改成 `2026`，点「返回 SwiftUI」。原页应显示 `2026`。重新打开后点「取消」不会回传 |
+| [**Unity**](https://docs.unity3d.com/es/current/Manual/UnityasaLibrary-iOS.html) as a Library | 按[场景指南](./Unity/README.md)挂载 `JobsBridge` 和 iOS 插件，把含匹配 Data 的真机框架放进 `Frameworks/` | 在真机点「启动 Unity」，场景就绪后自动发送 `Hello, Unity!`。核对回传后可重发，点「返回 SwiftUI」卸载。模拟器只提供检查页 |
+| [SwiftUI ↔ JavaScript](#web-bridge) | 使用内置网页和系统 [**WebKit**](https://developer.apple.com/documentation/webkit)，无需外部服务 | 发出 `Hello, WebKit!` 后点网页上的「回传给 SwiftUI」，连续点两次核对同一条消息的计数 |
+
+#### 4.10.1、<span id="web-bridge">本地网页双向通信</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+1. [页面](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebBridgeDemoView/WebBridgeDemoView.swift)用 `@StateObject` 持有会话。[WebBridgePage](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebBridgeDemoView/WebBridgePage.swift) 创建使用非持久化数据存储的 `WKWebView`，在主框架注册 `jobsWebBridge`，加载文件中内置的 HTML。语言和明暗切换通过 `window.configure` 更新。
+2. 输入非空文本，最多 200 个 UTF-16 码元。点「发送到网页」后，[WebBridgeSession](./JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebBridgeDemoView/WebBridgeSession.swift) 用 `callAsyncJavaScript` 将编号和原文作为参数交给 `window.receive`。出现 `JavaScript #1` 表示网页已收到第 1 条消息。
+3. 点网页按钮后，脚本调用 `window.webkit.messageHandlers.jobsWebBridge.postMessage`。宿主核对来源、主框架、编号和原文，显示 `#1 · ×1` 及原文，再把次数回给网页。重新发送会换编号并重置计数。
+4. 加载或发送超过 10 秒可点「重新加载」。退出时移除消息处理器和注入脚本，停止加载并取消计时。[官网体验](./.官网/index.html#lab/webBridge)只模拟操作步骤。
+
+## <span id="jobs-toc-heading-17" data-jobs-toc="v2">五、项目配置支持 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+### <span id="jobs-toc-heading-18" data-jobs-toc="v2">5.1、当前定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 `Podfile` 存在是为了和兄弟工程保持一致的工程维护入口：
 
@@ -248,16 +286,18 @@ Demo 进入或重新请求时真实访问当前环境 `GET /get`，超时 3 秒�
 - `Scripts/ScriptsByPods/【MacOS】codegraph_init.command` 在依赖完成集成后由 `post_integrate` 前台调用，经确认生成或更新 `.codegraph/codegraph.db`。
 - `Scripts/ScriptsByPods/【MacOS】codegraph_export_md.command` 从数据库导出 `.codegraph/codegraph.md/`。
 
-### <span id="jobs-toc-heading-17" data-jobs-toc="v2">5.2、安装与构建自动挂载脚本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-19" data-jobs-toc="v2">5.2、安装与构建自动挂载脚本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [工程脚本总览](./Scripts/README.md)集中列出 CocoaPods、开发工具和 [AI Skills 安装入口](./Scripts/ScriptsByAI.command/README.md)。普通 `pod install` 完成集成后，`post_integrate` 同步调用一次 `Scripts/ScriptsByAI.command/ScriptsByAI.command --yes`。它在本工程安装选定的 Skills，输出随安装终端显示。`pod update`、基础模式和 `JOBS_SKIP_AI_SKILLS=1` 跳过这一步。缺少入口、依赖或安装失败时会给出提示，已有的 CocoaPods 集成结果继续保留。
 
 | 入口 | 挂载与行为 | 产物、依赖与失败边界 |
 | --- | --- | --- |
+| [Flutter 准备与嵌入](./my_flutter/prepare.rb) | 主应用按[本地配置](./my_flutter/JobsFlutter.xcconfig)追加匹配的框架路径。在 [Embed Optional Runtimes](./JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 用系统 Ruby 执行 `--embed`，只读取已准备的本地缓存 | 模拟器 Debug 用调试包，真机使用预编译包。缓存缺失或模拟器 Release 保留说明页。源码与缓存不符时中止，按[接入指南](./my_flutter/README.md)重新准备 |
+| [Unity 嵌入](./Unity/embed.rb) | 同一阶段运行，只为真机复制、按宿主配置签名并校验 `UnityFramework.framework`。Debug 缺本仓包时可取相邻 Flutter 靶场样例，Release 只取本仓包 | `JOBS_SKIP_UNITY=1` 跳过并清理上次嵌入的包。真机缺包或校验失败默认警告，`JOBS_REQUIRE_UNITY=1` 要求有效包。详见[构建条件](./Unity/README.md#runtime) |
 | [网络适配包](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>) | Podfile 顶部、选源前同步执行；仅真实 `pod install` / `pod update` 查询 Git tag，优先验证显式代理或复用原链路，必要时并发测试系统已启用的 HTTPS / HTTP / SOCKS 代理 | 复用 Ruby、Git 与 `scutil`；只修改当前进程环境及子进程继承值，退出时恢复，不写全局代理、Git 配置或 shell profile；摘要在安装终端，所有链路失败时告警并继续原流程 |
 | 同包 `jobs_cocoapods_download_fallback.rb` | 仅安装 / 更新时注册；原 Git 下载因网络失败时，对已核验 `AMPopTip 4.12.0` 尝试同一固定提交的官方归档 | 不变更 Pod 声明、版本、校验和或锁对象；其它版本 / 仓库、分支、认证错误不回退；兼容基线 CocoaPods `1.17.0` / downloader `2.1`，未知 API 告警跳过；本工程当前不依赖 AMPopTip |
 | [公共源选择包](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md>) | Podfile 在 `source` 声明前同步测试官方 CDN 与 Git Specs；优先使用锁文件里的公开 Pod 样本，无样本时用内置公开规格 | 复用 zsh、curl、Git；保留私有源与锁定版本，不主动重写磁盘锁文件；双源失败时尝试原有效 Git 缓存或回用 CDN，交回 CocoaPods；脚本缺失 / 异常告警回用 CDN |
-| [恢复 Xcode PIF 构建会话](<./Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) | `pod install` 在 `post_integrate` 先同步执行 `--pod-install-hook` | 遇到活动构建时最多等待 30 秒。空闲后同步回收当前用户在所选 Xcode 中的空闲 GUI 构建服务，并用 `xcodebuild -list` 验证工作区。等待超时或恢复失败时安装返回非零，诊断写入系统临时目录 |
+| [恢复 Xcode PIF 构建会话](<./Scripts/ScriptsByPods/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) | `pod install` 在 `post_integrate` 先同步执行 `--pod-install-hook`，Bazel 准备依赖时跳过 | 遇到活动构建时最多等待 30 秒。空闲后同步回收当前用户在所选 Xcode 中的空闲 GUI 构建服务，并用 `xcodebuild -list` 验证工作区。等待超时或恢复失败时安装返回非零，诊断写入系统临时目录 |
 | `./Scripts/ScriptsByPods/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command` | 成功集成后在 `post_integrate` 用 `/bin/zsh` 前台调用，明确传入工程根目录并继承当前键盘输入；工程锁控制并发 | 展示自述并确认后体检、经选择补齐工具链、生成 / 刷新 `.codegraph/codegraph.db` 并导出 `.codegraph/codegraph.md/`；等待结束显示真实结果，`JOBS_SKIP_CODEGRAPH=1` 跳过，失败告警但不改变 CocoaPods 已完成的安装结果 |
 
 终端、Finder 右键 Pod Install 和 Xcode Behaviors 共用 Podfile 收尾。工作区集成完成后自动解锁，无须再次确认。纯净模式、跳过可选任务及无交互终端都照常执行。遇到活动构建时最多等待 30 秒，空闲后自动继续。等待超时或恢复失败时，安装返回非零并显示诊断。
@@ -324,7 +364,7 @@ Xcode 通过明确的 `XCODE_VERSION_ACTUAL` 和 `TARGET_BUILD_DIR` 识别构建
 
 已用临时 App、假签名器与系统压缩工具验证打包及失败保护分支，并核对唯一阶段的位置、输入与输出；未执行真实工程构建、开发者证书签名或真机安装。
 
-#### <span id="jobs-toc-heading-19" data-jobs-toc="v2">5.2.2、Xcode 手动运行 Pod Install <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-21" data-jobs-toc="v2">5.2.2、Xcode 手动运行 Pod Install <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [当前工程通用入口](<./Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>)随本工程保存在 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/`，与其它安装辅助脚本一起复制即可。在 `Xcode → Behaviors → 🫘当前工程 · Pod Install` 手动调用；所有工程使用相同实现与同一菜单名称，不为工程增加专属菜单项。该入口只作手动动作和文件展示，不加入 App target、Podfile 钩子、Build Phase 或 Scheme 自动流程。
 
@@ -348,7 +388,7 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 本机已在 `Xcode → Behaviors → 🫘当前工程 · Pod Update` 接入更新入口，与现有 Pod Install 行为并列；`Run` 使用工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。更新脚本与工程展示引用随工程提供，用户级 Behaviors 不会由工程自动部署，换电脑首次仍需登记；完整登记和终端用法见包内 README。
 
-### <span id="jobs-toc-heading-20" data-jobs-toc="v2">5.3、脚本日志 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-22" data-jobs-toc="v2">5.3、脚本日志 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 日志 | 说明 |
 | --- | --- |
@@ -377,14 +417,14 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 先准备 [**Xcode**](https://developer.apple.com/xcode/) 和可用的 iOS 模拟器、[**CocoaPods**](https://cocoapods.org/)、Rust 1.92 或更新版本、Cargo 与 rustup。把 [UIKit 工程](https://github.com/JobsKits/JobsSwiftBaseConfigDemo) 放到本仓同级的 `JobsBaseConfig@JobsSwiftBaseConfigDemo/`。仅克隆 SwiftUI 仓会缺少 [Podfile.deps](./Podfile.deps) 引用的共享组件。需要与 CI 完全复现时，按[工作流](#swiftui-ci)指定的提交准备同级仓库。
 
-首次运行或修改 [OCR 核心源码](./JobsByPods/JobsRustOCR@Pods/Source/JobsOCR/README.md) 后，在仓库根目录先运行[本地构建器](./JobsByPods/JobsRustOCR@Pods/Scripts/README.md)，再安装依赖。`libJobsOCRCore.a` 只在本机生成。编译前确认 `build/` 中没有需要保留的文件，自动打包成功后会替换其内容。
+首次运行或修改 [OCR 核心源码](./JobsModules/JobsRustOCR@Pods/Source/JobsOCR/README.md) 后，在仓库根目录先运行[本地构建器](./JobsModules/JobsRustOCR@Pods/Scripts/README.md)，再安装依赖。`libJobsOCRCore.a` 只在本机生成。编译前确认 `build/` 中没有需要保留的文件，自动打包成功后会替换其内容。
 
 ```shell
-/bin/zsh ./JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command --ios-only
+/bin/zsh ./JobsModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command --ios-only
 pod install --deployment --no-repo-update
 ```
 
-### <span id="jobs-toc-heading-23" data-jobs-toc="v2">6.1、使用 Xcode 运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-25" data-jobs-toc="v2">6.1、使用 Xcode 运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 1. 使用 [**Xcode**](https://developer.apple.com/xcode) 打开工作区：
 
@@ -398,9 +438,9 @@ pod install --deployment --no-repo-update
 
 4. 点击 Run。
 
-需要复测交互时，使用 [iPhone 真机与模拟器巡检教程](./Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)。巡检仅操作本工程已安装的应用，结果保存在脚本包内。其他工具见[开发脚本说明](./Scripts/ScriptsByDevTools/README.md)。
+需要复测交互时，使用 [iPhone 和 iPad 真机与模拟器巡检教程](./Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)。巡检仅操作本工程已安装的应用，结果保存在脚本包内。其他工具见[开发脚本说明](./Scripts/ScriptsByDevTools/README.md)。
 
-### <span id="jobs-toc-heading-24" data-jobs-toc="v2">6.2、使用命令行编译 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-26" data-jobs-toc="v2">6.2、使用命令行编译 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```shell
 xcodebuild \
@@ -412,7 +452,7 @@ xcodebuild \
 build
 ```
 
-### <span id="jobs-toc-heading-25" data-jobs-toc="v2">6.3、生成 CodeGraph <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-27" data-jobs-toc="v2">6.3、生成 CodeGraph <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 首次需要 CocoaPods 工作区或需要刷新 `.codegraph` 时，在工程根目录执行：
 
@@ -427,9 +467,9 @@ pod install
 - `./Podfile.lock`
 - `./.codegraph/`
 
-`Pods/` 是 CocoaPods 生成物，不修改其中源码；业务调试源码维护在 `./JobsByPods/JobsSwiftUIDebugPanel@Pods/`，脚本锚点维护在 `./Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook/`。仅安装和编译验证、不刷新索引时使用 `JOBS_SKIP_CODEGRAPH=1 pod install --no-repo-update`。
+`Pods/` 是 CocoaPods 生成物，不修改其中源码；业务调试源码维护在 `./JobsModules/JobsSwiftUIDebugPanel@Pods/`，脚本锚点维护在 `./Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook/`。仅安装和编译验证、不刷新索引时使用 `JOBS_SKIP_CODEGRAPH=1 pod install --no-repo-update`。
 
-### <span id="jobs-toc-heading-26" data-jobs-toc="v2">6.4、自动输出构建产物 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-28" data-jobs-toc="v2">6.4、自动输出构建产物 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 主 App 最后一个 Build Phase `Save Build IPA` 调用 [save_device_ipa_after_build.command](./Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command)，旧 [.sh 入口](./Scripts/ScriptsByDevTools/save_device_ipa_after_build.sh)保留转发。默认随 iOS App 构建执行，设置 `JOBS_SKIP_BUILD_IPA=YES` 时跳过，Xcode 内无须手动确认。按设备平台保存以下产物：
 
@@ -454,7 +494,7 @@ pod install
 
 日志同步输出到 Xcode 构建日志与系统临时目录中的 `save_device_ipa_after_build.log`。终端手动运行会先展示内置自述并等待回车，仍需提供 Xcode 构建环境变量。
 
-## <span id="jobs-toc-heading-27" data-jobs-toc="v2">七、扩展 Demo <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-29" data-jobs-toc="v2">七、扩展 Demo <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 新增示例时，依次完成页面、注册和导航绑定。
 
@@ -470,7 +510,7 @@ pod install
 
 - 使用 `xcodebuild` 或 [**Xcode**](https://developer.apple.com/xcode) 编译验证。
 
-## <span id="jobs-toc-heading-28" data-jobs-toc="v2">八、注意事项 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-30" data-jobs-toc="v2">八、注意事项 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 系统 UI Demo 保持原生 SwiftUI 写法；新增调试能力集中在独立本地 `JobsSwiftUIDebugPanel` Pod，不套用 UIKit 版面板或增加无关依赖。
 - `pod install` 维护 Debug 依赖及资源集成，并可生成 / 刷新 `.codegraph`，保持和兄弟工程一致的 CocoaPods 生命周期入口。
@@ -479,7 +519,7 @@ pod install
 - 当前工程面向 Demo 演示；Debug 环境 Demo 包含短超时网络请求及环境标识持久化，其它页面不扩展为完整业务网络层或登录系统。
 - 命令行编译示例使用 `CODE_SIGNING_ALLOWED=NO`，适合本地模拟器构建；真机运行需要按实际开发者账号配置签名。
 
-## <span id="jobs-toc-heading-29" data-jobs-toc="v2">九、排查方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-31" data-jobs-toc="v2">九、排查方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 现象 | 处理方式 |
 | --- | --- |
@@ -510,15 +550,17 @@ pod install
 
 ### 10.2、<span id="statistics-pages">页面、子页面与路由</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-核对日期为 **2026-12-19**。按主 App 的独立页面实现计数，侧滑容器、组件速览、列表行、预览、模态内容、桌面小组件与 Debug 浮层不另计。路由只数 `DemoFeature` 的枚举项，搜索和最近记录复用同一入口。
+核对日期为 **2026-12-31**。按主 App 的独立页面实现计数，侧滑容器、组件速览、列表行、预览、模态内容、桌面小组件与 Debug 浮层不另计。路由只数 `DemoFeature` 的枚举项，搜索和最近记录复用同一入口。
 
 | 端 / 配置 | 页面数（含子页面） | 子页面数 | 注册路由数 | 计数依据 |
 | --- | ---: | ---: | ---: | --- |
-| iOS Debug | 47 | 3 | 38 | 功能实验室、数据库选择、搜索、最近使用、设置、关于、世界时钟共 7 页，另有 37 种 Demo 页面实现和 3 个子页面 |
-| iOS Release | 46 | 3 | 37 | 去掉条件编译的 `debugPanel` |
+| iOS Debug | 51 | 3 | 42 | 功能实验室、数据库选择、搜索、最近使用、设置、关于、世界时钟共 7 页，另有 41 种 Demo 页面实现和 3 个子页面 |
+| iOS Release | 50 | 3 | 41 | 7 个基础页面、40 种 Demo 页面实现和 3 个子页面。排除仅 Debug 注册的 `debugPanel` |
 | Android / Web | 不适用 | 不适用 | 不适用 | 本工程仅 iOS target |
 
 FMDB 与 Realm 向同一 [LocalDatabaseDemoView](./JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/LocalDatabaseDemoView/LocalDatabaseDemoView.swift) 注入不同的存储对象，因此有两个功能入口和一种页面实现。子页包括 `NavigationDetailView`、`DirectionalPushDetailView` 和「消息」中的 `OrdinaryMessageListDemo`。导航示例的 3 个参数目标共用一个组件，四向 Push 也共用一个详情页。`PresentationContentView` 的 Sheet、Popover、FullScreenCover 和进阶消息模态页均不计入。
+
+两种配置都登记 `jobsRemoteKits`、`flutterBridge`、`unityBridge` 和 `webBridge`。缺外部引擎时仍保留相应的原生入口，Flutter 弹层、Unity 窗口和内嵌网页不重复计数。
 
 计数依据见 [Demo 注册表](./JobsSwiftUIBaseConfigDemo/DemoFeature.swift) 和 [功能实验室路由](./JobsSwiftUIBaseConfigDemo/DemoHomeView.swift)。
 
@@ -537,8 +579,11 @@ flowchart LR
     C --> D["DemoFeature.swift destination"]
     D --> E["各 Demo 页面及本地组件"]
     E --> F["Apple SwiftUI / UIKit / Combine"]
+    E --> M["FlutterMethodChannel ↔ Dart 编辑页"]
+    E --> U["UnityFramework ↔ JobsBridge"]
+    E --> W["WKWebView ↔ 本地 JavaScript"]
     A --> G["Debug：JobsSwiftUIDebugAppDelegate.swift"]
-    G --> H["JobsByPods/JobsSwiftUIDebugPanel@Pods"]
+    G --> H["JobsModules/JobsSwiftUIDebugPanel@Pods"]
     H --> I["JobsSwiftUIDebugNetworkEnvironment.swift"]
     E --> X[["Debug URLSession /get：外部 HTTP 边界"]]
     J["Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook"] -. "只负责安装生命周期" .-> A
@@ -660,28 +705,28 @@ PY_STATS
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | FMDB | 2.7.12 | 公共仓库 | [FMDB](https://github.com/ccgus/fmdb) | MIT | 直接 | SQLite 参数化读写 | FMDBDemoStore |
 | Realm | 20.0.6 | 公共仓库 | [Realm](https://github.com/realm/realm-swift) | Apache-2.0 | 直接 | 对象查询与事务 | RealmDemoStore |
-| JobsAdvancedMessageList | 0.0.1 | 本仓 path | [组件](./JobsByPods/JobsAdvancedMessageList@Pods/README.md) | Apache-2.0 | 直接 | 进阶消息列表 | [依赖声明](./Podfile.deps) |
-| JobsAvatarInitials | 0.1.0 | 本仓 path | [组件](./JobsByPods/JobsAvatarInitials@Pods/README.md) | Apache-2.0 | 直接 | 头像首字母与背景色 | [依赖声明](./Podfile.deps) |
-| JobsContactIndex | 1.0.0 | 本仓 path | [组件](./JobsByPods/JobsContactIndex@Pods/README.md) | Apache-2.0 | 直接 | 联系人字母索引 | [依赖声明](./Podfile.deps) |
-| JobsGetWindow | 0.1.14 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsByPods/JobsGetWindow@Pods) | MIT | 直接 | 读取当前窗口 | [依赖声明](./Podfile.deps) |
-| JobsListCellContextMenu | 0.0.1 | 本仓 path | [组件](./JobsByPods/JobsListCellContextMenu@Pods/README.md) | Apache-2.0 | 直接 | 列表长按菜单 | [依赖声明](./Podfile.deps) |
-| JobsListCellSwipeActions | 0.0.1 | 本仓 path | [组件](./JobsByPods/JobsListCellSwipeActions@Pods/README.md) | Apache-2.0 | 直接 | 列表滑动操作 | [依赖声明](./Podfile.deps) |
-| JobsMediaGrid | 0.1.0 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsByPods/JobsMediaGrid@Pods) | MIT | 直接 | UIKit 媒体网格与预览 | [依赖声明](./Podfile.deps) |
-| JobsPhotoSourceSheet | 0.0.1 | 本仓 path | [组件](./JobsByPods/JobsPhotoSourceSheet@Pods/README.md) | Apache-2.0 | 直接 | 相机与相册选择面板 | [依赖声明](./Podfile.deps) |
-| JobsSwiftBaseDefines | 0.1.6 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsByPods/JobsSwiftBaseDefines@Pods) | MIT | 直接 | 基础定义 | [依赖声明](./Podfile.deps) |
-| JobsSwiftBlock | 0.1.0 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsByPods/JobsSwiftBlock@Pods) | MIT | 直接 | 闭包工具 | [依赖声明](./Podfile.deps) |
-| JobsSwiftDSL | 0.1.0 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsByPods/JobsSwiftDSL@Pods) | MIT | 直接 | 链式调用封装 | [依赖声明](./Podfile.deps) |
-| JobsSwiftUIAppDoor | 1.0.0 | 本仓 path | [组件](./JobsByPods/JobsSwiftUIAppDoor@Pods/README.md) | MIT | 直接 | 登录、注册与找回密码 | [依赖声明](./Podfile.deps) |
-| JobsSwiftUIAvatarHistory | 0.0.1 | 本仓 path | [组件](./JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md) | MIT | 直接 | 头像轮播 | [依赖声明](./Podfile.deps) |
-| JobsSwiftUIMediaGrid | 0.1.0 | 本仓 path | [组件](./JobsByPods/JobsSwiftUIMediaGrid@Pods/README.md) | MIT | 直接 | SwiftUI 媒体网格 | [依赖声明](./Podfile.deps) |
-| JobsSwiftUIVoicePlayback | 0.0.1 | 本仓 path | [组件](./JobsByPods/JobsSwiftUIVoicePlayback@Pods/README.md) | MIT | 直接 | 录音与语音播放 | [依赖声明](./Podfile.deps) |
-| JobsTextTools | 0.1.14 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsByPods/JobsTextTools@Pods) | MIT | 直接 | 多语言工具 | [依赖声明](./Podfile.deps) |
+| JobsAdvancedMessageList | 0.0.1 | 本仓 path | [组件](./JobsModules/JobsAdvancedMessageList@Pods/README.md) | Apache-2.0 | 直接 | 进阶消息列表 | [依赖声明](./Podfile.deps) |
+| JobsAvatarInitials | 0.1.0 | 本仓 path | [组件](./JobsModules/JobsAvatarInitials@Pods/README.md) | Apache-2.0 | 直接 | 头像首字母与背景色 | [依赖声明](./Podfile.deps) |
+| JobsContactIndex | 1.0.0 | 本仓 path | [组件](./JobsModules/JobsContactIndex@Pods/README.md) | Apache-2.0 | 直接 | 联系人字母索引 | [依赖声明](./Podfile.deps) |
+| JobsGetWindow | 0.1.14 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsModules/JobsGetWindow@Pods) | MIT | 直接 | 读取当前窗口 | [依赖声明](./Podfile.deps) |
+| JobsListCellContextMenu | 0.0.1 | 本仓 path | [组件](./JobsModules/JobsListCellContextMenu@Pods/README.md) | Apache-2.0 | 直接 | 列表长按菜单 | [依赖声明](./Podfile.deps) |
+| JobsListCellSwipeActions | 0.0.1 | 本仓 path | [组件](./JobsModules/JobsListCellSwipeActions@Pods/README.md) | Apache-2.0 | 直接 | 列表滑动操作 | [依赖声明](./Podfile.deps) |
+| JobsMediaGrid | 0.1.0 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsModules/JobsMediaGrid@Pods) | MIT | 直接 | UIKit 媒体网格与预览 | [依赖声明](./Podfile.deps) |
+| JobsPhotoSourceSheet | 0.0.1 | 本仓 path | [组件](./JobsModules/JobsPhotoSourceSheet@Pods/README.md) | Apache-2.0 | 直接 | 相机与相册选择面板 | [依赖声明](./Podfile.deps) |
+| JobsSwiftBaseDefines | 0.1.6 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsModules/JobsSwiftBaseDefines@Pods) | MIT | 直接 | 基础定义 | [依赖声明](./Podfile.deps) |
+| JobsSwiftBlock | 0.1.0 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsModules/JobsSwiftBlock@Pods) | MIT | 直接 | 闭包工具 | [依赖声明](./Podfile.deps) |
+| JobsSwiftDSL | 0.1.0 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsModules/JobsSwiftDSL@Pods) | MIT | 直接 | 链式调用封装 | [依赖声明](./Podfile.deps) |
+| JobsSwiftUIAppDoor | 1.0.0 | 本仓 path | [组件](./JobsModules/JobsSwiftUIAppDoor@Pods/README.md) | MIT | 直接 | 登录、注册与找回密码 | [依赖声明](./Podfile.deps) |
+| JobsSwiftUIAvatarHistory | 0.0.1 | 本仓 path | [组件](./JobsModules/JobsSwiftUIAvatarHistory@Pods/README.md) | MIT | 直接 | 头像轮播 | [依赖声明](./Podfile.deps) |
+| JobsSwiftUIMediaGrid | 0.1.0 | 本仓 path | [组件](./JobsModules/JobsSwiftUIMediaGrid@Pods/README.md) | MIT | 直接 | SwiftUI 媒体网格 | [依赖声明](./Podfile.deps) |
+| JobsSwiftUIVoicePlayback | 0.0.1 | 本仓 path | [组件](./JobsModules/JobsSwiftUIVoicePlayback@Pods/README.md) | MIT | 直接 | 录音与语音播放 | [依赖声明](./Podfile.deps) |
+| JobsTextTools | 0.1.14 | 同级 Swift 仓 | [组件](https://github.com/JobsKits/JobsSwiftBaseConfigDemo/tree/main/JobsModules/JobsTextTools@Pods) | MIT | 直接 | 多语言工具 | [依赖声明](./Podfile.deps) |
 | JobsSwiftUICodeGraphHook | 1.0.0 | 本仓自维护 path | `./Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook` | MIT（podspec 声明） | 直接 | CodeGraph hook anchor for JobsSwiftUIBaseConfigDemo. | 安装生命周期锚点；App 不 import |
-| JobsSwiftUIDebugPanel | 1.0.0 | 本仓自维护 path | `./JobsByPods/JobsSwiftUIDebugPanel@Pods` | MIT（podspec 声明） | 直接 | Debug-only scene-aware SwiftUI tools and URL environments. | import `JobsSwiftUIDebugPanel`（`JobsSwiftUIBaseConfigDemo/DemoFeature.swift`） |
-| JobsSwiftUISideDrawer | 1.0.0 | 本仓自维护 path | `./JobsByPods/JobsSwiftUISideDrawer@Pods` | MIT | 直接 | 侧滑容器与手势 | `DemoHomeView.swift` |
-| JobsSwiftUISearcher | 1.0.0 | 本仓自维护 path | `./JobsByPods/JobsSwiftUISearcher@Pods` | MIT | 直接 | 独立搜索界面 | `DemoSearchView/DemoSearchView.swift` |
-| [**JobsMobileDB**](./JobsByPods/JobsMobileDB@Pods/README.md) | 0.1.0-dev | 本仓本地模块 | [组件声明](./JobsByPods/JobsMobileDB@Pods/JobsMobileDB.podspec) | [Apache-2.0](./JobsByPods/JobsMobileDB@Pods/LICENSE) | 直接 | 离线写入、重开与回执 | [调用与释放](./JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemoStore.swift) |
-| JobsRustOCR | 0.1.0 | 本地 path，按 Apple SDK 存在性接入 | `./JobsByPods/JobsRustOCR@Pods` | 见 podspec 与随附依赖许可 | 条件直接 | OCR 核心与资源 | [本地构建说明](./JobsByPods/JobsRustOCR@Pods/Scripts/README.md) |
+| JobsSwiftUIDebugPanel | 1.0.0 | 本仓自维护 path | `./JobsModules/JobsSwiftUIDebugPanel@Pods` | MIT（podspec 声明） | 直接 | Debug-only scene-aware SwiftUI tools and URL environments. | import `JobsSwiftUIDebugPanel`（`JobsSwiftUIBaseConfigDemo/DemoFeature.swift`） |
+| JobsSwiftUISideDrawer | 1.0.0 | 本仓自维护 path | `./JobsModules/JobsSwiftUISideDrawer@Pods` | MIT | 直接 | 侧滑容器与手势 | `DemoHomeView.swift` |
+| JobsSwiftUISearcher | 1.0.0 | 本仓自维护 path | `./JobsModules/JobsSwiftUISearcher@Pods` | MIT | 直接 | 独立搜索界面 | `DemoSearchView/DemoSearchView.swift` |
+| [**JobsMobileDB**](./JobsModules/JobsMobileDB@Pods/README.md) | 0.1.0-dev | 本仓本地模块 | [组件声明](./JobsModules/JobsMobileDB@Pods/JobsMobileDB.podspec) | [Apache-2.0](./JobsModules/JobsMobileDB@Pods/LICENSE) | 直接 | 离线写入、重开与回执 | [调用与释放](./JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemoStore.swift) |
+| JobsRustOCR | 0.1.0 | 本地 path，按 Apple SDK 存在性接入 | `./JobsModules/JobsRustOCR@Pods` | 见 podspec 与随附依赖许可 | 条件直接 | OCR 核心与资源 | [本地构建说明](./JobsModules/JobsRustOCR@Pods/Scripts/README.md) |
 
 本地 path 依赖的实际内容随工作树变化。当前 [依赖声明](./Podfile.deps) 还引用同级目录 `../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/` 下的六个共享 Pod。若同级 Swift UIKit 工程只有旧目录 `JobsByPods/`，本地安装自动从旧目录读取。复现构建时按 [CI 说明](./.github/README.md) 准备[工作流](./.github/workflows/build_simulator_app.yml)中 `SWIFT_PODS_SHA` 指定的提交，并保留本地 Pod 目录。
 
@@ -726,9 +771,9 @@ xcodebuild \
 | `JobsSwiftUIDebugOverlayView` | 浮钮容器忽略安全区，再手工套用宿主窗口 inset | 容器直接位于 SwiftUI 当前安全区，只对可用尺寸计算拖动范围；安全区换边时无需缓存或镜像左右数值 |
 | `AnimationDemoView` | 展开卡片固定宽度 260 点，内容不可滚动 | 260 点为宽度上限，窄窗口自动收缩；矮窗口可滚动到动作按钮，动画状态保留 |
 | `TabPageDemoView` | 分页和 Picker 在矮窗口中可能超出可见范围 | 纵向滚动承载分页与 Picker，保留当前选页 |
-| `PresentationDemoView` | Popover 内容固定宽度 320 点 | 320 点为理想宽度，实际宽度由当前展示容器决定 |
+| `PresentationDemoView` | Popover 内容固定宽度 320 点 | 宽度上限为 320 点，窗口窄时收缩，高度不足时可滚动到关闭按钮 |
 
-静态检查范围为 App 主源码与 `JobsSwiftUIDebugPanel` 的 Jobs 自有源码：未发现 `UIScreen.main`、设备方向选布局、设备 idiom 选布局、旧上下布局 guide 或系统 Anchor 约束；背景层的 `ignoresSafeArea()` 为有意全出血，设计间距的 `.padding(.horizontal)` 不代替系统 inset，均保留。`DemoGalleryGrid` 与 `LayoutDemoView` 已使用 adaptive 网格。Debug / Release 均声明启动画面、iPad 四方向与场景入口，没有 `UIRequiresFullScreen`。
+iPadOS 26 及以上版本的[首页](./JobsSwiftUIBaseConfigDemo/DemoListView.swift)使用系统导航栏，让左侧菜单避开窗口控件。iPhone 与较早版本的 iPadOS 沿用原顶栏。背景层的 `ignoresSafeArea()` 为有意全出血，设计间距的 `.padding(.horizontal)` 不代替系统 inset，均保留。`DemoGalleryGrid` 与 `LayoutDemoView` 已使用 adaptive 网格。Debug / Release 均声明启动画面、iPad 四方向与场景入口，没有 `UIRequiresFullScreen`。
 
 验证基线（2026-10-24）：前轮 iOS 27.1 Simulator SDK 的独立模块编译与 App Debug / Release 类型检查通过；本轮另从已提交源码创建全新副本，按锁文件完成 `pod install --deployment --no-repo-update`，保留全部原工程 Build Phases，Debug / Release 的完整 arm64 Simulator App 构建及工作流原文的产物校验、打包均通过。原仓工程、Pods 和锁文件未因验证修改。前轮新建 Duo 模拟器首次启动和一次重启均报 `Data Migration Failed`，仅见系统壁纸与黑屏，已删除该自建设备；闭合、展开、半折、左右分屏、极窄 / 极矮窗口、安全区换边及浮钮交互仍待可用运行环境验收，不能据构建成功宣称全部姿态通过。
 

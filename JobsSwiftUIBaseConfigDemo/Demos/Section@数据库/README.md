@@ -26,7 +26,7 @@
 - [LocalDatabaseDemoView](<./LocalDatabaseDemoView>)。
 - [CoreDataDemoView.swift](<./CoreDataDemoView.swift>)。
 
-**离线消息演示**　点击 [**JobsMobileDB**](<./JobsMobileDBDemoView/JobsMobileDBDemoView.swift>) 进入。主工程在[依赖清单](../../../Podfile.deps)中用 [**CocoaPods**](https://cocoapods.org/) 引入本地模块 [**JobsMobileDB** 0.1.0-dev](<../../../JobsByPods/JobsMobileDB@Pods/README.md>)，内置 [**SQLite**](https://www.sqlite.org/) 3.53.0，无需另行下载数据库。执行 `pod install` 后打开工作区，[读写代码](./JobsMobileDBDemoView/JobsMobileDBDemoStore.swift)通过 `import JobsMobileDBKit` 使用演示接口。
+**离线消息演示**　点击 [**JobsMobileDB**](<./JobsMobileDBDemoView/JobsMobileDBDemoView.swift>) 进入。主工程在[依赖清单](../../../Podfile.deps)中用 [**CocoaPods**](https://cocoapods.org/) 引入本地模块 [**JobsMobileDB** 0.1.0-dev](<../../../JobsModules/JobsMobileDB@Pods/README.md>)，内置 [**SQLite**](https://www.sqlite.org/) 3.53.0，无需另行下载数据库。执行 `pod install` 后打开工作区，[读写代码](./JobsMobileDBDemoView/JobsMobileDBDemoStore.swift)通过 `import JobsMobileDBKit` 使用演示接口。
 
 1. 默认读取账号 A。生成 1,000 条消息并离线发送一条，待发为 1。关闭应用并重新进入，确认待发记录仍在。
 2. 点「重开数据库」和「重复确认两次」。总数应保持 1,001，待发为 0，已发送为 1。点「验证事务回滚」，总数不变。

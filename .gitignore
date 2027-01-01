@@ -40,6 +40,9 @@ DerivedData/
 *.dSYM
 *.dSYM.zip
 
+# 本地场景由 Unity iOS 导出工程生成，脚本与接入说明保留在 Unity/。
+/Frameworks/UnityFramework.framework/
+
 # Unity 分卷合并后的本地派生库，由 pod install 或合并脚本重建。
 Unity/xcode_effectTest/Libraries/libiPhone-lib.a
 Unity/xcode_effectTest/Libraries/libil2cpp.a
@@ -151,3 +154,7 @@ graphify-out/
 /.agents/skills/jobs-macos-shell/
 /.agents/skills/jobs-swift/
 /.agents/skills/jobs-podspec/
+
+# Bazel 本地缓存与可再生成的独立 Xcode 视图
+/.jobs-bazel-cache/
+/JobsSwiftUIBazel.xcodeproj/

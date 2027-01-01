@@ -287,7 +287,8 @@ def jobs_schedule_dependency_sync
 end
 
 post_integrate do |installer|
-  recover_xcode_pif_after_pod_install! unless installer.update
+  # Bazel 在现有工作区准备依赖，不干预其它 Xcode 会话。
+  recover_xcode_pif_after_pod_install! unless installer.update || ENV['JOBS_BAZEL_PREPARE'] == '1'
   run_codegraph_init_script
   jobs_install_project_ai_skills unless installer.update
   jobs_schedule_dependency_sync

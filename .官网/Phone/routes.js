@@ -195,6 +195,30 @@ window.JobsPhoneData = {
       "source": "JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/ExternalURLDemoView.swift"
     },
     {
+      "id": "flutterBridge",
+      "title": "Flutter 双向通信",
+      "group": "实用UI@Sys",
+      "subtitle": "向 Flutter 发送文本并接收回传",
+      "symbol": "arrow.left.arrow.right.square",
+      "source": "JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@Flutter/JobsFlutterDemoView/JobsFlutterDemoView.swift"
+    },
+    {
+      "id": "unityBridge",
+      "title": "Unity as a Library",
+      "group": "实用UI@Sys",
+      "subtitle": "检查运行环境，启动 Unity 并与场景通信",
+      "symbol": "cube",
+      "source": "JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@Unity/JobsUnityDemoView/JobsUnityDemoView.swift"
+    },
+    {
+      "id": "webBridge",
+      "title": "SwiftUI ↔ JavaScript",
+      "group": "实用UI@Sys",
+      "subtitle": "向本地网页发送消息，点网页按钮回传结果",
+      "symbol": "globe",
+      "source": "JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebBridgeDemoView/WebBridgeDemoView.swift"
+    },
+    {
       "id": "webSocket",
       "title": "WebSocket 双向通信",
       "group": "实用UI@Sys",
@@ -704,6 +728,82 @@ window.JobsPhoneData = {
       "ru": "Очистить поиск",
       "ko": "검색 지우기"
     },
+    "输入消息": {
+      "zh-TW": "輸入訊息",
+      "bo": "འཕྲིན་ཡིག་འཇུག",
+      "en": "Enter a message",
+      "ja": "メッセージを入力",
+      "fr": "Saisir un message",
+      "es": "Escribe un mensaje",
+      "de": "Nachricht eingeben",
+      "ru": "Введите сообщение",
+      "ko": "메시지 입력"
+    },
+    "发送到网页": {
+      "zh-TW": "傳送到網頁",
+      "bo": "དྲ་ངོས་ལ་གཏོང་།",
+      "en": "Send to page",
+      "ja": "ページに送信",
+      "fr": "Envoyer à la page",
+      "es": "Enviar a la página",
+      "de": "An Seite senden",
+      "ru": "Отправить на страницу",
+      "ko": "웹 페이지로 보내기"
+    },
+    "发送给 Flutter": {
+      "zh-TW": "傳送給 Flutter",
+      "bo": "Flutter ལ་གཏོང་།",
+      "en": "Send to Flutter",
+      "ja": "Flutter に送信",
+      "fr": "Envoyer à Flutter",
+      "es": "Enviar a Flutter",
+      "de": "An Flutter senden",
+      "ru": "Отправить во Flutter",
+      "ko": "Flutter로 보내기"
+    },
+    "发送到 Unity": {
+      "zh-TW": "傳送至 Unity",
+      "bo": "Unity ལ་གཏོང་།",
+      "en": "Send to Unity",
+      "ja": "Unity に送信",
+      "fr": "Envoyer à Unity",
+      "es": "Enviar a Unity",
+      "de": "An Unity senden",
+      "ru": "Отправить в Unity",
+      "ko": "Unity로 보내기"
+    },
+    "回传给 SwiftUI": {
+      "zh-TW": "回傳給 SwiftUI",
+      "bo": "SwiftUI ལ་ལན་གཏོང་།",
+      "en": "Reply to SwiftUI",
+      "ja": "SwiftUI に返信",
+      "fr": "Répondre à SwiftUI",
+      "es": "Responder a SwiftUI",
+      "de": "An SwiftUI antworten",
+      "ru": "Ответить в SwiftUI",
+      "ko": "SwiftUI로 회신"
+    },
+    "等待操作": {
+      "bo": "བཀོལ་སྤྱོད་ལ་སྒུག",
+      "en": "Waiting for input",
+      "ja": "操作待ち",
+      "fr": "En attente",
+      "es": "Esperando una acción",
+      "de": "Warte auf Eingabe",
+      "ru": "Ожидание действия",
+      "ko": "입력 대기 중"
+    },
+    "网页仅演示消息流程，不启动原生引擎。": {
+      "zh-TW": "網頁僅示範訊息流程，不啟動原生引擎。",
+      "bo": "དྲ་ངོས་ཀྱིས་འཕྲིན་ལམ་ཁོ་ན་སྟོན། མ་ལག་ངོ་མ་སྒོ་མི་ཕྱེ།",
+      "en": "This preview simulates messages without starting a native engine.",
+      "ja": "メッセージの流れのみを再現し、ネイティブエンジンは起動しません。",
+      "fr": "Simulation des messages sans moteur natif.",
+      "es": "Esta vista simula mensajes sin ejecutar un motor nativo.",
+      "de": "Diese Vorschau simuliert Nachrichten ohne native Engine.",
+      "ru": "Здесь показан обмен сообщениями без запуска нативного движка.",
+      "ko": "웹 미리보기는 네이티브 엔진 없이 메시지 흐름만 보여줍니다."
+    },
     "实用UI@Sys": {
       "zh-TW": "實用UI@Sys",
       "bo": "UI@Sys",
@@ -1081,6 +1181,50 @@ window.JobsPhoneData = {
       "de": "Offizielle Website oder eigene Adresse über das System öffnen",
       "ru": "Открытие официального сайта или другого адреса средствами системы",
       "ko": "시스템으로 공식 사이트 또는 사용자 지정 주소 열기"
+    },
+    "Flutter 双向通信": {
+      "zh-TW": "Flutter 雙向通訊",
+      "bo": "Flutter ཕྱོགས་གཉིས་འཕྲིན་གཏོང་",
+      "en": "Flutter messaging",
+      "ja": "Flutter 双方向通信",
+      "fr": "Communication avec Flutter",
+      "es": "Mensajes con Flutter",
+      "de": "Flutter-Nachrichten",
+      "ru": "Обмен с Flutter",
+      "ko": "Flutter 양방향 통신"
+    },
+    "向 Flutter 发送文本并接收回传": {
+      "zh-TW": "向 Flutter 傳送文字並接收回覆",
+      "bo": "Flutter ལ་ཡི་གེ་བསྐུར་ནས་ལན་ལེན།",
+      "en": "Send text to Flutter and receive a reply",
+      "ja": "Flutter にテキストを送り、返信を受け取る",
+      "fr": "Envoyer du texte à Flutter et recevoir une réponse",
+      "es": "Enviar texto a Flutter y recibir una respuesta",
+      "de": "Text an Flutter senden und Antwort empfangen",
+      "ru": "Отправить текст во Flutter и получить ответ",
+      "ko": "Flutter에 텍스트를 보내고 응답 받기"
+    },
+    "检查运行环境，启动 Unity 并与场景通信": {
+      "zh-TW": "檢查執行環境、啟動 Unity 並與場景通訊",
+      "bo": "ཁོར་ཡུག་བརྟག་ནས་ Unity སྒོ་ཕྱེ་སྟེ་འཕྲིན་གཏོང་།",
+      "en": "Check the runtime, launch Unity and message the scene",
+      "ja": "実行環境を確認し、Unity を起動してシーンと通信",
+      "fr": "Vérifier le moteur, lancer Unity et communiquer avec la scène",
+      "es": "Comprobar el entorno, iniciar Unity y comunicarse con la escena",
+      "de": "Laufzeit prüfen, Unity starten und mit der Szene kommunizieren",
+      "ru": "Проверить среду, запустить Unity и отправить сообщение сцене",
+      "ko": "실행 환경 확인, Unity 시작 및 씬과 통신"
+    },
+    "向本地网页发送消息，点网页按钮回传结果": {
+      "zh-TW": "向本機網頁傳送訊息，點網頁按鈕回傳結果",
+      "bo": "དྲ་ངོས་ལ་འཕྲིན་བསྐུར་ནས་མཐེབ་ལ་མནན་ཏེ་ལན་སྐུར།",
+      "en": "Send to the local page and tap its button to reply",
+      "ja": "ローカルページに送信し、ページのボタンで返信",
+      "fr": "Envoyer à la page locale et toucher son bouton pour répondre",
+      "es": "Enviar a la página local y responder desde su botón",
+      "de": "An die lokale Seite senden und dort per Taste antworten",
+      "ru": "Отправить на локальную страницу и ответить кнопкой на ней",
+      "ko": "로컬 페이지에 메시지를 보내고 웹 버튼으로 회신"
     },
     "PDF 预览": {
       "zh-TW": "PDF 預覽",

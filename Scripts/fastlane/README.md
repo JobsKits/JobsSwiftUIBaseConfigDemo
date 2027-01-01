@@ -50,7 +50,7 @@ launcher='./Scripts/fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fast
 
 默认使用 PATH 中的 Fastlane。缺少时可用 [**Homebrew**](https://brew.sh/) 执行 `brew install fastlane fzf`。若选择 [**Bundler**](https://bundler.io/)，先在本目录按 [Gemfile](./Gemfile) 执行 `bundle install`，再设置 `JOBS_FASTLANE_BUNDLE=1` 调用启动器。直接使用工具时在本目录执行 `fastlane lanes` 或 `fastlane ios version`，无需初始化。任务已禁用自动重写本说明。
 
-宿主工作区和 Scheme 都使用 `JobsSwiftUIBaseConfigDemo`。若 `Podfile.lock` 与 `Pods/Manifest.lock` 缺失或不一致，先按[项目说明](../../README.md)在项目根目录处理 [**CocoaPods**](https://cocoapods.org/) 依赖。体检不代装依赖、不验证证书。模拟器优先选已启动的 iPhone，否则选设备列表中最后一台可用 iPhone。指定设备可设 `JOBS_STABILITY_SIMULATOR` 为 `xcrun simctl list devices available` 中的 iPhone UDID。
+宿主工作区和 Scheme 都使用 `JobsSwiftUIBaseConfigDemo`。若 `Podfile.lock` 与 `Pods/Manifest.lock` 缺失或不一致，先按[项目说明](../../README.md)在项目根目录处理 [**CocoaPods**](https://cocoapods.org/) 依赖。体检不代装依赖、不验证证书。可将 `JOBS_STABILITY_SIMULATOR` 设为 `xcrun simctl list devices available` 中的 iPhone 或 iPad UDID。指定的设备不可用时会报错并停止。未指定时优先选已启动的 iPhone，其次为已启动的 iPad。均未启动时选最后一台可用 iPhone，没有 iPhone 时选最后一台可用 iPad。
 
 主工程没有 XCTest 测试目标。`test` 在 Mac 临时目录用 `swiftc` 和 `momc` 编译[三组隔离测试](../../Tests/README.md)，退出时移除临时产物。此项独立于 Pods。
 

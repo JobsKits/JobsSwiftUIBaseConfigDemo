@@ -1,0 +1,2 @@
+// 只有准备好的配置才提供搜索路径，主应用 target 继承 CocoaPods 的原有设置。
+#include? "build/host/Available.xcconfig"

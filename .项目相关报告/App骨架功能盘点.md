@@ -52,17 +52,45 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：194（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：211（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<span id="swiftui-bridges"></span>**2026-12-31 · 跨端通信和控件修饰符**
+
+[功能注册表](../JobsSwiftUIBaseConfigDemo/DemoFeature.swift)统一接入「实用UI@Sys」、组件速览、搜索和最近使用。Debug 42 项，Release 41 项，均含 `jobsRemoteKits` 与下列三项。原有最近使用仍按 ID 去重，保留最多 30 项。消息、回传和输入草稿不写入最近记录，不新增偏好键或设备权限。
+
+| 入口和源码 | 默认值、操作和生命周期 | 构建与降级 |
+| --- | --- | --- |
+| [Flutter 双向通信](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@Flutter/JobsFlutterDemoView/JobsFlutterDemoView.swift) · `flutterBridge` | 默认 `Hello, Jobs!`。每次打开清空上次结果，为弹层创建独立[控制器和通道](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@Flutter/JobsFlutterPage/JobsFlutterPage.swift)。收到 `ready` 后发 `open`，只接受当前请求的 `result`。初次握手和确认限时 12 秒。取消不回传，关闭时移除处理器和超时任务，草稿与结果随宿主页释放 | [准备脚本和 Dart 入口](../my_flutter/README.md)提供模拟器 Debug 与真机框架。模拟器 Release 或未准备时显示接入说明 |
+| [Unity as a Library](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@Unity/JobsUnityDemoView/JobsUnityDemoView.swift) · `unityBridge` | 默认 `Hello, Unity!`。进程内共用一个[会话](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@Unity/JobsUnitySession/JobsUnitySession.swift)。场景就绪后发送，8 秒未收到回传时提示检查 `JobsBridge`。同一窗口场景的底栏可重发或卸载返回。卸载回调前禁止重复启动，彻底退出后需重启 App。最后一次回传留在进程内，下次启动引擎时清空 | [框架适配](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@Unity/JobsUnityFramework/JobsUnityFramework.swift)仅在真机动态加载。模拟器或缺包时可检查，禁止启动。Debug 缺本仓包时可取相邻 Flutter 靶场预编译包。Release 只用[本仓指定包](../Unity/README.md#runtime) |
+| [SwiftUI ↔ JavaScript](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebBridgeDemoView/WebBridgeDemoView.swift) · `webBridge` | 默认 `Hello, WebKit!`。非空文本上限 200 个 UTF-16 码元。发出后显示编号，网页按钮每次回传递增计数，换消息清零。[会话](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebBridgeDemoView/WebBridgeSession.swift)核对主框架、来源、编号与原文，加载或发送超时 10 秒可重试 | [本地网页](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/WebBridgeDemoView/WebBridgePage.swift)只加载内置 HTML，使用非持久数据存储。退出时停止加载、清理脚本和消息处理器、取消计时，页面状态随视图释放 |
+
+[JobsSwiftUIControls](../JobsSwiftUIBaseConfigDemo/JobsSwiftUIControls/JobsSwiftUIControls.swift)扩展主应用的 `View`，不新增组件包、路由或持久化。Flutter 和 Unity 页使用默认启用的 `byPrimaryAction`，Unity 额外判断框架与输入状态，并用 `byField` 的默认完成键收起焦点。另有标题、卡片、导航栏三个入口，参数和默认值见[控件对照](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/README.md#swiftui-controls)。后三项仅核对源码和编译。入口、代理、注册表和三类接入示例的导入和基础语法省去重复说明，保留与启动时机、窗口和数据流有关的注释。控件定义与对应教学片段一致，应用行为和持久化不变。
+
+**本轮验证**　iPhone 17 Pro 模拟器、iOS 27.3、Debug 下三项 XCUITest 通过。Flutter 编辑并回传 `2026`，再打开并取消。内置网页实际执行 JavaScript，点击网页按钮后原生收到回传。Unity 确认真机提示、重新加载和禁止启动。Release 模拟器构建通过。同一构建目录停用和恢复 Flutter 均通过，已核对二进制链接和包内框架。[搜索路径配置](../my_flutter/JobsFlutter.xcconfig)仅对已准备的切片生效。无签名 arm64 真机 Debug 构建包含 `Flutter.framework`、`App.framework` 和 `UnityFramework.framework`。真机 Release 构建通过，保留 Flutter 与 App 两个框架，未带入邻仓 Unity。
+
+**验证边界**　[官网预览](../.官网/README.md)的 15 组交互测试通过，包含 320 像素窄屏 200 字符输入、390 和 1280 像素宽度下搜索后点入。官网仅模拟流程。未在真机验证 Unity 场景启动、脚本回传、旋转及卸载重进，也未确认邻仓场景带有[配套脚本](../Unity/README.md#bridge)。本轮未执行全量冻结巡检，保留既有巡检基线和下方各批次证据。
+
+**2026-12-31 · iPad 窗口适配**　[主应用和 Widget](../JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 的 Debug 与 Release 均已有设备族 `1,2`，主应用声明 iPad 四方向。iPadOS 26 起，[首页](../JobsSwiftUIBaseConfigDemo/DemoListView.swift)用系统导航栏避开三色窗口控件。其余系统与 iPhone 沿用原顶栏。窗口缩放时菜单按当前按钮重新定位。[模态展示](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/PresentationDemoView.swift)将浮层宽度限制在 320 点以内，高度不足时滚动。弹层状态归当前视图，退出不保留，不增加偏好键。
+
+**实测**　Xcode 27.3 下用独立副本编译 Debug arm64，核对 App 和 Widget 设备族及主应用四方向。iPad Pro 11 英寸（M5）模拟器上通过两项独立界面测试。首页从竖屏切至横屏，实点抽屉与遮罩，巡检路由分别打开并关闭 Popover、Sheet 和全屏面板。从 834 × 1210 拖至 375 × 499 后实点右侧菜单与左侧抽屉，再从首页列表进入模态示例，打开 Popover、关闭并返回。截图确认窗口控件与左侧菜单分开。
+
+**验证边界**　上轮界面测试在副本内映射共享依赖路径，随后按下方组件迁移记录刷新原工作区。[Fastlane](../Scripts/fastlane/README.md) 选机逻辑通过 9 项检查，含真实模拟器列表中的 iPad UDID。官网保留手机示例和原路由，站点校验通过。未验真机、旧系统、全部页面或签名分发。
 
 2026-12-27 · [iOS OCR 构建](../BUILD.bazel) 已从仓内共享源码独立生成 XCFramework，并通过真机 arm64 与模拟器 arm64、x86_64 的 C 接口和 ONNX Runtime 链接检查。仅涉及构建输入，识别入口、界面、默认值、存储和生命周期不变。本轮未作该宿主的设备识别验收。
 
-**共享组件路径**　[依赖声明](../Podfile.deps)优先读取同级 Swift UIKit 工程的 `JobsModules/`，旧版回退到 `JobsByPods/`。本工程的本地组件、页面入口、默认值、存储与生命周期保持原样。已核对六个共享 Pod 在新、旧及双目录下的路径，并复核[工作流](../.github/workflows/build_simulator_app.yml)固定提交的稀疏检出、依赖图及站点导出。本次未重新构建 SwiftUI 应用。
+**SwiftUI 构建入口与组件路径**　[构建入口](../build-ios.command)默认依次准备 OCR、按锁文件安装依赖、编译 Debug 宿主并核对 15 个本地组件。完整和快速模式保留原有 `build/`，Bazel 准备步骤跳过 PIF、网络探测和辅助任务。注册表由[依赖图](../.官网/Dependencies/graph.json)生成。[独立示例](../Bazel/App/BUILD.bazel)仅链接 11 个纯 Swift 组件及两个资源包，保留主工作区。组件目录迁移不新增 App 路由、偏好、权限或存储。
 
-**集合字面量**　[主工程](../JobsSwiftUIBaseConfigDemo/)和[自有组件](../JobsByPods/README.md)的多元素 `Set`、`Array` 逐项对齐，嵌套项按各自层级排版。首页路由、交互、默认值、存储和生命周期未变。Swift 解析、格式复查与隔离的 arm64 模拟器 Debug 构建通过。原工作区的两份锁文件只有 Podfile 校验值不同，隔离副本按既有安装清单验证，原件保留。未复测界面和真机。
+**Bazel 验证**　CocoaPods 按锁文件安装，35 项版本和组件校验值不变，主工程文件保持原样。原工作区的 15 个本地组件和 6 个共享组件均能定位，完整宿主通过 `//:app_modules` 编译并核对本地框架，消息列表与两个依赖的单库构建、全部 15 个组件的批量构建均通过，逐个核对产物。独立工程可列出 3 个 Scheme。[三组测试](../Tests/README.md)通过 129 个断言。完整宿主、独立示例均在 iPad Pro 11 英寸（M5）27.3 模拟器安装并启动，检查宿主浅色和深色首页。两种安装包均含设备族 1、2 和 iPad 四方向。官网离线预览核对 10 种语言、3 种宽度和 39 条路由，本地导出 15 个组件与 6 个共享入口。沿用已有 OCR 二进制，未重编 Rust、签名发布或触发远端工作流。
 
-<span id="component-sites"></span>**[SwiftUI/JobsByPods](../JobsByPods/.官网/index.html)**　15 个本地组件和 6 个共享组件。[汇总页生成器](../JobsByPods/.官网/生成目录.mjs)从当前工程清单与各组件资料读取统计，支持 Three.js 分类环图、搜索、排序、卡片与列表切换。[扇区标注](../JobsByPods/.官网/Directory.js)随扇区移动，常显分类数量和占目录总数的百分比，筛选不改变分母。已在离线 Chrome 逐项核对三维和平面模式的读数与点击筛选。桌面 Chrome 断网实测 320、375、912、1440 像素布局、主题、无 WebGL 回退和所有卡片新标签页跳转。筛选仅保留在当前页面。[组件说明](../JobsByPods/README.md)列出站点和接入方式。自建组件从各包 `.官网/index.html` 离线打开，顶栏并排选择主题和语言，默认跟随系统，浏览器允许时在本地保留两项偏好。页头显示清单名。Three.js 演示响应具体操作，离屏暂停，没有 WebGL 时仍可用按钮。卡片居中，标题不编号，清单按来源分色链接官网和 GitHub。正文按主题常显，代码块单独折叠和复制。README 与官网按 `AGENTS.md` 同步，`.官网/验证记录.json` 提供评分依据。已在桌面 Chrome 验证离线加载、宽窄布局、演示状态、图表和复制接口。SwiftUI 的 15 个本地组件累计通过 36 项 XCTest。新增 7 个站点的 14 项由 iPhone 17 模拟器在 iOS 27.3 上独立复测，共享组件沿用源工程记录。主应用与真机另验。使用 Swift UIKit 工程的[生成器](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/Scripts/组件官网.mjs/README.md)复验。接入示例在宽窄屏均先展示安装，再展示调用。README 与官网的闭包正文逐层缩进。调用代码右上角的「体验调用」打开本页 Three.js 模拟，关闭后焦点回到按钮。演示状态不持久化。离线核对本目录下 21 处体验入口的开关、操作反馈、折叠状态和无 WebGL 回退。[Pages 工作流](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/actions/runs/51934659900) 已部署并核对线上页面和目录跳转。
+**真机巡检**　[独立工具](../Scripts/ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)可选 iPhone 或 iPad。仍要求系统 17 及以上、已配对、已连接、开启开发者模式，签名和执行确认流程不变。使用 15 组模拟元数据检查筛选和设备标签，未连接真机巡检。
 
-**2026-12-27 官网主题与语言**　[工程首页](../.官网/index.html)实测 320、390、768、1080、1360 像素宽度，检查三项主题、十种语言、刷新恢复及存储受限时的操作。[组件站控件](../JobsByPods/.官网/Language.js)和[离线词典](../JobsByPods/.官网/LanguageData.js)覆盖目录与子页。桌面浏览器断网逐页打开本地导出的 16 页，在 375 像素下切换中英文及明暗外观。目录、本地数据库组件另验十语切换和 1300 像素刷新恢复，目录支持按译文搜索。组件标题和导航支持十语，简介有简中、繁中和英文，技术长文、部分演示和图表保留原文。本轮未发布或验证真机。
+**共享组件路径**　[依赖声明](../Podfile.deps)优先读取同级 Swift UIKit 工程的 `JobsModules/`，旧版回退到 `JobsByPods/`。本工程的本地组件、页面入口、默认值、存储与生命周期保持原样。已核对六个共享 Pod 在新、旧及双目录下的路径，并复核[工作流](../.github/workflows/build_simulator_app.yml)固定提交的稀疏检出、依赖图及站点导出。
+
+**集合字面量**　[主工程](../JobsSwiftUIBaseConfigDemo/)和[自有组件](../JobsModules/README.md)的多元素 `Set`、`Array` 逐项对齐，嵌套项按各自层级排版。首页路由、交互、默认值、存储和生命周期未变。Swift 解析、格式复查与隔离的 arm64 模拟器 Debug 构建通过。原工作区的两份锁文件只有 Podfile 校验值不同，隔离副本按既有安装清单验证，原件保留。未复测界面和真机。
+
+<span id="component-sites"></span>**[SwiftUI/JobsModules](../JobsModules/.官网/index.html)**　15 个本地组件和 6 个共享组件。[汇总页生成器](../JobsModules/.官网/生成目录.mjs)从当前工程清单与各组件资料读取统计，支持 Three.js 分类环图、搜索、排序、卡片与列表切换。[扇区标注](../JobsModules/.官网/Directory.js)随扇区移动，常显分类数量和占目录总数的百分比，筛选不改变分母。已在离线 Chrome 逐项核对三维和平面模式的读数与点击筛选。桌面 Chrome 断网实测 320、375、912、1440 像素布局、主题、无 WebGL 回退和所有卡片新标签页跳转。筛选仅保留在当前页面。[组件说明](../JobsModules/README.md)列出站点和接入方式。自建组件从各包 `.官网/index.html` 离线打开，顶栏并排选择主题和语言，默认跟随系统，浏览器允许时在本地保留两项偏好。页头显示清单名。Three.js 演示响应具体操作，离屏暂停，没有 WebGL 时仍可用按钮。卡片居中，标题不编号，清单按来源分色链接官网和 GitHub。正文按主题常显，代码块单独折叠和复制。README 与官网按 `AGENTS.md` 同步，`.官网/验证记录.json` 提供评分依据。已在桌面 Chrome 验证离线加载、宽窄布局、演示状态、图表和复制接口。SwiftUI 的 15 个本地组件累计通过 36 项 XCTest。新增 7 个站点的 14 项由 iPhone 17 模拟器在 iOS 27.3 上独立复测，共享组件沿用源工程记录。主应用与真机另验。使用 Swift UIKit 工程的[生成器](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/Scripts/组件官网.mjs/README.md)复验。接入示例在宽窄屏均先展示安装，再展示调用。README 与官网的闭包正文逐层缩进。调用代码右上角的「体验调用」打开本页 Three.js 模拟，关闭后焦点回到按钮。演示状态不持久化。离线核对本目录下 21 处体验入口的开关、操作反馈、折叠状态和无 WebGL 回退。[Pages 工作流](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/actions/runs/51934659900) 已部署并核对线上页面和目录跳转。
+
+**2026-12-27 官网主题与语言**　[工程首页](../.官网/index.html)实测 320、390、768、1080、1360 像素宽度，检查三项主题、十种语言、刷新恢复及存储受限时的操作。[组件站控件](../JobsModules/.官网/Language.js)和[离线词典](../JobsModules/.官网/LanguageData.js)覆盖目录与子页。桌面浏览器断网逐页打开本地导出的 16 页，在 375 像素下切换中英文及明暗外观。目录、本地数据库组件另验十语切换和 1300 像素刷新恢复，目录支持按译文搜索。组件标题和导航支持十语，简介有简中、繁中和英文，技术长文、部分演示和图表保留原文。本轮未发布或验证真机。
 
 首页导航核对日期为 2026-11-24。本文记录 App 骨架增量及各阶段验证证据，当前首页、侧滑和搜索接线汇总于 [首页 UI 对齐](#swiftui-home-ui-alignment)。
 
@@ -74,11 +102,13 @@ Xcode 27.3 Debug 构建与 95 项时钟断言通过。iOS 27.3 Duo 模拟器运�
 
 | 入口 | 行为与默认值 | 生命周期 | 源码 |
 | --- | --- | --- | --- |
-| 功能实验室 → 九宫格 | 默认编辑，静态图、动图和开屏视频拼成示例。最多九项，编辑时末尾可添加，支持拖动换位、拖入删除区和补位动画。图片缩放、视频静音和上下拖退使用共享浏览器 | 资源与编辑状态随页面存在，选入的临时视频随资源释放 | [演示](<../JobsSwiftUIBaseConfigDemo/Demo@九宫格/JobsMediaGridDemoView/JobsMediaGridDemoView.swift>) · [独立模块](../JobsByPods/JobsSwiftUIMediaGrid@Pods/README.md) |
+| 功能实验室 → 九宫格 | 默认编辑，静态图、动图和开屏视频拼成示例。最多九项，编辑时末尾可添加，支持拖动换位、拖入删除区和补位动画。图片缩放、视频静音和上下拖退使用共享浏览器 | 资源与编辑状态随页面存在，选入的临时视频随资源释放 | [演示](<../JobsSwiftUIBaseConfigDemo/Demo@九宫格/JobsMediaGridDemoView/JobsMediaGridDemoView.swift>) · [独立模块](../JobsModules/JobsSwiftUIMediaGrid@Pods/README.md) |
 | 功能实验室 → 朋友圈 | 默认正文折叠，媒体使用只读九宫格。显示时分，横排操作条点外或滚动时收起；点赞后可取消，评论使用系统键盘 | 状态按帖子保存在当前页面，刷新保留互动，退出后重新进入加载样例。媒体随包可离线使用，视频复用 `welcome_video.mp4` | [演示](<../JobsSwiftUIBaseConfigDemo/Demo@朋友圈/JobsMomentsDemoView/JobsMomentsDemoView.swift>) |
-| 九宫格添加和头像来源 | 使用复制同步的 `JobsPhotoSourceSheet`。面板从屏幕底部展示摄像机 Emoji、相册选项和独立取消区，九宫格补充照片或视频说明。选中来源后先收起面板，再打开系统选择器。 | 选择面板状态与当前展示同生命周期。媒体暂存、相机权限和类型由宿主各自处理。 | [来源面板](../JobsByPods/JobsPhotoSourceSheet@Pods/Core/JobsPhotoSourceSheet.swift) |
+| 九宫格添加和头像来源 | 使用复制同步的 `JobsPhotoSourceSheet`。面板从当前窗口底部展示摄像机 Emoji、相册选项和独立取消区。矮窗口中可滚动来源选项，取消按钮固定在底部安全区。九宫格补充照片或视频说明。选中来源后先收起面板，再打开系统选择器。 | 选择面板状态与当前展示同生命周期。媒体暂存、相机权限和类型由宿主各自处理。 | [来源面板](../JobsModules/JobsPhotoSourceSheet@Pods/Core/JobsPhotoSourceSheet.swift) |
 
 完整 iOS 模拟器 App 编译成功，`JobsSwiftUIMediaGrid` Stability 两项通过。已在 iPhone 17 Pro 的 iOS 27.2 模拟器打开两个页面检查首屏，并切到深色核对朋友圈作者名和正文。已确认图片、动图及视频文件进入 App 包，拍照与录制用途写入应用权限说明。相机拍摄、实际音视频播放和触感反馈待设备核验。
+
+2026-12-31，iPad Pro 11 英寸（M5）模拟器独立运行 [JobsPhotoSourceSheet 的 5 项测试](../JobsModules/JobsPhotoSourceSheet@Pods/Tests/JobsPhotoSourceSheetStabilityTests/JobsPhotoSourceSheetStabilityTests.swift)，全部通过。用例将容器缩至 375 × 160，确认来源可滚动、取消可见，再将宽度恢复到 834 点。共享的 [JobsSwiftBaseDefines](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBaseDefines@Pods/README.md) 从调用视图所在窗口读取尺寸，沿用组件声明，不新增持久化。
 
 图文草稿样式来源面板同步后，iOS 27.2 模拟器 App 构建成功，`JobsPhotoSourceSheet` 的 4 项 Stability 通过，覆盖自定义文案、📷 和可选副标题、全宽与安全区、动作注册和重复展示。真机相机待验。
 
@@ -206,13 +236,13 @@ Root限定实际界面补验（2026-11-16，iPhone18Pro／iOS27.2）：逻辑最
 
 ## <span id="jobs-toc-heading-12" data-jobs-toc="v2">Rust OCR 独立 Demo 接线（2026-11-16）</span><!-- jobs-toc:heading-end -->
 
-入口为“实用UI@Sys → Rust OCR 离线识别”，页面位于 `JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/RustOCRDemoView.swift`，核心本地 Pod 归 `JobsByPods/JobsRustOCR@Pods`。内置真实样例／选照片、识别／取消、结果与空态重试均已接线；图片和结果仅页面内存，离开取消并忽略过期回调，十语与宿主三主题同步。缺模块明确错误，不冒充识别成功。完整规范 SDK 已装配，原 workspace arm64 模拟器构建成功；专用 iPhone 17 Pro／iOS 27.2 真实样例已识别 35 行、1326 字符，约 603 ms，原图／入口／完成状态截图与 JSON 已保存。另已通过 iPhoneOS ARM64 真机目标编译／链接；无签名导出被既有 Save Build IPA 保护拒绝，总退出码 65，未签名 App 不能直接安装、未在真机运行。完整十语三主题交互及极端字号仍待验。详细入口、行为、默认、生命周期和证据位置见[OCR 接入盘点](./RustOCR接入盘点.md)。
+入口为“实用UI@Sys → Rust OCR 离线识别”，页面位于 `JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/RustOCRDemoView.swift`，核心本地 Pod 归 `JobsModules/JobsRustOCR@Pods`。内置真实样例／选照片、识别／取消、结果与空态重试均已接线；图片和结果仅页面内存，离开取消并忽略过期回调，十语与宿主三主题同步。缺模块明确错误，不冒充识别成功。完整规范 SDK 已装配，原 workspace arm64 模拟器构建成功；专用 iPhone 17 Pro／iOS 27.2 真实样例已识别 35 行、1326 字符，约 603 ms，原图／入口／完成状态截图与 JSON 已保存。另已通过 iPhoneOS ARM64 真机目标编译／链接；无签名导出被既有 Save Build IPA 保护拒绝，总退出码 65，未签名 App 不能直接安装、未在真机运行。完整十语三主题交互及极端字号仍待验。详细入口、行为、默认、生命周期和证据位置见[OCR 接入盘点](./RustOCR接入盘点.md)。
 
 ## 六、<span id="mixed-script-source-20261117">中英混排核心与源码状态</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-当前[随仓源码](<../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../JobsProds/JobsOCR/.项目相关报告/混排回归/README.md>)。
+当前[随仓源码](<../JobsModules/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../JobsProds/JobsOCR/.项目相关报告/混排回归/README.md>)。
 
-本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
+本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../JobsModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
 
 ## 七、<span id="app-jump-20261123">应用间跳转、首页标识与 Widget</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -253,9 +283,9 @@ Root限定实际界面补验（2026-11-16，iPhone18Pro／iOS27.2）：逻辑最
 | 资产 | 当前接线、默认值与生命周期 | Swift/UIKit 参照和差异 | 源码 |
 | --- | --- | --- | --- |
 | 首页与导航 | 启动进入功能实验室，左上菜单与右上搜索独立，标题图标及两行文案按整页中心布局。设置、关于、最近使用、世界时钟和 Demo 共用类型化导航路径。导航及抽屉开合状态由当前窗口持有。浮钟默认停靠右下角，第一组组头完整展示。 | 参照 UIKit 导航的图标、标题、副标题和左右动作。SwiftUI 用单一 `NavigationStack` 承载页面。 | [首页列表](../JobsSwiftUIBaseConfigDemo/DemoListView.swift) · [导航壳](../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift) |
-| 抽屉 Pod | 功能实验室左上点按或左缘拖动打开。点击遮罩或反向拖动收起，选择菜单项后先收起，再打开目标页。只在首页允许开启手势。默认左侧半屏、内容跟随，设置可切为固定。偏好键 `JobsSwiftUIBaseConfigDemo.sideDrawerContentMode`，记录在 UserDefaults。打开菜单时隐藏首页浮钟。 | Pod 支持上、下、左、右方向、比例、动画、跟随／固定、交互阈值与手势开启条件。UIKit 个人中心的用户信息、崩溃日志是独立业务页，SwiftUI 菜单承载最近使用、设置与关于。 | [侧滑 Pod](../JobsByPods/JobsSwiftUISideDrawer@Pods/) · [设置](../JobsSwiftUIBaseConfigDemo/AppSettingsView.swift) |
+| 抽屉 Pod | 功能实验室左上点按或左缘拖动打开。点击遮罩或反向拖动收起，选择菜单项后先收起，再打开目标页。只在首页允许开启手势。默认左侧半屏、内容跟随，设置可切为固定。偏好键 `JobsSwiftUIBaseConfigDemo.sideDrawerContentMode`，记录在 UserDefaults。打开菜单时隐藏首页浮钟。 | Pod 支持上、下、左、右方向、比例、动画、跟随／固定、交互阈值与手势开启条件。UIKit 个人中心的用户信息、崩溃日志是独立业务页，SwiftUI 菜单承载最近使用、设置与关于。 | [侧滑 Pod](../JobsModules/JobsSwiftUISideDrawer@Pods/) · [设置](../JobsSwiftUIBaseConfigDemo/AppSettingsView.swift) |
 | 组头与组件速览 | 「实用UI@Sys」默认展开，「组件速览」是独立分组且默认折叠。两组均可手动切换，组头和展开内容共用宽度、背景与圆角轮廓。实际 Demo 返回时按现有偏好收缩，站内非 Demo 目的页返回保留状态。展开状态属视图内存，普通 Demo 排序继续使用 `JobsSwiftUIBaseConfigDemo.demoFeatureOrder`。 | 参照 `RootFoldTableCell` 的 14 pt 圆角、64 pt 组头基准、16 pt 内容留白和主副标题层级。SwiftUI 用列表行与动态字号，速览仍为自适应网格。 | [首页列表](../JobsSwiftUIBaseConfigDemo/DemoListView.swift) · [速览](../JobsSwiftUIBaseConfigDemo/Demos/Section@组件速览/DemoGalleryGrid.swift) |
-| 独立搜索 Pod | 首页右上进入，打开后自动聚焦。空输入显示历史或占位，输入变化即时筛选，支持清除输入、无结果状态、删除单项历史或清空历史。搜索提交或结果选择时保存历史，选择后进入真实 Demo，返回恢复搜索页会话。搜索历史默认空，通过 `JobsSwiftUIBaseConfigDemo.demoSearchHistory` 存放于 UserDefaults，最近在前，去重且最多 20 条。 | 参照 Swift 的筛选、历史及结果跳转。SwiftUI 独立推页，查询状态与首页排序和展开集合分开。 | [搜索 Pod](../JobsByPods/JobsSwiftUISearcher@Pods/) · [App 搜索页](../JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift) |
+| 独立搜索 Pod | 首页右上进入，打开后自动聚焦。空输入显示历史或占位，输入变化即时筛选，支持清除输入、无结果状态、删除单项历史或清空历史。搜索提交或结果选择时保存历史，选择后进入真实 Demo，返回恢复搜索页会话。搜索历史默认空，通过 `JobsSwiftUIBaseConfigDemo.demoSearchHistory` 存放于 UserDefaults，最近在前，去重且最多 20 条。 | 参照 Swift 的筛选、历史及结果跳转。SwiftUI 独立推页，查询状态与首页排序和展开集合分开。 | [搜索 Pod](../JobsModules/JobsSwiftUISearcher@Pods/) · [App 搜索页](../JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift) |
 | 依赖 | 自维护侧滑和搜索通过 `Podfile.deps` 的本地 path 声明供 Debug／Release 共用。 | UIKit 基准由原 Swift 工程维护。SwiftUI 通过自己的 Pod API 管理交互。 | [依赖清单](../Podfile.deps) |
 
 ### <span id="jobs-toc-heading-18" data-jobs-toc="v2">10.1、验证状态 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
@@ -272,7 +302,7 @@ Root限定实际界面补验（2026-11-16，iPhone18Pro／iOS27.2）：逻辑最
 | 入口 | 源码行为与状态 | 源码 |
 | --- | --- | --- |
 | 公共导航 | 普通 Demo 右上角进入同一个菜单，白天／黑夜／跟随系统用图标和短标题，设置页继续在正文切换。普通导航标题采用统一字号，默认返回项按当前 App 语言刷新。沿用主题和语言偏好。当前清单没有 Excel、用户与设备信息及图片编码三项入口。 | [DemoHomeView.swift](<../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift>) |
-| 首页搜索与抽屉 | 搜索空态有图标。抽屉打开后顶部显示 App 图标和 Documents 创建时间，按设备时区格式化为 `yyyy.MM.dd HH:mm:ss`，菜单图标统一使用系统蓝。Documents 创建时间可随恢复和迁移变化。抽屉原手势及持久设置继续生效。 | [JobsSwiftUISearcher.swift](<../JobsByPods/JobsSwiftUISearcher@Pods/Core/JobsSwiftUISearcher/JobsSwiftUISearcher.swift>) · [DemoHomeView.swift](<../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift>) |
+| 首页搜索与抽屉 | 搜索空态有图标。抽屉打开后顶部显示 App 图标和 Documents 创建时间，按设备时区格式化为 `yyyy.MM.dd HH:mm:ss`，菜单图标统一使用系统蓝。Documents 创建时间可随恢复和迁移变化。抽屉原手势及持久设置继续生效。 | [JobsSwiftUISearcher.swift](<../JobsModules/JobsSwiftUISearcher@Pods/Core/JobsSwiftUISearcher/JobsSwiftUISearcher.swift>) · [DemoHomeView.swift](<../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift>) |
 | 数据库目录 | 首页数据库入口打开三项独立列表，分别为 FMDB、Realm 与 Core Data。FMDB 和 Realm 提供新增、实时查询、重命名与删除，各自保存到 Application Support 的独立文件，进入或回到前台时刷新。Core Data 沿用原模型和同页说明。iPhone 13／iOS 27.2 模拟器已从真实目录实测两种数据库的新增、搜索、改名、重启读取与删除，Core Data 同页说明回归通过。 | [DemoFeature.swift](<../JobsSwiftUIBaseConfigDemo/DemoFeature.swift>) · [FMDBDemoStore.swift](<../JobsSwiftUIBaseConfigDemo/Persistence/FMDBDemoStore/FMDBDemoStore.swift>) · [RealmDemoStore.swift](<../JobsSwiftUIBaseConfigDemo/Persistence/RealmDemoStore/RealmDemoStore.swift>) · [CoreDataDemoView.swift](<../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/CoreDataDemoView.swift>) |
 | 首页区组编号 | 数据库、实用 UI 与组件速览默认按此顺序排列。用组头拖动柄拖到另一组，落定后编号从 1 连续重算，`JobsSwiftUIBaseConfigDemo.homeSectionOrder` 按稳定组标识保存。Demo 行继续独立排序。组标题可换行，数量保持单行。iPhone 13 模拟器已验真实拖动、即时编号、重启恢复及移动后数据库入口。 | [DemoListView.swift](<../JobsSwiftUIBaseConfigDemo/DemoListView.swift>) |
 | 输入框与系统弹框 | 密码输入使用随主题变化的高对比占位。系统弹框继续使用原生确定与取消，页面不再保留底部结果行。两个页面已通过 iOS 模拟器 SDK 类型检查。 | [InputFieldsDemoView.swift](<../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/InputFieldsDemoView.swift>) · [AlertDialogDemoView.swift](<../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/AlertDialogDemoView.swift>) |
@@ -286,8 +316,8 @@ SwiftUI 最终 Debug arm64 模拟器构建通过并生成模拟器 IPA。iOS 27.
 
 | 条目 | 行为、默认与持久化 | 验证 | 源码 |
 | --- | --- | --- | --- |
-| SEARCH-1126 搜索历史 | 行尾仅显示红色垃圾桶图标，VoiceOver 仍读出删除动作与关键词。点按或滑动可单删，点关键词提交搜索。清空历史需要确认，弹窗左侧「清空」、右侧「取消」。历史默认空，沿用 `JobsSwiftUIBaseConfigDemo.demoSearchHistory`，最近在前，去重且最多 20 条。输入属于当前搜索页会话。 | 2026-11-29 iPhone 17e／iOS 27.2 XCUITest 实测图标读屏名称、单删保留邻项、按钮左右位置、取消保留历史及确认后清空。 | [JobsSwiftUISearcher.swift](<../JobsByPods/JobsSwiftUISearcher@Pods/Core/JobsSwiftUISearcher/JobsSwiftUISearcher.swift>) · [DemoSearchView.swift](<../JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift>) |
-| DRAWER-1126 首页抽屉开启范围 | 功能实验室首页允许从左缘打开抽屉。推入子页、独立搜索或模态页时将边缘返回交给子页导航，抽屉展开后可点遮罩或反向拖动关闭。 `JobsSwiftUIBaseConfigDemo.sideDrawerContentMode` 保存抽屉模式，缺省使用内容跟随。抽屉显隐和待跳转目标属于当前首页。 | 使用 iPhone 13／iOS 27.2 通过首页打开抽屉、数据库两层逐级左缘返回、搜索页返回以及返回首页后再开。 | [DemoHomeView.swift](<../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift>) · [JobsSwiftUISideDrawer.swift](<../JobsByPods/JobsSwiftUISideDrawer@Pods/Core/JobsSwiftUISideDrawer.swift>) |
+| SEARCH-1126 搜索历史 | 行尾仅显示红色垃圾桶图标，VoiceOver 仍读出删除动作与关键词。点按或滑动可单删，点关键词提交搜索。清空历史需要确认，弹窗左侧「清空」、右侧「取消」。历史默认空，沿用 `JobsSwiftUIBaseConfigDemo.demoSearchHistory`，最近在前，去重且最多 20 条。输入属于当前搜索页会话。 | 2026-11-29 iPhone 17e／iOS 27.2 XCUITest 实测图标读屏名称、单删保留邻项、按钮左右位置、取消保留历史及确认后清空。 | [JobsSwiftUISearcher.swift](<../JobsModules/JobsSwiftUISearcher@Pods/Core/JobsSwiftUISearcher/JobsSwiftUISearcher.swift>) · [DemoSearchView.swift](<../JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift>) |
+| DRAWER-1126 首页抽屉开启范围 | 功能实验室首页允许从左缘打开抽屉。推入子页、独立搜索或模态页时将边缘返回交给子页导航，抽屉展开后可点遮罩或反向拖动关闭。 `JobsSwiftUIBaseConfigDemo.sideDrawerContentMode` 保存抽屉模式，缺省使用内容跟随。抽屉显隐和待跳转目标属于当前首页。 | 使用 iPhone 13／iOS 27.2 通过首页打开抽屉、数据库两层逐级左缘返回、搜索页返回以及返回首页后再开。 | [DemoHomeView.swift](<../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift>) · [JobsSwiftUISideDrawer.swift](<../JobsModules/JobsSwiftUISideDrawer@Pods/Core/JobsSwiftUISideDrawer.swift>) |
 
 同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../.项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
 
@@ -299,7 +329,7 @@ iOS 27.2 模拟器构建通过。实测三个动作、搜索输入框、连续�
 
 ## 十一、<span id="voice-playback-20261127">语音消息播放</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-功能实验室可搜索「语音消息与倍速播放」。预置合成语音和本机临时录音共享播放面板。倍速按钮直接循环 1×／2×／3×／5×，初始为 1×，速度保留在当前页。横拖波形或用无障碍步进定位时沿用播放或暂停状态。麦克风授权后录制 M4A，结束后加入列表，从行尾左滑可删。后台或系统音频中断结束当前播放／录制，删除当前条先停播，退出页面清理演示文件。[SwiftUI 本地 Pod](../JobsByPods/JobsSwiftUIVoicePlayback@Pods/README.md) · [Demo](<../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@语音消息播放/JobsVoicePlaybackDemoView/JobsVoicePlaybackDemoView.swift>)
+功能实验室可搜索「语音消息与倍速播放」。预置合成语音和本机临时录音共享播放面板。倍速按钮直接循环 1×／2×／3×／5×，初始为 1×，速度保留在当前页。横拖波形或用无障碍步进定位时沿用播放或暂停状态。麦克风授权后录制 M4A，结束后加入列表，从行尾左滑可删。后台或系统音频中断结束当前播放／录制，删除当前条先停播，退出页面清理演示文件。[SwiftUI 本地 Pod](../JobsModules/JobsSwiftUIVoicePlayback@Pods/README.md) · [Demo](<../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@语音消息播放/JobsVoicePlaybackDemoView/JobsVoicePlaybackDemoView.swift>)
 
 2026-11-27 使用 Xcode 27.2 构建完整 `.xcworkspace`。历史验收包含未签名的 `Debug-iphoneos` arm64 和 iOS 27.2 模拟器构建。本轮在 iPhone 17（iOS 27.2 模拟器）实测 1×→2×→3×→5×→1×、5×实际进度、从波形中段开播、暂停时拖拽定位、系统麦克风授权、录音回放、左滑删除后停止播放。已核对删除或退出页面后临时目录无本轮新增录音残留。本轮未进行真机操作验收。
 
@@ -307,11 +337,11 @@ iOS 27.2 模拟器构建通过。实测三个动作、搜索输入框、连续�
 
 2026-11-28 增量：组件限制下拉高度。完整数据源含视频时关闭自动翻页，当前页的视频仍可播放，纯图片轮播遵从宿主的自动翻页开关。一次展开完成触发触觉及由 Demo 注入的短促声；收起、离页、退后台停止媒体。更新后的源已随工作区编译，动作与声效交互仍待实触。
 
-功能实验室可搜索「下拉头像为轮播图」。顶部头像位于导航栏下方，点圆形头像打开底部照片来源弹层，相册和相机同组，红底白字的取消独立成组。相册使用系统照片选择器，接收照片和本地视频。照片更新当前头像，原头像加入历史。视频复制到本次会话的临时目录，置于轮播首位并展开播放，删除、离页时清理。照相使用系统相机权限。下拉展开后可左右翻页、长按删除。上滑收起时把当前可见的历史项设为当前头像，应用退至后台或离开时收起。默认提供静态图、GIF 和含 AAC 音轨的 H.264。示例变更只保留到离页，媒体展开使用矩形裁切。[SwiftUI 本地 Pod](../JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md) · [照片来源 Pod](../JobsByPods/JobsPhotoSourceSheet@Pods/README.md) · [Demo](../JobsSwiftUIBaseConfigDemo/JobsAvatarHistoryDemoView/JobsAvatarHistoryDemoView.swift)
+功能实验室可搜索「下拉头像为轮播图」。顶部头像位于导航栏下方，点圆形头像打开底部照片来源弹层，相册和相机同组，红底白字的取消独立成组。相册使用系统照片选择器，接收照片和本地视频。照片更新当前头像，原头像加入历史。视频复制到本次会话的临时目录，置于轮播首位并展开播放，删除、离页时清理。照相使用系统相机权限。下拉展开后可左右翻页、长按删除。上滑收起时把当前可见的历史项设为当前头像，应用退至后台或离开时收起。默认提供静态图、GIF 和含 AAC 音轨的 H.264。示例变更只保留到离页，媒体展开使用矩形裁切。[SwiftUI 本地 Pod](../JobsModules/JobsSwiftUIAvatarHistory@Pods/README.md) · [照片来源 Pod](../JobsModules/JobsPhotoSourceSheet@Pods/README.md) · [Demo](../JobsSwiftUIBaseConfigDemo/JobsAvatarHistoryDemoView/JobsAvatarHistoryDemoView.swift)
 
 2026-11-27 从完整 `.xcworkspace` 通过 `Debug-iphoneos` arm64 与 iOS 27.2 arm64 模拟器构建。完整模拟器 App 已打包 GIF 与无声音轨的 H.264 样例。实际 Demo 路由 `avatarHistory` 的 XCUITest 验证下拉展开、横滑选中 GIF、上推恢复后当前头像为选中的 GIF，1 项通过。结果保存在本机 `DeviceFinal.xcresult` 与 `AvatarSwiftUIRealApp.xcresult`，实机交互待验。
 
-当前用 `JobsSwiftUIAvatarVideo` 接入视频页。样片首次分块复制显示实际字节进度，完整文件自动播放，右上角喇叭可开关内置音轨，默认静音。样片和播放器状态随当前 Demo 管理。切页和收起使播放器失活，离页清理缓存。公开组件和 Demo 通过类型检查及完整工作区的 Simulator arm64 构建。包内视频同时含 H.264 和 AAC。独立 iPhone 17e／iOS 27.2 的 XCUITest 已验证实际 Demo 下拉、翻至视频页、默认静音、开启与关闭声音，以及翻离视频后隐藏喇叭，1 项通过。真机听感和连接实际服务时的下载过程待验。[播放器](../JobsByPods/JobsSwiftUIAvatarHistory@Pods/README.md)
+当前用 `JobsSwiftUIAvatarVideo` 接入视频页。样片首次分块复制显示实际字节进度，完整文件自动播放，右上角喇叭可开关内置音轨，默认静音。样片和播放器状态随当前 Demo 管理。切页和收起使播放器失活，离页清理缓存。公开组件和 Demo 通过类型检查及完整工作区的 Simulator arm64 构建。包内视频同时含 H.264 和 AAC。独立 iPhone 17e／iOS 27.2 的 XCUITest 已验证实际 Demo 下拉、翻至视频页、默认静音、开启与关闭声音，以及翻离视频后隐藏喇叭，1 项通过。真机听感和连接实际服务时的下载过程待验。[播放器](../JobsModules/JobsSwiftUIAvatarHistory@Pods/README.md)
 
 隔离验收副本延长了样片的分块间隔，模拟较慢的下载。独立模拟器的 XCUITest 捕获到“下载中 33%”和对应进度条，然后验证视频开始播放与喇叭开关，1 项通过。正式 Demo 保留原有分块间隔。
 
@@ -323,15 +353,15 @@ iOS 27.2 模拟器构建通过。实测三个动作、搜索输入框、连续�
 
 功能实验室的列表、搜索和组件速览均可进入「联系人字母索引」。SwiftUI 宿主管理导航和语言，使用共享视图控制器展示本地联系人、拼音及字母分组。列表从导航栏下方的安全区开始。右侧 A–Z / # 索引在可见区纵向居中，紧凑布排，短屏随可用高度收缩。点按或沿索引拖动会定位并显示带尖头的气泡，松手收起气泡。当前分组字形放大 15%，触摸范围按字母格保持一致。调试浮标进入此页时避开索引和气泡，离页恢复原拖动范围。
 
-每行圆形头像展示姓名的第一个完整字符，样例含字母、汉字、数字和组合 Emoji。点头像或同行任一处都会经过 `contactSelectionHandler`，Demo 用当前姓名显示两秒提示，VoiceOver 同步播报。初始显示列表开头；选区和提示由当前页面持有，提示在离页时清空，无数据持久化。[Demo](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/JobsContactIndexDemoView.swift) · [本地 Pod](../JobsByPods/JobsContactIndex@Pods/README.md)
+每行圆形头像展示姓名的第一个完整字符，样例含字母、汉字、数字和组合 Emoji。点头像或同行任一处都会经过 `contactSelectionHandler`，Demo 用当前姓名显示两秒提示，VoiceOver 同步播报。初始显示列表开头；选区和提示由当前页面持有，提示在离页时清空，无数据持久化。[Demo](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/JobsContactIndexDemoView.swift) · [本地 Pod](../JobsModules/JobsContactIndex@Pods/README.md)
 
-2026-12-04，联系人头像的文字和背景色由共享 `JobsAvatarInitials` 计算。原联系人接口继续转发到该组件。空名称显示 `#`，组合字符保留完整字形，背景色按完整且规范化的名字计算。[头像工具](../JobsByPods/JobsAvatarInitials@Pods/Core/JobsAvatarInitials.swift) · [联系人入口](../JobsByPods/JobsContactIndex@Pods/Core/JobsContactIndexView/JobsContactIndexView.m)
+2026-12-04，联系人头像的文字和背景色由共享 `JobsAvatarInitials` 计算。原联系人接口继续转发到该组件。空名称显示 `#`，组合字符保留完整字形，背景色按完整且规范化的名字计算。[头像工具](../JobsModules/JobsAvatarInitials@Pods/Core/JobsAvatarInitials.swift) · [联系人入口](../JobsModules/JobsContactIndex@Pods/Core/JobsContactIndexView/JobsContactIndexView.m)
 
 2026-11-29 完整 `.xcworkspace` 的 Debug arm64 模拟器构建通过。在 iPhone 17e／iOS 27.2 黑夜模式经 XCUITest 核对导航栏下方的列表与索引居中、头像点击提示及自动消失、拖动 A 到 Q、点按 # 查看数字和组合 Emoji、点按 A 返回首段。截图也确认英文和汉字圆形头像。本轮 1 项通过，实体设备待复测。
 
 ## 十四、<span id="app-door-20261128">登录与注册</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-功能实验室列表、搜索与组件速览提供「登录与注册」。默认登录，支持注册和忘记密码。输入框聚焦且有内容时可清除，密码可切换可见性，点击用户名高亮建议填入样例账户。注册校验重复密码，忘记密码使用本地验证码样例，宿主负责异步提交并可返回字段错误。凭据只在当页持有，切换模式或离页清理密码及验证码，并取消未完成提交。[本地 Pod](../JobsByPods/JobsSwiftUIAppDoor@Pods/README.md) · [Demo](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/JobsAppDoorDemoView.swift)
+功能实验室列表、搜索与组件速览提供「登录与注册」。默认登录，支持注册和忘记密码。输入框聚焦且有内容时可清除，密码可切换可见性，点击用户名高亮建议填入样例账户。注册校验重复密码，忘记密码使用本地验证码样例，宿主负责异步提交并可返回字段错误。凭据只在当页持有，切换模式或离页清理密码及验证码，并取消未完成提交。[本地 Pod](../JobsModules/JobsSwiftUIAppDoor@Pods/README.md) · [Demo](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/JobsAppDoorDemoView.swift)
 
 2026-11-28 已通过 Pods 安装、工程目标检查及完整工作区 Debug iOS Simulator 构建。已在独立 iPhone 17 Pro／iOS 27.2 模拟器打开实际认证 Demo，核对默认登录画面、各模式入口、密码眼与署名。XCUITest 覆盖空提交提示、用户名建议、录入密码、显隐、清除、注册确认框和找回密码验证码入口，1 项通过。声效及触感待真机验收。
 
@@ -339,7 +369,7 @@ iOS 27.2 模拟器构建通过。实测三个动作、搜索输入框、连续�
 
 功能实验室列表、搜索与组件速览提供「消息」总入口。点「一般站内信消息」推入原生 SwiftUI 列表，导航栏下保留 6 pt 留白。默认 20 条本地样例，支持下拉刷新、加载至 60 条、预览详情、编辑选择、排序与批量删除。[入口和普通列表](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/JobsMessageListDemoView.swift)
 
-「进阶系统消息页面」通过 SwiftUI 模态承载本地 `JobsAdvancedMessageList`。宿主固定使用原生表格，加载 24 条本地样例，清空后隐藏工具栏。编辑和完成使用图标。复选框、表格／网格 Cell、侧滑和长按由组件调用方配置。当前入口启用左滑删除，长按可置顶、取消置顶与删除。删除确认左侧红底白字「删除」，右侧「取消」。数据和操作状态随当前演示窗口，关闭后重置。[本地 Pod](../JobsByPods/JobsAdvancedMessageList@Pods/README.md) · [侧滑 Pod](../JobsByPods/JobsListCellSwipeActions@Pods/README.md) · [长按菜单 Pod](../JobsByPods/JobsListCellContextMenu@Pods/README.md)
+「进阶系统消息页面」通过 SwiftUI 模态承载本地 `JobsAdvancedMessageList`。宿主固定使用原生表格，加载 24 条本地样例，清空后隐藏工具栏。编辑和完成使用图标。复选框、表格／网格 Cell、侧滑和长按由组件调用方配置。当前入口启用左滑删除，长按可置顶、取消置顶与删除。删除确认左侧红底白字「删除」，右侧「取消」。数据和操作状态随当前演示窗口，关闭后重置。[本地 Pod](../JobsModules/JobsAdvancedMessageList@Pods/README.md) · [侧滑 Pod](../JobsModules/JobsListCellSwipeActions@Pods/README.md) · [长按菜单 Pod](../JobsModules/JobsListCellContextMenu@Pods/README.md)
 
 首版在 iPhone 17e／iOS 27.2 通过 XCUITest，覆盖普通列表导航栏下方位置、进阶表格、编辑选中、确认按钮的左右顺序、取消保留、确认删除、关闭返回及重新打开恢复样例。当前 SwiftUI 抽屉提供最近使用、设置和关于。
 
@@ -365,17 +395,17 @@ Xcode 27.2 在 iPhone 17／iOS 27.2 模拟器上实跑全部 13 套 `Stability` 
 
 ## <span id="jobs-mobile-db">离线消息恢复与确认去重</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-2026-12-15，[**JobsMobileDB**](<../JobsByPods/JobsMobileDB@Pods/README.md>) 0.1.0-dev，由 [**CocoaPods**](https://cocoapods.org/) 按[依赖清单](../Podfile.deps)接入[本地模块](../JobsByPods/JobsMobileDB@Pods/JobsMobileDB.podspec)，内置 [**SQLite**](https://www.sqlite.org/) 3.53.0。仅限明文样例。
+2026-12-15，[**JobsMobileDB**](<../JobsModules/JobsMobileDB@Pods/README.md>) 0.1.0-dev，由 [**CocoaPods**](https://cocoapods.org/) 按[依赖清单](../Podfile.deps)接入[本地模块](../JobsModules/JobsMobileDB@Pods/JobsMobileDB.podspec)，内置 [**SQLite**](https://www.sqlite.org/) 3.53.0。仅限明文样例。
 
 | 资产 | 入口与行为 | 源码或证据 |
 | --- | --- | --- |
-| 入口与显示 | 首页 → 数据库 → [**JobsMobileDB**](<../JobsByPods/JobsMobileDB@Pods/README.md>)。复用首页导航栈，用分段选择器切换账号。沿用宿主语言、语义色和动态字号 | [注册](<../JobsSwiftUIBaseConfigDemo/DemoFeature.swift>) · [页面](<../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemoView.swift>) · [十语资源](<../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemo.json>) |
+| 入口与显示 | 首页 → 数据库 → [**JobsMobileDB**](<../JobsModules/JobsMobileDB@Pods/README.md>)。复用首页导航栈，用分段选择器切换账号。沿用宿主语言、语义色和动态字号 | [注册](<../JobsSwiftUIBaseConfigDemo/DemoFeature.swift>) · [页面](<../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemoView.swift>) · [十语资源](<../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemo.json>) |
 | 默认与持久化 | 进入时读取账号 A，首次为空。A、B 各自在应用私有目录 `Application Support/JobsMobileDBDemo` 持有独立文件。每页 50 条，按编号倒序。重置需确认，只清空当前账号的样例和待发队列 | [调用与释放](<../JobsSwiftUIBaseConfigDemo/Demos/Section@数据库/JobsMobileDBDemoView/JobsMobileDBDemoStore.swift>) |
 | 线程与生命周期 | 独立执行器调用，页面退出时取消消费结果。操作期间冻结重复触发，释放每次响应缓冲区。每次写入后关库重开核对。应用终止后再进页面仍能读到待发 1 条 | [冷启动](./JobsMobileDB/cold.png) |
 | 预期与实测 | 生成 1,000 条并离线发一条。重启后总数 1,001，待发 1，已发送 0。重复确认后待发 0、已发送 1，总数不变。回滚、翻页、切 B 为 0、切回 A 为 1,001、确认重置清零和返回均通过 | [双确认](./JobsMobileDB/ack.png) · [实测记录](./JobsMobileDB/实测记录.tsv) |
 | 独立压测 | 同一设备在独立库生成 10,000 条、关库重开并核对，核心返回 72.40 ms。页面仍显示账号 A 的 1,001 条。耗时包含数据库操作和核对，不含界面绘制，单次样本不代表真机性能 | [压测结果](./JobsMobileDB/bench.png) |
 
-[模块测试](../JobsByPods/JobsMobileDB@Pods/Tests/JobsMobileDBStabilityTests/JobsMobileDBStabilityTests.swift)覆盖重复提交、重开和无效请求。应用通过 `JobsMobileDBKit` 访问同一份原生库。上表为首轮界面实测。[本地组件复验](./JobsMobileDB/CocoaPods.json)通过。按[锁文件](../Podfile.lock)安装后，调试和发布配置均完成模拟器构建、打包、四个数据库符号与十语资源核验，组件测试各通过 2 项。调试版从注册路由直达演示页，核实了离线发送、终止进程后恢复、重开与双确认。
+[模块测试](../JobsModules/JobsMobileDB@Pods/Tests/JobsMobileDBStabilityTests/JobsMobileDBStabilityTests.swift)覆盖重复提交、重开和无效请求。应用通过 `JobsMobileDBKit` 访问同一份原生库。上表为首轮界面实测。[本地组件复验](./JobsMobileDB/CocoaPods.json)通过。按[锁文件](../Podfile.lock)安装后，调试和发布配置均完成模拟器构建、打包、四个数据库符号与十语资源核验，组件测试各通过 2 项。调试版从注册路由直达演示页，核实了离线发送、终止进程后恢复、重开与双确认。
 
 此前在隔离副本中使用 [**Xcode**](https://developer.apple.com/xcode/) 27.2（27B52），调试构建，iPhone 17 模拟器，[**iOS**](https://developer.apple.com/ios/) 27.2（24B8117），arm64。使用临时 [**XCUITest**](https://developer.apple.com/documentation/xcuiautomation) 从首页点击，逐步记录界面与耗时。首次不终止应用时独立压测耗时 51.06 ms，表内采用补测冷启动后的那轮结果。工作流文件已通过 [**actionlint**](https://github.com/rhysd/actionlint) 1.7.12。远端同一提交运行、真机、十种语言与全部主题的逐组合检查待验。
 
@@ -383,7 +413,7 @@ Xcode 27.2 在 iPhone 17／iOS 27.2 模拟器上实跑全部 13 套 `Stability` 
 
 | 项目 | 资产与核对方式 |
 | --- | --- |
-| 入口 | [首页「实用UI@Sys」或「组件速览」](<../JobsSwiftUIBaseConfigDemo/DemoFeature.swift>) → JobsRemoteKits → [练习页面](<../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@JobsRemoteKits/JobsRemoteDemoView.swift>)。复用 Swift 基础工程 JobsByPods 的 JobsSwiftDSL。 |
+| 入口 | [首页「实用UI@Sys」或「组件速览」](<../JobsSwiftUIBaseConfigDemo/DemoFeature.swift>) → JobsRemoteKits → [练习页面](<../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@JobsRemoteKits/JobsRemoteDemoView.swift>)。复用 Swift 基础工程 JobsModules 的 JobsSwiftDSL。 |
 | 默认与操作 | 初始未共享。开始后只看，点击画布应被拦截。申请后可拒绝或允许 30 秒，获准点击显示坐标。收回或过期后点击重新拦截。 |
 | 数据与退出 | 仅用[本地页面](<../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/Demo@JobsRemoteKits/JobsRemoteKitsDemo.html>)中的 [**WebAssembly**](https://webassembly.org/) 核心。状态不落库，停止或离开页面后清除练习画面。无需账号、网络、录屏、相机或麦克风权限。 |
 | 差异 | 练习桌面在 [**WebKit**](https://developer.apple.com/documentation/webkit) 内执行。没有系统输入、跨设备传输或原生采集。页面内容为简体中文，支持明暗主题。 |
@@ -400,7 +430,7 @@ Xcode 27.2 在 iPhone 17／iOS 27.2 模拟器上实跑全部 13 套 `Stability` 
 | [机内搜索](../.官网/phone.js) | 2026-12-28 从右上菜单进入，默认历史或空态。回车及点击结果保存最近 20 条，单删或确认清空。返回结果保留输入，退出搜索后再进显示历史。对照 [DemoSearchView](../JobsSwiftUIBaseConfigDemo/DemoSearchView/DemoSearchView.swift)，按默认登记顺序查译后的标题与副标题。词典缺项按应用规则回退英语。关键词忽略大小写去重。十语 39 项、1,449 个关键词在两种宽度和两台手机共 5,796 次匹配，结果、顺序与显示文字均与原生搜索代码一致。已测桌面和模拟触控，未复测真机。 |
 | 持久化和退出 | 默认跟随官网外观，悬浮时间可见，抽屉半屏跟随。普通 Demo 返回默认收缩，可在设置中关闭。两处浏览器演示分别保存设置、最近 30 项、搜索历史和排序，存储不可用时仅保留本页状态。普通示例编辑内容在页面内存中，返回后停止计时并释放文件预览。 |
 | 运行差异 | [JobsRemoteKits](../.官网/Phone/Remote.html)复用本仓离线授权练习，离页卸载。PDF 仅本机选文件预览，OCR 回放固定样本文字。示例数据库、音频进度和设备行为采用本地模拟，原始示例文字保留原文。39 项均可查看示例内容或操作。 |
-| [组件官网版本范围](../JobsByPods/.官网/index.html) | 目录含 15 个本地站和 6 个共享链接。系统下限显示为区间，共享项沿用来源站。[目录生成器](../JobsByPods/.官网/生成目录.mjs)在生成或渲染时处理，精确版本保留原值，无新增设置或持久化。已核对本地导出和 320、375、1280 像素宽度下的区间显示，未发布。 |
+| [组件官网版本范围](../JobsModules/.官网/index.html) | 目录含 15 个本地站和 6 个共享链接。系统下限显示为区间，共享项沿用来源站。[目录生成器](../JobsModules/.官网/生成目录.mjs)在生成或渲染时处理，精确版本保留原值，无新增设置或持久化。已核对本地导出和 320、375、1280 像素宽度下的区间显示，未发布。 |
 | 实验结果 | Chrome 对全部目录 ID 开页和返回，桌面检查搜索、抽屉与外观，350 像素宽核对无整页横向溢出。另实测步进、开关及切换语言后数值保留、离线授权练习启停。路由可达不代表每项业务行为均等效，未逐页对照真机，也未验证线上部署。 |
 
 <a id="🔚" href="#前言">返回首页</a>

@@ -1,1 +1,6 @@
-module(name = "jobs_ocr_consumer")
+module(name = "jobs_swiftui_base_config_demo")
+
+bazel_dep(name = "apple_support", version = "2.2.0")
+bazel_dep(name = "rules_apple", version = "4.5.3")
+bazel_dep(name = "rules_swift", version = "3.6.1")
+bazel_dep(name = "rules_xcodeproj", version = "4.1.0")

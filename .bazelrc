@@ -10,6 +10,18 @@ build --action_env=CARGO_HOME
 build --action_env=JOBS_OCR_ORT_ARCHIVE
 build --action_env=JOBS_OCR_CARGO_TARGET_DIR
 build --action_env=JOBS_OCR_OFFLINE
+build --action_env=JOBS_BAZEL_DERIVED_DATA
+build --action_env=JOBS_BAZEL_LOG_DIR
 build --action_env=LC_ALL
 build --action_env=LANG
 build --action_env=LC_COLLATE
+
+# Pods integration remains local. Cache declared Swift and Apple actions separately.
+build:ios --platforms=@apple_support//platforms:ios_sim_arm64
+build:ios --ios_multi_cpus=sim_arm64
+build:ios --ios_minimum_os=17.0
+build:ios --disk_cache=.jobs-bazel-cache
+build:ios --jobs=3
+
+# Also reuse the Xcode project generator toolchain across cold CI runners.
+build:rules_xcodeproj_generator --disk_cache=.jobs-bazel-cache

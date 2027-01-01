@@ -1,0 +1,21 @@
+name: jobs_swiftui_bridge
+description: A Flutter add-to-app page for JobsSwiftUIBaseConfigDemo.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+dependencies:
+  material_ui: ^1.11.1
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  module:
+    androidX: true
+    androidPackage: com.jobs.swiftui.bridge
+    iosBundleIdentifier: com.jobs.swiftui.bridge

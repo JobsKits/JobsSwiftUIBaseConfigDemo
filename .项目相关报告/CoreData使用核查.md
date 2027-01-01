@@ -58,7 +58,7 @@
 
 - [模型 contents](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/Resources/JobsSwiftBaseConfigDemo.xcdatamodeld/JobsSwiftBaseConfigDemo.xcdatamodel/contents) 第 2～4 行只有空 `model` 与 `<elements/>`，没有实体。
 - [AppDelegate.swift](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/启动入口/AppDelegate.swift) 的启动路径（第 79／131 行）和 `SA()`（第 250 行）未建立 Core Data 栈；[SceneDelegate.swift](../../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftBaseConfigDemo/启动入口/SceneDelegate.swift) 第 50／261 行的生命周期没有上下文保存。
-- 初次核查时，主工程及 Jobs 自建 `JobsByPods` 未找到 Core Data 导入、`NSPersistentContainer`／`NSManagedObjectContext`、fetch 或 `saveContext` 接线。因此彼时这份文件没有对应的数据库功能或 Demo；第三方、生成代码不作为 Jobs 已实现的依据。本段保留历史原因，不能用于判断本轮新增源码。
+- 初次核查时，主工程及 Jobs 自建 `JobsModules` 未找到 Core Data 导入、`NSPersistentContainer`／`NSManagedObjectContext`、fetch 或 `saveContext` 接线。因此彼时这份文件没有对应的数据库功能或 Demo；第三方、生成代码不作为 Jobs 已实现的依据。本段保留历史原因，不能用于判断本轮新增源码。
 
 ## 四、<span id="swiftui-demo">SwiftUI Demo 资产与操作</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

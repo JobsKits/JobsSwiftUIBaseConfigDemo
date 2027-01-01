@@ -18,12 +18,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 本目录收纳随工程使用的开发、安装和验证入口。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、脚本入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+- [Bazel 一键构建](./【MacOS】🚀Bazel一键构建.command/README.md)用于模拟器宿主、原生示例和独立 Xcode 工程。
 - [Fastlane 本地任务](./fastlane/README.md)提供环境检查、版本读取、测试、模拟器构建、签名归档和开发 IPA 导出，双击[启动器](./fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fastlane.command)选择。
 - [ScriptsByPods](./ScriptsByPods/README.md)提供 CocoaPods 选源、安装挂载和本地验收脚本。
 - [ScriptsByAI](./ScriptsByAI.command/README.md)提供当前项目的 Codex Skills 安装。普通 `pod install` 会在集成后调用，也可以从工程根目录手动运行 `./Scripts/ScriptsByAI.command/ScriptsByAI.command`。

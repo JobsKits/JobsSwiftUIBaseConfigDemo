@@ -373,6 +373,15 @@
           '<details open><summary>典型写法</summary><pre>@protocol Forkable &lt;NSObject&gt;\n@optional\n- (void)fork;\n@end\n\n@defs(Forkable)\n- (void)fork {\n    JobsLog(@"default implementation");\n}\n@end</pre></details>') +
           note('与宿主一样展示协议示例，不执行动态注入。')
       }
+      if (['flutterBridge', 'unityBridge', 'webBridge'].includes(id)) {
+        const target = {flutterBridge:'Flutter', unityBridge:'Unity', webBridge:'JavaScript'}[id]
+        const label = {flutterBridge:'发送给 Flutter', unityBridge:'发送到 Unity', webBridge:'发送到网页'}[id]
+        const sent = s.sent ? '#' + s.sent.id + ' · ' + s.sent.text : t('等待操作')
+        return note(tr('网页仅演示消息流程，不启动原生引擎。')) +
+          card('SwiftUI → ' + target, line('输入消息','Hello, ' + target + '!', 'text', 'maxlength="200"') + btn('bridgeSend',label)) +
+          card(target, '<output>' + escape(sent) + '</output>' + (s.sent ? btn('bridgeReply','回传给 SwiftUI') : '')) +
+          card(target + ' → SwiftUI',output() + btn('reset','重置'))
+      }
       if (!flutter && (id === 'jobsRemoteKits' || id === 'JobsRemoteDemoVC')) {
         return '<iframe class="jp-local" src="./Phone/Remote.html" title="JobsRemoteKits" sandbox="allow-scripts"></iframe>'
       }
@@ -823,6 +832,16 @@
         return
       } else if (command === 'demo') {
         switch (value) {
+          case 'bridgeSend': {
+            const input = find('[data-field="输入消息"]')
+            if (!input?.value.trim()) { input?.focus(); return }
+            s.sent = {id:(s.sent?.id ?? 0) + 1, text:input.value}
+            s.message = ''
+            break
+          }
+          case 'bridgeReply':
+            if (s.sent) s.message = '✓ #' + s.sent.id + ' · ' + s.sent.text
+            break
           case 'snap': s.raised = !s.raised; break
           case 'fillID': s['示例号码'] = '11010119000101001' + checkDigit('11010119000101001'); s.message = '已填入示例号码'; break
           case 'checkID': {

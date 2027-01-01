@@ -14,7 +14,7 @@
   "package": "JobsMobileDB",
   "packageManager": "CocoaPods",
   "module": "JobsMobileDBKit",
-  "localPath": "JobsByPods/JobsMobileDB@Pods",
+  "localPath": "JobsModules/JobsMobileDB@Pods",
   "podspecVersion": "0.1.0-dev",
   "cocoapods": "1.17.0",
   "installation": [

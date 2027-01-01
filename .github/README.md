@@ -19,7 +19,7 @@
 
 ## 二、<span id="verification">本机复现与测试范围</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-应用工程没有独立测试目标。工作流构建两种配置，组件测试另行运行。[JobsMobileDB](../JobsByPods/JobsMobileDB@Pods/README.md) 随本仓检出，按[依赖清单](../Podfile.deps)生成 `JobsMobileDB-Unit-Stability` 测试方案。[本地验证](../.项目相关报告/JobsMobileDB/CocoaPods.json)列明组件测试与宿主界面操作范围。构建通过只表示对应提交的两种配置可编译；Duo 的折叠姿态、分屏、安全区换边和浮钮交互仍需可用的模拟器或真机验收。任一构建或产物检查失败会保留失败结果。
+应用工程没有独立测试目标。工作流构建两种配置，组件测试另行运行。[JobsMobileDB](../JobsModules/JobsMobileDB@Pods/README.md) 随本仓检出，按[依赖清单](../Podfile.deps)生成 `JobsMobileDB-Unit-Stability` 测试方案。[本地验证](../.项目相关报告/JobsMobileDB/CocoaPods.json)列明组件测试与宿主界面操作范围。构建通过只表示对应提交的两种配置可编译；Duo 的折叠姿态、分屏、安全区换边和浮钮交互仍需可用的模拟器或真机验收。任一构建或产物检查失败会保留失败结果。
 
 本机复现时，在本仓副本的同级准备 `JobsBaseConfig@JobsSwiftBaseConfigDemo/`。变更共享 Pod 时，同步核对 [依赖声明](../Podfile.deps)、工作流中的提交与目录清单，以及锁文件的子规格、传递依赖和校验和。构建前先用仓内脚本生成 OCR 核心，再按锁文件安装。共享 Pod 的 `Package.swift` 仅供包管理器解析，[Podfile](../Podfile) 对误收清单的三个目标单独排除该文件。
 

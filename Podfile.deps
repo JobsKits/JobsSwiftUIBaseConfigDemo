@@ -5,17 +5,17 @@
 def jobsSwiftUIBaseConfigDemoPods
   pod 'FMDB'
   pod 'Realm'
-  jobs_rust_ocr_dir = File.join(__dir__, 'JobsByPods', 'JobsRustOCR@Pods')
+  jobs_rust_ocr_dir = File.join(__dir__, 'JobsModules', 'JobsRustOCR@Pods')
   if File.file?(File.join(jobs_rust_ocr_dir, 'JobsRustOCR.podspec')) &&
      !Dir.glob(File.join(jobs_rust_ocr_dir, '**', '*.xcframework', 'Info.plist')).empty?
-    pod 'JobsRustOCR',            :path => 'JobsByPods/JobsRustOCR@Pods',                :testspecs => ['Stability']
+    pod 'JobsRustOCR',            :path => 'JobsModules/JobsRustOCR@Pods',                :testspecs => ['Stability']
   end
   # CocoaPods 需要至少一个依赖才能完整走 install 生命周期；该本地 Pod 只作为脚本锚点，不在 App 业务代码中 import。
   pod 'JobsSwiftUICodeGraphHook', :path => 'Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook'
-  pod 'JobsSwiftUISideDrawer',    :path => 'JobsByPods/JobsSwiftUISideDrawer@Pods',      :testspecs => ['Stability']
-  pod 'JobsSwiftUISearcher',      :path => 'JobsByPods/JobsSwiftUISearcher@Pods',        :testspecs => ['Stability']
-  pod 'JobsSwiftUIAppDoor',       :path => 'JobsByPods/JobsSwiftUIAppDoor@Pods',         :testspecs => ['Stability']
-  pod 'JobsPhotoSourceSheet',     :path => 'JobsByPods/JobsPhotoSourceSheet@Pods',       :testspecs => ['Stability']
+  pod 'JobsSwiftUISideDrawer',    :path => 'JobsModules/JobsSwiftUISideDrawer@Pods',      :testspecs => ['Stability']
+  pod 'JobsSwiftUISearcher',      :path => 'JobsModules/JobsSwiftUISearcher@Pods',        :testspecs => ['Stability']
+  pod 'JobsSwiftUIAppDoor',       :path => 'JobsModules/JobsSwiftUIAppDoor@Pods',         :testspecs => ['Stability']
+  pod 'JobsPhotoSourceSheet',     :path => 'JobsModules/JobsPhotoSourceSheet@Pods',       :testspecs => ['Stability']
 
   # 保留清单中的完整路径供官网解析。只有旧版 Swift 基座仍使用 JobsByPods。
   swift_demo = File.expand_path('../JobsBaseConfig@JobsSwiftBaseConfigDemo', __dir__)
@@ -27,16 +27,16 @@ def jobsSwiftUIBaseConfigDemoPods
   pod 'JobsSwiftBaseDefines',     :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsSwiftBaseDefines@Pods'.sub('JobsModules', swift_modules)
   pod 'JobsTextTools',            :path => '../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/JobsTextTools@Pods'.sub('JobsModules', swift_modules)
 
-  pod 'JobsSwiftUIMediaGrid',     :path => 'JobsByPods/JobsSwiftUIMediaGrid@Pods',       :testspecs => ['Stability']
-  pod 'JobsSwiftUIAvatarHistory', :path => 'JobsByPods/JobsSwiftUIAvatarHistory@Pods',   :testspecs => ['Stability']
-  pod 'JobsSwiftUIVoicePlayback', :path => 'JobsByPods/JobsSwiftUIVoicePlayback@Pods',   :testspecs => ['Stability']
-  pod 'JobsAvatarInitials',       :path => 'JobsByPods/JobsAvatarInitials@Pods',         :testspecs => ['Stability']
-  pod 'JobsContactIndex',         :path => 'JobsByPods/JobsContactIndex@Pods',           :testspecs => ['Stability']
-  pod 'JobsMobileDB',             :path => 'JobsByPods/JobsMobileDB@Pods',               :testspecs => ['Stability']
-  pod 'JobsListCellSwipeActions', :path => 'JobsByPods/JobsListCellSwipeActions@Pods',   :testspecs => ['Stability']
-  pod 'JobsListCellContextMenu',  :path => 'JobsByPods/JobsListCellContextMenu@Pods',    :testspecs => ['Stability']
-  pod 'JobsAdvancedMessageList',  :path => 'JobsByPods/JobsAdvancedMessageList@Pods',    :testspecs => ['Stability']
-  pod 'JobsSwiftUIDebugPanel',    :path => 'JobsByPods/JobsSwiftUIDebugPanel@Pods',      :testspecs => ['Stability'], :configurations => ['Debug']
+  pod 'JobsSwiftUIMediaGrid',     :path => 'JobsModules/JobsSwiftUIMediaGrid@Pods',       :testspecs => ['Stability']
+  pod 'JobsSwiftUIAvatarHistory', :path => 'JobsModules/JobsSwiftUIAvatarHistory@Pods',   :testspecs => ['Stability']
+  pod 'JobsSwiftUIVoicePlayback', :path => 'JobsModules/JobsSwiftUIVoicePlayback@Pods',   :testspecs => ['Stability']
+  pod 'JobsAvatarInitials',       :path => 'JobsModules/JobsAvatarInitials@Pods',         :testspecs => ['Stability']
+  pod 'JobsContactIndex',         :path => 'JobsModules/JobsContactIndex@Pods',           :testspecs => ['Stability']
+  pod 'JobsMobileDB',             :path => 'JobsModules/JobsMobileDB@Pods',               :testspecs => ['Stability']
+  pod 'JobsListCellSwipeActions', :path => 'JobsModules/JobsListCellSwipeActions@Pods',   :testspecs => ['Stability']
+  pod 'JobsListCellContextMenu',  :path => 'JobsModules/JobsListCellContextMenu@Pods',    :testspecs => ['Stability']
+  pod 'JobsAdvancedMessageList',  :path => 'JobsModules/JobsAdvancedMessageList@Pods',    :testspecs => ['Stability']
+  pod 'JobsSwiftUIDebugPanel',    :path => 'JobsModules/JobsSwiftUIDebugPanel@Pods',      :testspecs => ['Stability'], :configurations => ['Debug']
 end
 
 # 目标工程。

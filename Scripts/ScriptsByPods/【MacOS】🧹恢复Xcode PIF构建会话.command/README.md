@@ -29,7 +29,7 @@
 
 > 当前总行数：38（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-脚本既可由 `Podfile` 的 `post_integrate` 在 `pod install` 写入工作区后自动调用，也可在终端独立诊断和恢复。
+脚本既可由 `Podfile` 的 `post_integrate` 在 `pod install` 写入工作区后自动调用，也可在终端独立诊断和恢复。[Bazel 准备依赖](../../../Bazel/workspace.rb)时通过 `JOBS_BAZEL_PREPARE=1` 跳过这一钩子，避免影响同时运行的 Xcode 工程。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、脚本行为 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

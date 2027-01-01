@@ -7,7 +7,7 @@
 
 #if DEBUG
 import UIKit
-import JobsSwiftUIDebugPanel  // SwiftUI 调试面板
+import JobsSwiftUIDebugPanel
 
 final class JobsSwiftUIDebugAppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {

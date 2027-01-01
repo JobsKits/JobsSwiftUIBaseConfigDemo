@@ -1,10 +1,16 @@
 load("//Bazel/OCR:defs.bzl", "jobs_ocr_ios")
-load("//Bazel/OCR:inputs.bzl", "jobs_ocr_inputs")
+load("//Bazel:commands.bzl", "workspace_tool")
 
-# Standalone iOS OCR support only. The host keeps its existing entry points.
-SDK = "JobsByPods/JobsRustOCR@Pods"
+exports_files(["Podfile", "Podfile.lock"])
+
+workspace_tool(name = "prepare")
+workspace_tool(name = "verify")
+workspace_tool(name = "modules")
+workspace_tool(name = "app")
+workspace_tool(name = "app_modules")
+workspace_tool(name = "tests")
 
 jobs_ocr_ios(
-    sdk = SDK,
-    srcs = jobs_ocr_inputs(SDK),
+    sdk = "JobsModules/JobsRustOCR@Pods",
+    srcs = ["//JobsModules:ocr_inputs"],
 )
