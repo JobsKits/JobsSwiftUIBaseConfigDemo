@@ -34,11 +34,11 @@ fs.writeFileSync(globalConfig, '');
 fs.copyFileSync(tool, stableConverter);
 const { cleanMarkdown, smudgeMarkdown } = await import(pathToFileURL(stableConverter).href);
 const files = [
-  'README.md', '.jobs-markdown-toc/README.md', 'JobsModules/JobsSwiftUIDebugPanel@Pods/README.md',
+  'README.md', '.jobs-markdown-toc/README.md', 'JobsSwiftModules/JobsSwiftUIDebugPanel@Pods/README.md',
   'Scripts/ScriptsByPods/README.md', 'Scripts/ScriptsByPods/codegraph_export_md.command/README.md',
   'Scripts/ScriptsByPods/codegraph_init.command/README.md', 'Scripts/ScriptsByPods/【MacOS】🌐CocoaPods源自动选择.command/README.md',
   'Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md',
-  'JobsModules/README.md',
+  'JobsSwiftModules/README.md',
   'Scripts/【MacOS】🚀Bazel一键构建.command/README.md',
 ];
 const sources = new Map(files.map((file, index) => [file, `# 文档 ${index + 1}\n\n[toc]\n\n## 第一章\n\n正文 ${file}。\n\n### 子章节\n\n末尾。\n`]));

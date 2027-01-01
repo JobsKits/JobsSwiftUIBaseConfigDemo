@@ -32,7 +32,7 @@
 | --- | --- |
 | 入口 | 实用UI@Sys → Rust OCR 离线识别 |
 | 页面源码 | `../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/RustOCRDemoView.swift` |
-| 核心归属 | `JobsModules/JobsRustOCR@Pods`，共享 Rust 核心的 Apple 封装 |
+| 核心归属 | `JobsSwiftModules/JobsRustOCR@Pods`，共享 Rust 核心的 Apple 封装 |
 | 输入 | 包内真实样例、相册照片、设备真实相机拍照；权限与真机验收见本批记录 |
 | 操作 | 开始离线识别；运行中改为取消；空态可重新加载 |
 | 输出 | 真实识别文本、耗时和核心版本；整页滚动、文本选择及快捷复制 |
@@ -78,7 +78,7 @@
 | 资产 | 当前合同 | 默认／持久化／生命周期与验证 |
 | --- | --- | --- |
 | 自有核心源码 | SDK 的 `Source/JobsOCR` 包含 Cargo 清单、锁文件、src、C接口、测试与许可 | 不依赖开发机外部OCR目录；源码可直接研究修改；六SDK的21份Source／Scripts／忽略规则逐字节同源，自检与Cargo.lock可见性已验 |
-| 构建入口 | [BuildRustOCR.command](<../JobsModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)；[参数及依赖](<../JobsModules/JobsRustOCR@Pods/Scripts/README.md>) | 先手动运行再执行原有pod install／构建；CI显式--non-interactive；源码变化后重新执行 |
+| 构建入口 | [BuildRustOCR.command](<../JobsSwiftModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)；[参数及依赖](<../JobsSwiftModules/JobsRustOCR@Pods/Scripts/README.md>) | 先手动运行再执行原有pod install／构建；CI显式--non-interactive；源码变化后重新执行 |
 | 本地产物 | `Frameworks/JobsOCRCore.xcframework` 的.a与 `.build-rust-ocr/` 缓存 | Git忽略；当前暂存中的自建.a精确移除并保留本地文件；不擅自重写历史 |
 | 第三方与模型 | 默认 Apple 全平台构建锁定 ONNX Runtime 1.24.2 CocoaPods 归档。iOS 流水线使用 `--ios-only`，锁定同版本 Microsoft NuGet 官方包 | 两种归档分别核验 SHA256。现有模型与许可随资源包提供，两个模式均支持使用已校验归档离线构建 |
 | 运行行为 | 既有入口、手动识别、取消、真实结果、错误重试、十语三主题 | 默认值、偏好和生命周期沿原合同，不新增假识别回退；本批实际构建及运行另记 |
@@ -87,7 +87,7 @@
 从本项目根目录构建核心：
 
 ```shell
-/bin/zsh "JobsModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command" --yes
+/bin/zsh "JobsSwiftModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command" --yes
 ```
 
 本批源码验证：共享包与Flutter iOS SDK副本均已实际用Rust1.95.0完成五Apple目标编译、组合XCFramework及原库保留；六SDK源码／脚本同源检查、自检、Cargo.lock不会被OC的*.lock误忽略、Git索引无自建.a均通过。21项核心测试与7组失败／迁移检查见共享OCR的源码交付报告；其它宿主本批UI改造后的构建及远端Workflow仍须各自验收，不外推上述构建。
@@ -116,8 +116,8 @@ SwiftUI：真实 iOS 27.2 Simulator SDK 独立 view＋model 类型检查通过�
 
 ## 六、<span id="mixed-script-source-20261117">中英混排核心与源码状态</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-当前[随仓源码](<../JobsModules/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../JobsProds/JobsOCR/.项目相关报告/混排回归/README.md>)。
+当前[随仓源码](<../JobsSwiftModules/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../JobsProds/JobsOCR/.项目相关报告/混排回归/README.md>)。
 
-本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../JobsModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
+本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../JobsSwiftModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
 
 <a id="🔚" href="#前言">返回前言</a>

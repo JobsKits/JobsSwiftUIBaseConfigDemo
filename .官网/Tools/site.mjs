@@ -7,8 +7,8 @@ import {Script} from 'node:vm'
 
 // 只从项目自己的 Git 属性与固定清单取交集。未登记的构建产物与离线缓存不参与发布。
 const root = fileURLToPath(new URL('../../', import.meta.url))
-const local = '../JobsModules/.官网/'
-const published = './JobsModules/'
+const local = '../JobsSwiftModules/.官网/'
+const published = './JobsSwiftModules/'
 const site = join(root, '.官网')
 const files = ['index.html','style.css','preferences.js','scene.js','explorer.js','Dependencies/graph.json']
 files.push('lab.js','lab.css','phone.js','phone.css')

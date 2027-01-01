@@ -70,6 +70,7 @@ JOBS_DEPLOYMENT_TARGET = '17.0'
 JOBS_DISABLE_SCRIPT_SANDBOXING = 'NO'
 
 platform :ios, "#{JOBS_DEPLOYMENT_TARGET}"
+project 'JobsSwiftUIBaseConfigDemo.xcodeproj'
 
 JOBS_SCRIPTS_BY_PODS_DIR = File.expand_path('Scripts/ScriptsByPods', __dir__)
 

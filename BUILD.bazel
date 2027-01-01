@@ -11,6 +11,6 @@ workspace_tool(name = "app_modules")
 workspace_tool(name = "tests")
 
 jobs_ocr_ios(
-    sdk = "JobsModules/JobsRustOCR@Pods",
-    srcs = ["//JobsModules:ocr_inputs"],
+    sdk = "JobsSwiftModules/JobsRustOCR@Pods",
+    srcs = ["//JobsSwiftModules:ocr_inputs"],
 )

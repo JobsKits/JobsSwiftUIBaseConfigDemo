@@ -318,7 +318,7 @@
       "reason": "真实拖放/拖动后断言绑定数值或实际排序；测试顺序使用独立偏好键。"
     },
     {
-      "source": "JobsModules/JobsSwiftUIDebugPanel@Pods/Core/JobsSwiftUIDebugOverlayView/JobsSwiftUIDebugOverlayView.swift",
+      "source": "JobsSwiftModules/JobsSwiftUIDebugPanel@Pods/Core/JobsSwiftUIDebugOverlayView/JobsSwiftUIDebugOverlayView.swift",
       "line": 117,
       "call": "let pan = UIPanGestureRecognizer.makeDebugPanel",
       "classification": "mappedGesture",
@@ -328,7 +328,7 @@
       "reason": "实际已挂载全局浮球，使用原GR/点击回调，真实frame/原面板开关AX状态/按钮消失作终态；无替代handler、不调整识别优先级。"
     },
     {
-      "source": "JobsModules/JobsSwiftUIDebugPanel@Pods/Core/JobsSwiftUIDebugOverlayView/JobsSwiftUIDebugOverlayView.swift",
+      "source": "JobsSwiftModules/JobsSwiftUIDebugPanel@Pods/Core/JobsSwiftUIDebugOverlayView/JobsSwiftUIDebugOverlayView.swift",
       "line": 119,
       "call": "let tap = UITapGestureRecognizer.makeDebugPanel",
       "classification": "mappedGesture",
@@ -338,7 +338,7 @@
       "reason": "实际已挂载全局浮球，使用原GR/点击回调，真实frame/原面板开关AX状态/按钮消失作终态；无替代handler、不调整识别优先级。"
     },
     {
-      "source": "JobsModules/JobsSwiftUIDebugPanel@Pods/Core/JobsSwiftUIDebugOverlayView/JobsSwiftUIDebugOverlayView.swift",
+      "source": "JobsSwiftModules/JobsSwiftUIDebugPanel@Pods/Core/JobsSwiftUIDebugOverlayView/JobsSwiftUIDebugOverlayView.swift",
       "line": 118,
       "call": "let longPress = UILongPressGestureRecognizer.makeDebugPanel",
       "classification": "mappedGesture",
@@ -359,13 +359,13 @@
     },
     {
       "capability": "摇动恢复调试浮球",
-      "source": "JobsModules/JobsSwiftUIDebugPanel@Pods/Core/JobsSwiftUIDebugOverlayView/JobsSwiftUIDebugOverlayView.swift",
+      "source": "JobsSwiftModules/JobsSwiftUIDebugPanel@Pods/Core/JobsSwiftUIDebugOverlayView/JobsSwiftUIDebugOverlayView.swift",
       "reason": "当前SwiftUI主App与该Pod没有motionShake监听或摇动恢复实现；原提示为长按隐藏至下次启动。三项真实触摸测试分别验证Pan/Tap/LongPress，不代表硬件运动测试或整个调试面板所有事件已通过。"
     }
   ],
   "scope": {
     "additionalGestureRoots": [
-      "JobsModules/JobsSwiftUIDebugPanel@Pods/Core"
+      "JobsSwiftModules/JobsSwiftUIDebugPanel@Pods/Core"
     ]
   },
   "knownDefects": [

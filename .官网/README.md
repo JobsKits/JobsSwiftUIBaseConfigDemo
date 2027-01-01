@@ -20,7 +20,7 @@
 
 > 当前总行数：23（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[主站](./index.html) · [组件目录](../JobsModules/.官网/index.html) · [数据底稿](./Dependencies/graph.json) · [项目规约](../AGENTS.md) · [Pages 工作流](../.github/workflows/website-pages.yml)
+[主站](./index.html) · [组件目录](../JobsSwiftModules/.官网/index.html) · [数据底稿](./Dependencies/graph.json) · [项目规约](../AGENTS.md) · [Pages 工作流](../.github/workflows/website-pages.yml)
 
 **[首屏手机](./index.html#overview) · [交互体验](./index.html#lab) · [直接试用示例](./index.html#lab/controlValues)**
 
@@ -40,7 +40,7 @@
 
 ## 一、<span id="sync">数据同步</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-来源为 `JobsModules/**/*.podspec · JobsSwiftUICodeGraphHook.podspec · Podfile.lock`。pod install 或 pod update 成功退出后读取最终锁文件。跳过、只读和失败路径保留上一版。
+来源为 `JobsSwiftModules/**/*.podspec · JobsSwiftUICodeGraphHook.podspec · Podfile.lock`。pod install 或 pod update 成功退出后读取最终锁文件。跳过、只读和失败路径保留上一版。
 
 在仓库根执行第一条命令生成，第二条只读检查。图谱未变时保留文件。双击主站时读取本地派生缓存，新检出可用 `node .官网/Tools/site.mjs --offline` 从底稿生成缓存，或直接在网页选取当前工程的 graph.json。HTTP 访问直接读取该 JSON。
 

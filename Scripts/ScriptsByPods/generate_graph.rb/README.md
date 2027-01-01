@@ -19,7 +19,7 @@
 
 [脚本](./generate_graph.rb) · [数据中心](../../../.官网/index.html) · [底稿](../../../.官网/Dependencies/graph.json)
 
-读取 JobsModules 的本地 Podspec 和 Scripts 下的 CodeGraph 挂载 Pod。共享组件从 Podfile.deps 与锁文件确认，保留外部仓库边界。post_integrate 注册成功退出回调，等锁文件写完后才更新。精简模式仍同步，跳过、只读、集成失败或锁文件缺失时保留上一版。 pod install 或 pod update 成功退出后读取最终锁文件。跳过、只读和失败路径保留上一版。
+读取 JobsSwiftModules 的本地 Podspec 和 Scripts 下的 CodeGraph 挂载 Pod。共享组件从 Podfile.deps 与锁文件确认，保留外部仓库边界。post_integrate 注册成功退出回调，等锁文件写完后才更新。精简模式仍同步，跳过、只读、集成失败或锁文件缺失时保留上一版。 pod install 或 pod update 成功退出后读取最终锁文件。跳过、只读和失败路径保留上一版。
 
 ## 一、<span id="run">从工程根核对</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

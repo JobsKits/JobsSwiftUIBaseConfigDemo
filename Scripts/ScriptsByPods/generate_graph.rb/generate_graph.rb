@@ -117,7 +117,7 @@ module PodGraph
   def declarations(root)
     specs = []
     # 业务组件与用于维持安装生命周期的本地锚点分开存放。
-    dirs = ['JobsModules', 'Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook'].map { |dir| File.join(root, dir) }
+    dirs = ['JobsSwiftModules', 'Scripts/ScriptsByPods/JobsSwiftUICodeGraphHook'].map { |dir| File.join(root, dir) }
     Find.find(*dirs.select { |dir| File.directory?(dir) }, ignore_error: false) do |path|
       next if path == root
 

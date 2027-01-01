@@ -48,12 +48,12 @@ jobs:
           path: JobsBaseConfig@JobsSwiftBaseConfigDemo
           persist-credentials: false
           sparse-checkout: |
-            JobsModules/JobsGetWindow@Pods
-            JobsModules/JobsMediaGrid@Pods
-            JobsModules/JobsSwiftBaseDefines@Pods
-            JobsModules/JobsSwiftBlock@Pods
-            JobsModules/JobsSwiftDSL@Pods
-            JobsModules/JobsTextTools@Pods
+            JobsSwiftModules/JobsGetWindow@Pods
+            JobsSwiftModules/JobsMediaGrid@Pods
+            JobsSwiftModules/JobsSwiftBaseDefines@Pods
+            JobsSwiftModules/JobsSwiftBlock@Pods
+            JobsSwiftModules/JobsSwiftDSL@Pods
+            JobsSwiftModules/JobsTextTools@Pods
             JobsByPods/JobsGetWindow@Pods
             JobsByPods/JobsMediaGrid@Pods
             JobsByPods/JobsSwiftBaseDefines@Pods
@@ -87,7 +87,7 @@ jobs:
           ruby -ryaml -rfileutils - "$swift_repo" "$RUNNER_TEMP/swiftui-evidence/swift-pods.txt" <<'RUBY'
           repo, inventory = ARGV
           # 原提交使用 JobsByPods。只在 runner 的临时检出中补齐锁文件使用的路径。
-          current = File.join(repo, 'JobsModules')
+          current = File.join(repo, 'JobsSwiftModules')
           legacy = File.join(repo, 'JobsByPods')
           if !File.exist?(current) && File.directory?(legacy)
             FileUtils.cp_r(legacy, current)
@@ -101,7 +101,7 @@ jobs:
             path
           end
           checked_out = File.readlines(inventory, chomp: true).map do |path|
-            File.join(repo, path.sub(%r{\AJobsByPods/}, 'JobsModules/'))
+            File.join(repo, path.sub(%r{\AJobsByPods/}, 'JobsSwiftModules/'))
           end.uniq
           abort "Swift Pods differ from Podfile.lock: #{checked_out} vs #{locked}" unless checked_out.sort == locked.sort
           RUBY
@@ -121,7 +121,7 @@ jobs:
         timeout-minutes: 20
         env:
           RUSTUP_TOOLCHAIN: '1.95.0'
-        run: /bin/zsh 'JobsModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command' --non-interactive --ios-only
+        run: /bin/zsh 'JobsSwiftModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command' --non-interactive --ios-only
 
       - name: Install local Pods
         timeout-minutes: 5

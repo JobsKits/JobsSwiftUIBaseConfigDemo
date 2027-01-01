@@ -6,8 +6,8 @@ module JobsRegistry
 
   def modules
     graph = JSON.parse(File.read('.官网/Dependencies/graph.json'))
-    specs = graph.fetch('specs').select { |item| item.fetch('path').match?(%r{\AJobsModules/(?!ManualBy)[^/]+/[^/]+\.podspec\z}) }
-    files = Dir['JobsModules/*/*.podspec'].reject { |file| file.start_with?('JobsModules/ManualBy') }
+    specs = graph.fetch('specs').select { |item| item.fetch('path').match?(%r{\AJobsSwiftModules/(?!ManualBy)[^/]+/[^/]+\.podspec\z}) }
+    files = Dir['JobsSwiftModules/*/*.podspec'].reject { |file| file.start_with?('JobsSwiftModules/ManualBy') }
     missing = (files - specs.map { |item| item['path'] }) + (specs.map { |item| item['path'] } - files)
     abort "Refresh the pod graph with ./bazelw run //:prepare: #{missing.join(', ')}" unless !files.empty? && missing.empty?
     entries = {}
@@ -29,7 +29,7 @@ end
 if $PROGRAM_NAME == __FILE__
   Dir.chdir(File.expand_path('..', __dir__))
   entries = JobsRegistry.modules
-  path = 'JobsModules/modules.bzl'
+  path = 'JobsSwiftModules/modules.bzl'
   content = JobsRegistry.render(entries)
   File.write(path, content) unless File.file?(path) && File.read(path) == content
 end

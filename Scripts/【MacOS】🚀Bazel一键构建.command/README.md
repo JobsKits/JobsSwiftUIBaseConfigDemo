@@ -50,7 +50,7 @@
 
 使用 macOS 系统 `/bin/zsh`，由工程的 Ruby 启动器下载并校验 [**Bazel**](https://bazel.build/)。按[工程准备说明](../../README.md#bazel)配置 Xcode、CocoaPods、Rust 和同级 Swift UIKit 工程。
 
-完整构建会安装 iOS OCR 库，旧产物有差异时备份到该 SDK 的 `.build-rust-ocr`。随后按锁文件执行 `pod install --deployment --no-repo-update`，跳过网络探测、PIF 恢复、CodeGraph 和 Skills 安装。构建主应用时读取 Xcode 依赖图并核对 15 个本地组件的二进制文件。完整和快速模式均跳过 IPA 快照，保留 `build/`。工程专属的 `HostDerivedData` 可通过 `JOBS_BAZEL_DERIVED_DATA` 另选目录。独立批编仍可执行 `./bazelw build //JobsModules:all_modules`。
+完整构建会安装 iOS OCR 库，旧产物有差异时备份到该 SDK 的 `.build-rust-ocr`。随后按锁文件执行 `pod install --deployment --no-repo-update`，跳过网络探测、PIF 恢复、CodeGraph 和 Skills 安装。构建主应用时读取 Xcode 依赖图并核对 15 个本地组件的二进制文件。完整和快速模式均跳过 IPA 快照，保留 `build/`。工程专属的 `HostDerivedData` 可通过 `JOBS_BAZEL_DERIVED_DATA` 另选目录。独立批编仍可执行 `./bazelw build //JobsSwiftModules:all_modules`。
 
 模式互斥。原生和工程生成模式只需 Apple Silicon、完整 Xcode 和模拟器 SDK，首次使用需要联网下载工具链依赖。原生构建复用 `.jobs-bazel-cache/`，不自动安装或启动 App。`--xcode` 和 `--xcode-all` 都会覆盖根目录的 `JobsSwiftUIBazel.xcodeproj`，保留传统宿主工程。打开生成的工程后选择 `JobsSwiftUIBazel` 和 iPhone 或 iPad 模拟器运行，示例用头像模块验证源码、链接和调试。工程结构变更后重新生成。[架构图与支持范围](../../README.md#bazel)
 

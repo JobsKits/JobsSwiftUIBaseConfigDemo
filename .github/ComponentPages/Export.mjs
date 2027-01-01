@@ -40,7 +40,7 @@ function prepare(parent,output){
 export function exportSites(host,output){
   host=resolve(host)
   output=resolve(output)
-  const matches=['JobsModules','JobsByPubs'].filter(d=>existsSync(join(host,d,'.官网','工程.json')))
+  const matches=['JobsSwiftModules','JobsByPubs'].filter(d=>existsSync(join(host,d,'.官网','工程.json')))
   check(matches.length===1,'无法唯一定位工程.json '+host)
   const collection=matches[0]
   const root=join(host,collection,'.官网')
@@ -97,10 +97,10 @@ export function exportSites(host,output){
     const file=resolve(root,decodeURIComponent(href))
     if(kind==='shared'){
       const source=relative(host,resolve(file,'../..'))
-      const current=source.replace('/JobsByPods/','/JobsModules/')
-      check(current.startsWith('../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/')&&
+      const current=source.replace('/JobsByPods/','/JobsSwiftModules/')
+      check(current.startsWith('../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsSwiftModules/')&&
         file===resolve(host,source,'.官网/index.html')&&shared.get(name)===current,'共享清单不匹配 '+href)
-      register(file,'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/'+name+'/')
+      register(file,'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsSwiftModules/'+name+'/')
     }else if(kind==='manual'){
       check(Object.hasOwn(profile.manual||{},name)&&file===join(root,'接入',name+'.html'),'手工接入页不匹配 '+href)
       page(file,'接入/'+name+'.html',name)

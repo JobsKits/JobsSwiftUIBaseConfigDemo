@@ -54,7 +54,7 @@ launcher='./Scripts/fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fast
 
 主工程没有 XCTest 测试目标。`test` 在 Mac 临时目录用 `swiftc` 和 `momc` 编译[三组隔离测试](../../Tests/README.md)，退出时移除临时产物。此项独立于 Pods。
 
-`ui_test` 需在交互终端使用[自动巡检](../ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)，先向目标模拟器安装本工程 Debug App。默认运行快速探索，会重启并操作 App、修改测试数据，也可能联网。独立 Runner 有自己的确认和报告。宿主构建沿用工作区的同名自动 Scheme，依赖相邻 Swift 工程的 `JobsModules`。
+`ui_test` 需在交互终端使用[自动巡检](../ScriptsByDevTools/【MacOS】🧪iOS自动巡检.command/README.md)，先向目标模拟器安装本工程 Debug App。默认运行快速探索，会重启并操作 App、修改测试数据，也可能联网。独立 Runner 有自己的确认和报告。宿主构建沿用工作区的同名自动 Scheme，依赖相邻 Swift 工程的 `JobsSwiftModules`。
 
 构建共享本目录的 `artifacts/DerivedData`，按任务保留独立 `.xcresult`，请逐次运行。设置 `JOBS_SKIP_BUILD_IPA=YES` 跳过宿主 IPA 快照，保留工程根 `build/`。真机归档和调试包要求主 App 及 Widget 已有可用签名与描述文件，沿用工程团队配置，不传 `-allowProvisioningUpdates`。导出失败会保留归档。开发包仅用于有权限的测试设备。
 
