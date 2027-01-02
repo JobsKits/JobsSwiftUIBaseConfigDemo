@@ -31,7 +31,7 @@ ruby my_flutter/prepare.rb
 ```
 
 - 第一次使用若本地缓存缺失，先执行 `flutter precache --ios` 和 `(cd my_flutter && flutter pub get --enforce-lockfile)`，再重新准备。脚本在临时目录中按[锁文件](./pubspec.lock)离线解析依赖，用 `flutter build ios-framework` 生成配套切片，成功后才替换 `my_flutter/build/host/`。
-- 打开 [JobsSwiftUIBaseConfigDemo.xcworkspace](../JobsSwiftUIBaseConfigDemo.xcworkspace)，按[靶场原有步骤](../README.md#swiftui-run)重新编译。项目层的 [JobsFlutter.xcconfig](./JobsFlutter.xcconfig) 只读取本地生成的 `build/host/Available.xcconfig`，主应用按配置和平台追加框架搜索路径，保留 CocoaPods 设置。修改 [Dart 页面](./lib/main.dart)或依赖后需重新准备。非交互环境可显式传入 `--yes`。不要把本地框架、绝对路径或 SDK 缓存加入版本库。
+- 打开 [项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace](../项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace)，按[靶场原有步骤](../README.md#swiftui-run)重新编译。项目层的 [JobsFlutter.xcconfig](./JobsFlutter.xcconfig) 只读取本地生成的 `build/host/Available.xcconfig`，主应用按配置和平台追加框架搜索路径，保留 CocoaPods 设置。修改 [Dart 页面](./lib/main.dart)或依赖后需重新准备。非交互环境可显式传入 `--yes`。不要把本地框架、绝对路径或 SDK 缓存加入版本库。
 - 执行 `ruby my_flutter/prepare.rb --disable` 会将本模块缓存移到 `my_flutter/build/disabled-*/host/`。重新编译后，入口仅展示接入说明。若编译器还在复用切换前的模块判断，请用新的构建目录再编译。
 
 | 宿主配置 | 本模块选择 | 体验 |

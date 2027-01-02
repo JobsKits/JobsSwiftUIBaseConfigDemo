@@ -133,7 +133,7 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild \
-            -workspace JobsSwiftUIBaseConfigDemo.xcworkspace \
+            -workspace 项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace \
             -scheme JobsSwiftUIBaseConfigDemo \
             -configuration "$CONFIGURATION" \
             -sdk iphonesimulator \

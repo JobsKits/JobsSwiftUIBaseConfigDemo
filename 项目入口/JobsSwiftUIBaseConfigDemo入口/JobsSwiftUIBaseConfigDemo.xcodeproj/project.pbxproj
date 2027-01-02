@@ -39,6 +39,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		2B6E18C19288FCD10A238851 /* Pods.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Pods/Pods.xcodeproj; sourceTree = "<group>"; };
 		5CC30574FC87413DB5108473 /* JobsFlutter.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = JobsFlutter.xcconfig; path = my_flutter/JobsFlutter.xcconfig; sourceTree = "<group>"; };
 		103DC2224F0E9D7329961FB9 /* interaction_test.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = interaction_test.rb; sourceTree = "<group>"; };
 		141070F7733C5C069A857A7C /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
@@ -252,6 +253,7 @@
 				E4A7CA93B5B4CEBAA9CED0DD /* JobsSwiftUIWidgetShared */,
 				A39FBE0B2D561D2E5772D898 /* 自动化测试 */,
 				A00000000000000000000005 /* Products */,
+				2B6E18C19288FCD10A238851 /* Pods.xcodeproj */,
 				36CB7FA05A2549F74521276E /* Pods */,
 				BC434D52E8A60503D7DC796E /* Frameworks */,
 			);
@@ -464,7 +466,7 @@
 			mainGroup = A00000000000000000000001;
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A00000000000000000000005 /* Products */;
-			projectDirPath = "";
+			projectDirPath = "../..";
 			projectRoot = "";
 			targets = (
 				A00000000000000000000003 /* JobsSwiftUIBaseConfigDemo */,

@@ -54,6 +54,8 @@
 
 > 当前总行数：211（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
+**Xcode 工程入口**　[主应用入口](../项目入口/JobsSwiftUIBaseConfigDemo入口/)直接存放工作区和工程。日常运行选择同名工作区，独立示例由 Bazel 生成到同一目录。窗口状态由 Xcode 保存，不改变应用生命周期或用户偏好。索引和构建规则见[根说明](../README.md#bazel)，模拟器构建由[工作流](../.github/workflows/build_simulator_app.yml)检查，真机另验。
+
 <span id="swiftui-bridges"></span>**2026-12-31 · 跨端通信和控件修饰符**
 
 [功能注册表](../JobsSwiftUIBaseConfigDemo/DemoFeature.swift)统一接入「实用UI@Sys」、组件速览、搜索和最近使用。Debug 42 项，Release 41 项，均含 `jobsRemoteKits` 与下列三项。原有最近使用仍按 ID 去重，保留最多 30 项。消息、回传和输入草稿不写入最近记录，不新增偏好键或设备权限。
@@ -70,7 +72,7 @@
 
 **验证边界**　[官网预览](../.官网/README.md)的 15 组交互测试通过，包含 320 像素窄屏 200 字符输入、390 和 1280 像素宽度下搜索后点入。官网仅模拟流程。未在真机验证 Unity 场景启动、脚本回传、旋转及卸载重进，也未确认邻仓场景带有[配套脚本](../Unity/README.md#bridge)。本轮未执行全量冻结巡检，保留既有巡检基线和下方各批次证据。
 
-**2026-12-31 · iPad 窗口适配**　[主应用和 Widget](../JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 的 Debug 与 Release 均已有设备族 `1,2`，主应用声明 iPad 四方向。iPadOS 26 起，[首页](../JobsSwiftUIBaseConfigDemo/DemoListView.swift)用系统导航栏避开三色窗口控件。其余系统与 iPhone 沿用原顶栏。窗口缩放时菜单按当前按钮重新定位。[模态展示](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/PresentationDemoView.swift)将浮层宽度限制在 320 点以内，高度不足时滚动。弹层状态归当前视图，退出不保留，不增加偏好键。
+**2026-12-31 · iPad 窗口适配**　[主应用和 Widget](../项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 的 Debug 与 Release 均已有设备族 `1,2`，主应用声明 iPad 四方向。iPadOS 26 起，[首页](../JobsSwiftUIBaseConfigDemo/DemoListView.swift)用系统导航栏避开三色窗口控件。其余系统与 iPhone 沿用原顶栏。窗口缩放时菜单按当前按钮重新定位。[模态展示](../JobsSwiftUIBaseConfigDemo/Demos/Section@实用UI@Sys/PresentationDemoView.swift)将浮层宽度限制在 320 点以内，高度不足时滚动。弹层状态归当前视图，退出不保留，不增加偏好键。
 
 **实测**　Xcode 27.3 下用独立副本编译 Debug arm64，核对 App 和 Widget 设备族及主应用四方向。iPad Pro 11 英寸（M5）模拟器上通过两项独立界面测试。首页从竖屏切至横屏，实点抽屉与遮罩，巡检路由分别打开并关闭 Popover、Sheet 和全屏面板。从 834 × 1210 拖至 375 × 499 后实点右侧菜单与左侧抽屉，再从首页列表进入模态示例，打开 Popover、关闭并返回。截图确认窗口控件与左侧菜单分开。
 
@@ -140,7 +142,7 @@ Xcode 27.3 Debug 构建与 95 项时钟断言通过。iOS 27.3 Duo 模拟器运�
 
 | 编号 | 入口／资产 | 当前行为／默认 | 状态与边界 | 工程依据 |
 | --- | --- | --- | --- | --- |
-| SUI-REPORT-01 | 仓库根目录 `.项目相关报告/` | 直接从磁盘查阅，[**Xcode**](https://developer.apple.com/xcode/) 工程导航不显示报告目录 | 不关联任何 target，不参与编译、资源复制或打包。无 App 偏好或运行时生命周期。已解析工程配置，未实看 SwiftUI 导航 | [project.pbxproj](../JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) |
+| SUI-REPORT-01 | 仓库根目录 `.项目相关报告/` | 直接从磁盘查阅，[**Xcode**](https://developer.apple.com/xcode/) 工程导航不显示报告目录 | 不关联任何 target，不参与编译、资源复制或打包。无 App 偏好或运行时生命周期。已解析工程配置，未实看 SwiftUI 导航 | [project.pbxproj](../项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) |
 
 ## 四、<span id="coredata-assets">Core Data 本地数据库资产</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -254,7 +256,7 @@ Root限定实际界面补验（2026-11-16，iPhone18Pro／iOS27.2）：逻辑最
 | 被其他 App 唤起 | `jobsswiftuidemo://launch` 进入功能实验室首页。 [DemoHomeView](../JobsSwiftUIBaseConfigDemo/DemoHomeView.swift) | 冷启动进入首页，热启动时收起侧滑菜单并回到导航栈根页。两版 OC、Swift 和 Flutter 已验证旧入口的 Scheme 连通，当前接线见 [首页 UI 对齐](#swiftui-home-ui-alignment)。 |
 | App 图标与组标题 | 用原有 SwiftUI 标志完善桌面图标，标题前复用同一图像。分组按 Swift/UIKit 显示「实用UI@Sys」、数量与展开状态。 [首页](../JobsSwiftUIBaseConfigDemo/DemoListView.swift) | 图标随首页显示。分组沿用当前视图状态和原返回收缩偏好。模拟器已查看简中图标、标题和分组展开／收缩。 |
 | Widget | 主 App 内嵌 `JobsSwiftUIWidgetExtension`，`JobsSwiftUIWidgetShared` 现由 App 和扩展共享。桌面提供小号与中号「功能实验室」小组件，显示日期，轻点唤起功能实验室首页。 [扩展](../JobsSwiftUIWidgetExtension/) [共享入口](../JobsSwiftUIWidgetShared/) | Widget 使用系统语言，包含简中、繁中、英文，默认日期来自设备，按午夜安排下一次时间线刷新，无独立存储。模拟器编译与扩展打包通过，已实测在系统面板添加到主屏幕并点按唤起 App。 |
-| 蓝色文件夹 | [Xcode 工程](../JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj)里的 `JobsSwiftUIBaseConfigDemo` 和 `ScriptsByPods` 使用 `PBXFileSystemSynchronizedRootGroup`。 | 主 App 自动纳入源目录，Info.plist 单独处理。脚本目录用于根导航，CocoaPods 继续使用既有脚本。构建核对 AppText、十份 InfoPlist.strings、资产目录与 Core Data 模型仍随 App 打包。 |
+| 蓝色文件夹 | [Xcode 工程](../项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj)里的 `JobsSwiftUIBaseConfigDemo` 和 `ScriptsByPods` 使用 `PBXFileSystemSynchronizedRootGroup`。 | 主 App 自动纳入源目录，Info.plist 单独处理。脚本目录用于根导航，CocoaPods 继续使用既有脚本。构建核对 AppText、十份 InfoPlist.strings、资产目录与 Core Data 模型仍随 App 打包。 |
 
 ## 八、<span id="search-result-highlighting">搜索结果关键词高亮</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

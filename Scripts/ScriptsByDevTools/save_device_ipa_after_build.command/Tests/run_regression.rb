@@ -358,7 +358,7 @@ Dir.mktmpdir('jobs-swiftui-ipa-') do |temporary|
   end
 end
 
-project_file = File.join(project_root, 'JobsSwiftUIBaseConfigDemo.xcodeproj', 'project.pbxproj')
+project_file = File.join(project_root, '项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj', 'project.pbxproj')
 json, status = Open3.capture2e('/usr/bin/plutil', '-convert', 'json', '-o', '-', project_file)
 raise json unless status.success?
 objects = JSON.parse(json).fetch('objects')

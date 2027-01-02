@@ -1,6 +1,6 @@
 # **iOS**@[**SwiftUI**](https://developer.apple.com/xcode/swiftui/)<font color=red>靶场项目</font>蓝皮书📘
 
-[![Swift · SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-cf4c22?logo=swift&logoColor=white)](./JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) [![主 App 最低 iOS 版本](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsSwiftUIBaseConfigDemo/main/Podfile&search=JOBS_DEPLOYMENT_TARGET%20%3D%20%27%28%5B0-9.%5D%2B%29%27&replace=%241%2B&label=iOS&color=0369a1)](./Podfile) [![CI 默认 Xcode](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsSwiftUIBaseConfigDemo/main/.github/workflows/build_simulator_app.yml&search=Xcode_%28%5B0-9.%5D%2B%29%5B.%5Dapp&replace=%241&label=Xcode%20CI&color=1666ac&logo=xcode&logoColor=white)](./.github/workflows/build_simulator_app.yml) [![锁文件记录的 CocoaPods 版本](https://img.shields.io/badge/dynamic/yaml?url=https://raw.githubusercontent.com/JobsKits/JobsSwiftUIBaseConfigDemo/main/Podfile.lock&query=%24.COCOAPODS&label=CocoaPods&color=9b3b3b&logo=cocoapods&logoColor=white)](./Podfile.lock) [![Simulator · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsSwiftUIBaseConfigDemo/build_simulator_app.yml?branch=main&label=Simulator&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsSwiftUIBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsSwiftUIBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/forks) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsSwiftUIBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsSwiftUIBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsSwiftUIBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/commits/main/) [![GitHub 统计的语言数](https://img.shields.io/github/languages/count/JobsKits/JobsSwiftUIBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsSwiftUIBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/tree/main)
+[![Swift · SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-cf4c22?logo=swift&logoColor=white)](./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) [![主 App 最低 iOS 版本](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsSwiftUIBaseConfigDemo/main/Podfile&search=JOBS_DEPLOYMENT_TARGET%20%3D%20%27%28%5B0-9.%5D%2B%29%27&replace=%241%2B&label=iOS&color=0369a1)](./Podfile) [![CI 默认 Xcode](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsSwiftUIBaseConfigDemo/main/.github/workflows/build_simulator_app.yml&search=Xcode_%28%5B0-9.%5D%2B%29%5B.%5Dapp&replace=%241&label=Xcode%20CI&color=1666ac&logo=xcode&logoColor=white)](./.github/workflows/build_simulator_app.yml) [![锁文件记录的 CocoaPods 版本](https://img.shields.io/badge/dynamic/yaml?url=https://raw.githubusercontent.com/JobsKits/JobsSwiftUIBaseConfigDemo/main/Podfile.lock&query=%24.COCOAPODS&label=CocoaPods&color=9b3b3b&logo=cocoapods&logoColor=white)](./Podfile.lock) [![Simulator · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsSwiftUIBaseConfigDemo/build_simulator_app.yml?branch=main&label=Simulator&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsSwiftUIBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsSwiftUIBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/forks) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsSwiftUIBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsSwiftUIBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsSwiftUIBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/commits/main/) [![GitHub 统计的语言数](https://img.shields.io/github/languages/count/JobsKits/JobsSwiftUIBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsSwiftUIBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsSwiftUIBaseConfigDemo/tree/main)
 
 ![Jobs出品，必属精品](./.github/assets/JobsSwiftUIBaseConfigDemo.gif)
 
@@ -69,7 +69,7 @@
 | --- | --- |
 | 依赖已安装，编译宿主 | `./build-ios.command --quick` |
 | 生成原生示例安装包，含 11 个纯 Swift 组件及两个资源包 | `./build-ios.command --native` |
-| 在独立的 JobsSwiftUIBazel.xcodeproj 调试头像示例 | `./build-ios.command --xcode`，展示所有原生组件用 `--xcode-all` |
+| 在独立的 项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBazel.xcodeproj 调试头像示例 | `./build-ios.command --xcode`，展示所有原生组件用 `--xcode-all` |
 | 按锁文件安装 Pods，跳过 PIF、联网探测、索引和 Skills 安装 | `./bazelw run //:prepare` |
 | 复核依赖图、注册表、锁文件和安装目标 | `./bazelw run //:verify` |
 | 运行最近使用、世界时钟、Core Data 三组[隔离测试](./Tests/README.md) | `./bazelw run //:tests` |
@@ -88,8 +88,10 @@
 ## 一、<span id="swiftui-project">工程信息</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - **运行环境**　使用 [**Xcode**](https://developer.apple.com/xcode/) 运行示例。支持 iPhone 和 iPad，最低系统分别为 iOS 17.0 和 iPadOS 17.0。可选真机（`iphoneos`）或模拟器（`iphonesimulator`）。
-- **工作区**　安装依赖后打开 [`JobsSwiftUIBaseConfigDemo.xcworkspace`](./JobsSwiftUIBaseConfigDemo.xcworkspace)，选择 `JobsSwiftUIBaseConfigDemo` Scheme。在 iPad 上旋转屏幕或调整分屏宽度，进入「实用UI@Sys」中的「Sheet / Popover / FullScreenCover」检查浮层与关闭按钮。
-- **工程配置**　在 [`JobsSwiftUIBaseConfigDemo.xcodeproj`](./JobsSwiftUIBaseConfigDemo.xcodeproj) 中查看主应用的签名与构建设置。Bundle ID 为 `com.jobs.jobsswiftuibaseconfigdemo`。依赖与编译入口见 [Bazel 构建](#bazel)和[组件目录](./JobsSwiftModules/README.md)。
+在[项目入口](./项目入口/)的 [JobsSwiftUIBaseConfigDemo入口](./项目入口/JobsSwiftUIBaseConfigDemo入口/) 中打开工程。此应用单独构建，工作区和工程均为实体包。生成的 Bazel 工程也在同一目录，重新生成时会被覆盖。安装依赖和执行构建命令仍从仓库根目录开始。
+
+- **工作区**　安装依赖后打开 [`项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace`](./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace)，选择 `JobsSwiftUIBaseConfigDemo` Scheme。在 iPad 上旋转屏幕或调整分屏宽度，进入「实用UI@Sys」中的「Sheet / Popover / FullScreenCover」检查浮层与关闭按钮。
+- **工程配置**　在 [`项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj`](./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj) 中查看主应用的签名与构建设置。Bundle ID 为 `com.jobs.jobsswiftuibaseconfigdemo`。依赖与编译入口见 [Bazel 构建](#bazel)和[组件目录](./JobsSwiftModules/README.md)。
 - **应用入口**　[`JobsSwiftUIBaseConfigDemoApp.swift`](./JobsSwiftUIBaseConfigDemo/JobsSwiftUIBaseConfigDemoApp.swift) 创建窗口，[DemoHomeView](./JobsSwiftUIBaseConfigDemo/DemoHomeView.swift) 管理导航栈。
 - **功能实验室**　[DemoListView](./JobsSwiftUIBaseConfigDemo/DemoListView.swift) 展示分组列表，[DemoGalleryGrid](./JobsSwiftUIBaseConfigDemo/Demos/Section@组件速览/DemoGalleryGrid.swift) 提供网格速览。两种入口都通过 [DemoFeature](./JobsSwiftUIBaseConfigDemo/DemoFeature.swift) 打开[示例页面](./JobsSwiftUIBaseConfigDemo/Demos/)。
 - **跨端通信**　从「实用UI@Sys」打开 [Flutter 双向通信](./my_flutter/README.md)、[Unity as a Library](./Unity/README.md) 或 [SwiftUI ↔ JavaScript](#web-bridge)。不需要准备外部引擎时，直接从本地网页体验发送和回传。[控件封装与三种接入方式](#swiftui-bridges)
@@ -292,7 +294,7 @@ Demo 进入或重新请求时真实访问当前环境 `GET /get`，超时 3 秒�
 
 | 入口 | 挂载与行为 | 产物、依赖与失败边界 |
 | --- | --- | --- |
-| [Flutter 准备与嵌入](./my_flutter/prepare.rb) | 主应用按[本地配置](./my_flutter/JobsFlutter.xcconfig)追加匹配的框架路径。在 [Embed Optional Runtimes](./JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 用系统 Ruby 执行 `--embed`，只读取已准备的本地缓存 | 模拟器 Debug 用调试包，真机使用预编译包。缓存缺失或模拟器 Release 保留说明页。源码与缓存不符时中止，按[接入指南](./my_flutter/README.md)重新准备 |
+| [Flutter 准备与嵌入](./my_flutter/prepare.rb) | 主应用按[本地配置](./my_flutter/JobsFlutter.xcconfig)追加匹配的框架路径。在 [Embed Optional Runtimes](./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 用系统 Ruby 执行 `--embed`，只读取已准备的本地缓存 | 模拟器 Debug 用调试包，真机使用预编译包。缓存缺失或模拟器 Release 保留说明页。源码与缓存不符时中止，按[接入指南](./my_flutter/README.md)重新准备 |
 | [Unity 嵌入](./Unity/embed.rb) | 同一阶段运行，只为真机复制、按宿主配置签名并校验 `UnityFramework.framework`。Debug 缺本仓包时可取相邻 Flutter 靶场样例，Release 只取本仓包 | `JOBS_SKIP_UNITY=1` 跳过并清理上次嵌入的包。真机缺包或校验失败默认警告，`JOBS_REQUIRE_UNITY=1` 要求有效包。详见[构建条件](./Unity/README.md#runtime) |
 | [网络适配包](<./Scripts/ScriptsByPods/【MacOS】🌐CocoaPods网络适配.command/README.md>) | Podfile 顶部、选源前同步执行；仅真实 `pod install` / `pod update` 查询 Git tag，优先验证显式代理或复用原链路，必要时并发测试系统已启用的 HTTPS / HTTP / SOCKS 代理 | 复用 Ruby、Git 与 `scutil`；只修改当前进程环境及子进程继承值，退出时恢复，不写全局代理、Git 配置或 shell profile；摘要在安装终端，所有链路失败时告警并继续原流程 |
 | 同包 `jobs_cocoapods_download_fallback.rb` | 仅安装 / 更新时注册；原 Git 下载因网络失败时，对已核验 `AMPopTip 4.12.0` 尝试同一固定提交的官方归档 | 不变更 Pod 声明、版本、校验和或锁对象；其它版本 / 仓库、分支、认证错误不回退；兼容基线 CocoaPods `1.17.0` / downloader `2.1`，未知 API 告警跳过；本工程当前不依赖 AMPopTip |
@@ -349,7 +351,7 @@ flowchart TD
 
 #### 5.2.1、<span id="build-ipa-retention">真机 Run 构建后的 IPA 留存</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-主 App 的唯一 `Save Build IPA` 位于 [Build Phases](./JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 最后，在 `[CP] Copy Pods Resources` 后调用 [IPA 留存脚本](./Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command)；完整说明见[脚本 README](./Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md)。这是主 App 构建阶段，真机 Run 触发构建后即可留存，不需要等 App 退出；它发生在 Scheme 后置动作和可能的测试之前，不能作为整个 Scheme 成功判据。
+主 App 的唯一 `Save Build IPA` 位于 [Build Phases](./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj) 最后，在 `[CP] Copy Pods Resources` 后调用 [IPA 留存脚本](./Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/save_device_ipa_after_build.command)；完整说明见[脚本 README](./Scripts/ScriptsByDevTools/save_device_ipa_after_build.command/README.md)。这是主 App 构建阶段，真机 Run 触发构建后即可留存，不需要等 App 退出；它发生在 Scheme 后置动作和可能的测试之前，不能作为整个 Scheme 成功判据。
 
 | 构建平台 | 项目根目录产物 | 使用边界 |
 | --- | --- | --- |
@@ -374,7 +376,7 @@ Xcode 通过明确的 `XCODE_VERSION_ACTUAL` 和 `TARGET_BUILD_DIR` 识别构建
 
 两种模式均可能下载依赖、更新 `Pods/`、`Podfile.lock` 和工作空间，保留完整输出与真实退出码。基础模式只为本次 `pod install` 子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0` 和 `JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`；完整模式不注入这四项，不强制覆盖用户已有的禁用设置。入口不修改全局或父终端环境；确认后在系统临时目录建立独立 `jobs-xcode-pod-install.log.*`，多个工程互不覆盖。Xcode 成功打开终端仅代表入口已启动。
 
-Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记为工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`。Xcode 从当前工作区所在目录定位本地入口；本组四工程的工作区均在工程根目录，切换工程、移动或改名工程后继续使用同一菜单，无需重选绝对路径。换电脑首次仍需登记这项用户级 Behavior，设置不会随工程自动携带；手工使用 `Choose Script…` 可能改写为绝对路径，需保留上述相对值。终端可显式传入 `--xcode-path`，加 `--check` 只读核对定位，不运行 `pod`、不写日志或工程文件；完整配置与参数见包内说明。
+Xcode 的 Behaviors 由用户配置。安装脚本位于仓库根目录下的 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`。本项目只有一个宿主，依赖清单仍在仓库根目录。换机时需重新登记行为。终端可用 `--xcode-path` 指定入口，加 `--check` 只读核对定位，不安装依赖或写入工程。
 
 **Pod Update 对应入口**
 
@@ -386,7 +388,7 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 手动安装、更新和挂载辅助脚本的实际输入提示在交互终端整段红色加粗，读入前立即复位。Xcode 启动器捕获子进程日志时，已启用的辅助提示直接显示在当前终端，日志仍按纯文本写入。非 TTY、`NO_COLOR`、`TERM=dumb` 等环境沿用纯文本展示。
 
-本机已在 `Xcode → Behaviors → 🫘当前工程 · Pod Update` 接入更新入口，与现有 Pod Install 行为并列；`Run` 使用工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。更新脚本与工程展示引用随工程提供，用户级 Behaviors 不会由工程自动部署，换电脑首次仍需登记；完整登记和终端用法见包内 README。
+更新时选择 `Xcode → Behaviors → 🫘当前工程 · Pod Update`。更新脚本位于仓库根目录下的 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`，定位规则与安装一致。完整参数见脚本包说明。
 
 ### <span id="jobs-toc-heading-22" data-jobs-toc="v2">5.3、脚本日志 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -429,7 +431,7 @@ pod install --deployment --no-repo-update
 1. 使用 [**Xcode**](https://developer.apple.com/xcode) 打开工作区：
 
    ```shell
-   open ./JobsSwiftUIBaseConfigDemo.xcworkspace
+   open ./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace
    ```
 
 2. 选择 `JobsSwiftUIBaseConfigDemo` Scheme。
@@ -444,7 +446,7 @@ pod install --deployment --no-repo-update
 
 ```shell
 xcodebuild \
-  -workspace ./JobsSwiftUIBaseConfigDemo.xcworkspace \
+  -workspace ./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace \
   -scheme JobsSwiftUIBaseConfigDemo \
   -configuration Debug \
   -destination 'generic/platform=iOS Simulator' \
@@ -462,7 +464,7 @@ pod install
 
 执行后会生成 / 更新：
 
-- `./JobsSwiftUIBaseConfigDemo.xcworkspace`
+- `./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace`
 - `./Pods/`
 - `./Podfile.lock`
 - `./.codegraph/`
@@ -523,7 +525,7 @@ pod install
 
 | 现象 | 处理方式 |
 | --- | --- |
-| Xcode 打不开工程 | 优先打开 `./JobsSwiftUIBaseConfigDemo.xcworkspace`；未执行过 `pod install` 时再打开 `./JobsSwiftUIBaseConfigDemo.xcodeproj` |
+| Xcode 打不开工程 | 优先打开 `./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace`；未执行过 `pod install` 时再打开 `./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj` |
 | 找不到新增 Demo 页面 | 确认新文件已加入 target，并已在 `DemoFeature.destination` 注册 |
 | Demo 列表排序不符合预期 | 删除 App 后重装，或清空 `JobsSwiftUIBaseConfigDemo.demoFeatureOrder` 对应的 `UserDefaults` 值 |
 | 命令行编译提示签名问题 | 模拟器构建命令加上 `CODE_SIGNING_ALLOWED=NO` |
@@ -542,7 +544,7 @@ pod install
 
 ### 10.1、<span id="statistics-toolchain">SDK、工具链与锁文件</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- **语言与界面**　[工程设置](./JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj)选用 <u>[**Swift**](https://www.swift.org/)</u> 5.0 语言模式，界面使用 [**SwiftUI**](https://developer.apple.com/xcode/swiftui/)。编译器版本随 Xcode 变化。
+- **语言与界面**　[工程设置](./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj)选用 <u>[**Swift**](https://www.swift.org/)</u> 5.0 语言模式，界面使用 [**SwiftUI**](https://developer.apple.com/xcode/swiftui/)。编译器版本随 Xcode 变化。
 - **部署目标**　主应用的 Debug 和 Release、侧滑菜单与搜索组件均要求 iOS 17.0 或更高版本。
 - **构建工具**　[模拟器工作流](./.github/workflows/build_simulator_app.yml)选择 [**Xcode**](https://developer.apple.com/xcode/) 27.1，要求 iOS Simulator SDK 27.1 或更高版本。
 - **依赖管理**　[Podfile.lock](./Podfile.lock) 已入库，记录生成时使用的 [**CocoaPods**](https://cocoapods.org/) 1.17.0。工程未用 Bundler 固定命令版本。
@@ -619,7 +621,7 @@ flowchart TD
 | 国际化 / 埋点 / 崩溃 / 热更新 | 语言与主题已接入 | AppPreferences 和 AppText 提供语言切换与回退。[构建工作流](#swiftui-ci)覆盖两种模拟器配置。生产埋点、崩溃上报及远程更新需另行核查 |
 | 多环境 / 空态 / 重试 | Debug 已实现 | JobsSwiftUIDebugAppDelegate 配置本地 / httpbin / Postman Echo；本地请求失败保留演示结果并可重新请求。DemoListView 是静态注册列表，不等于服务端动态数据列表 |
 | 后端可靠性 | 不适用 | 不交付幂等、限流、熔断、锁、事务、链路追踪、灰度与对账服务 |
-| 隐私 / 权限 / 数据日志脱敏 | 按功能申请授权 | [工程设置](./JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj)包含相机、麦克风等使用说明。真实用户数据、生产日志脱敏与隐私清单完整性待核实 |
+| 隐私 / 权限 / 数据日志脱敏 | 按功能申请授权 | [工程设置](./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcodeproj/project.pbxproj)包含相机、麦克风等使用说明。真实用户数据、生产日志脱敏与隐私清单完整性待核实 |
 
 ### 10.6、<span id="statistics-code-share">业务代码占比与复核命令</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -737,9 +739,9 @@ PY_STATS
 ```shell
 pod --version
 pod install
-open ./JobsSwiftUIBaseConfigDemo.xcworkspace
+open ./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace
 xcodebuild \
-  -workspace ./JobsSwiftUIBaseConfigDemo.xcworkspace \
+  -workspace ./项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace \
   -scheme JobsSwiftUIBaseConfigDemo \
   -configuration Debug \
   -sdk iphonesimulator \

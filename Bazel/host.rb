@@ -38,7 +38,7 @@ module JobsHost
     File.open(File.join(derived, '.jobs-bazel.lock'), 'w') do |lock|
       lock.flock(File::LOCK_EX)
       args = if host
-               ['-workspace', "#{SCHEME}.xcworkspace", '-scheme', SCHEME, '-derivedDataPath', derived,
+               ['-workspace', "项目入口/#{SCHEME}入口/#{SCHEME}.xcworkspace", '-scheme', SCHEME, '-derivedDataPath', derived,
                 '-destination', 'generic/platform=iOS Simulator']
              else
                ['-project', 'Pods/Pods.xcodeproj'] + names.flat_map { |name| ['-target', name] }

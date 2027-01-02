@@ -24,7 +24,7 @@
 
 **[首屏手机](./index.html#overview) · [交互体验](./index.html#lab) · [直接试用示例](./index.html#lab/controlValues)**
 
-首屏 [Bazel](../README.md#bazel) 链接指向完整宿主和独立示例的构建说明。首屏标题完整显示 `JobsSwiftUIBaseConfigDemo`，名称前不加图标。[首屏简介](./explorer.js)以十种语言说明原生应用支持 iPhone 和 iPad。网页预览使用手机布局。在原工作区选择 iPad 模拟器，可检查窄窗口中的导航按钮与 Popover。上下两部手机独立导航。可在机内打开示例、返回上一级，点屏幕底部手势条回到首页。拖动机框旋转，点机框复位。机框聚焦时，用方向键旋转，按 `Home` 复位，按 `Esc` 返回。
+首屏 [项目入口](../项目入口/JobsSwiftUIBaseConfigDemo入口/) 链接指向主应用的工作区和工程目录，Bazel 入口由本地生成。首屏 [Bazel](../README.md#bazel) 链接指向完整宿主和独立示例的构建说明。首屏标题完整显示 `JobsSwiftUIBaseConfigDemo`，名称前不加图标。[首屏简介](./explorer.js)以十种语言说明原生应用支持 iPhone 和 iPad。网页预览使用手机布局。在原工作区选择 iPad 模拟器，可检查窄窗口中的导航按钮与 Popover。上下两部手机独立导航。可在机内打开示例、返回上一级，点屏幕底部手势条回到首页。拖动机框旋转，点机框复位。机框聚焦时，用方向键旋转，按 `Home` 复位，按 `Esc` 返回。
 
 从机内右上角菜单进入「搜索」。只查当前语言的功能名和副标题，按应用默认顺序显示。例如搜「文本」可找到文本图片、输入框、Flutter 和 WebSocket 等示例，输入内部标识 `textImage` 不会命中。回车保存关键词，点结果进入示例。返回保留搜索词，清空输入查看最近 20 条记录，支持单删和确认清空。
 

@@ -20,7 +20,7 @@
 
 > 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-在 Finder 双击工程根目录的 [build-ios.command](../../build-ios.command)，阅读提示后按回车。也可以直接运行[脚本本体](./【MacOS】🚀Bazel一键构建.command)。入口编译可在 iPhone 和 iPad 模拟器运行的 App，运行与断点调试仍从 [Xcode 工作区](../../JobsSwiftUIBaseConfigDemo.xcworkspace/)进入。
+在 Finder 双击工程根目录的 [build-ios.command](../../build-ios.command)，阅读提示后按回车。也可以直接运行[脚本本体](./【MacOS】🚀Bazel一键构建.command)。入口编译可在 iPhone 和 iPad 模拟器运行的 App，运行与断点调试仍从 [Xcode 工作区](../../项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBaseConfigDemo.xcworkspace/)进入。
 
 ## 一、<span id="commands">常用操作</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -52,7 +52,7 @@
 
 完整构建会安装 iOS OCR 库，旧产物有差异时备份到该 SDK 的 `.build-rust-ocr`。随后按锁文件执行 `pod install --deployment --no-repo-update`，跳过网络探测、PIF 恢复、CodeGraph 和 Skills 安装。构建主应用时读取 Xcode 依赖图并核对 15 个本地组件的二进制文件。完整和快速模式均跳过 IPA 快照，保留 `build/`。工程专属的 `HostDerivedData` 可通过 `JOBS_BAZEL_DERIVED_DATA` 另选目录。独立批编仍可执行 `./bazelw build //JobsSwiftModules:all_modules`。
 
-模式互斥。原生和工程生成模式只需 Apple Silicon、完整 Xcode 和模拟器 SDK，首次使用需要联网下载工具链依赖。原生构建复用 `.jobs-bazel-cache/`，不自动安装或启动 App。`--xcode` 和 `--xcode-all` 都会覆盖根目录的 `JobsSwiftUIBazel.xcodeproj`，保留传统宿主工程。打开生成的工程后选择 `JobsSwiftUIBazel` 和 iPhone 或 iPad 模拟器运行，示例用头像模块验证源码、链接和调试。工程结构变更后重新生成。[架构图与支持范围](../../README.md#bazel)
+模式互斥。原生和工程生成模式只需 Apple Silicon、完整 Xcode 和模拟器 SDK，首次使用需要联网下载工具链依赖。原生构建复用 `.jobs-bazel-cache/`，不自动安装或启动 App。`--xcode` 和 `--xcode-all` 都会覆盖根目录的 `项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBazel.xcodeproj`，保留传统宿主工程。打开生成的工程后选择 `JobsSwiftUIBazel` 和 iPhone 或 iPad 模拟器运行，示例用头像模块验证源码、链接和调试。工程结构变更后重新生成。[架构图与支持范围](../../README.md#bazel)
 
 按 Ctrl+C 取消。没有交互终端时须显式传入 `--yes`。脚本显示本次私有阶段日志的临时路径，子命令详情直接输出到终端。任一步失败会停止并返回该步的退出码，已完成的步骤不会自动撤销。
 

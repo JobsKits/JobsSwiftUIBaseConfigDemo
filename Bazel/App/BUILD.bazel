@@ -28,7 +28,7 @@ ios_application(
         name = name,
         bazel_path = "./bazelw",
         focused_targets = focus,
-        install_directory = "",
+        install_directory = "项目入口/JobsSwiftUIBaseConfigDemo入口",
         project_name = "JobsSwiftUIBazel",
         tags = ["manual"],
         top_level_targets = [":JobsSwiftUIBazel"],

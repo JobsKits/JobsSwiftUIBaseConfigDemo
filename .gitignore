@@ -157,4 +157,4 @@ graphify-out/
 
 # Bazel 本地缓存与可再生成的独立 Xcode 视图
 /.jobs-bazel-cache/
-/JobsSwiftUIBazel.xcodeproj/
+/项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBazel.xcodeproj/

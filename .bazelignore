@@ -8,4 +8,4 @@ ios/Pods
 macos/Pods
 
 .jobs-bazel-cache
-JobsSwiftUIBazel.xcodeproj
+项目入口

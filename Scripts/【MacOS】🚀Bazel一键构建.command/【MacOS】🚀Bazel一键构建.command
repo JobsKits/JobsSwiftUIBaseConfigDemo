@@ -543,7 +543,7 @@ show_script_intro_and_wait() {
     case "$mode" in
         quick) message 32 '快速构建复用 OCR 和 Pods，跳过 IPA 快照，保留 build/。' ;;
         native) message 32 '用 Bazel 原生编译已迁移的 Swift 组件和独立模拟器验证 App，复用本地磁盘缓存。' ;;
-        xcode|xcode-all) message 32 '生成或更新独立的 JobsSwiftUIBazel.xcodeproj，保留原工作区。手动修改生成工程会被覆盖。' ;;
+        xcode|xcode-all) message 32 '生成或更新独立的 项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBazel.xcodeproj，保留原工作区。手动修改生成工程会被覆盖。' ;;
         full) message 32 '安装 iOS OCR（旧产物会备份），按锁文件准备 Pods 并核验全部本地组件，保留 build/。' ;;
     esac
     message 32 'Ctrl+C 取消。阶段日志写入系统临时目录，构建详情显示在终端。'
@@ -611,7 +611,7 @@ main() {
                 print -r -- '默认安装 OCR、准备 Pods、构建模拟器 App 并核验全部自有组件。'
                 print -r -- '--quick      依赖未变时仅编译宿主，跳过 IPA 快照。'
                 print -r -- '--native     用原生 Swift 目标构建独立模拟器验证 App。'
-                print -r -- '--xcode      生成聚焦头像示例的 JobsSwiftUIBazel.xcodeproj。'
+                print -r -- '--xcode      生成聚焦头像示例的 项目入口/JobsSwiftUIBaseConfigDemo入口/JobsSwiftUIBazel.xcodeproj。'
                 print -r -- '--xcode-all  在同一工程中展示全部已迁移的原生模块。'
                 print -r -- '--yes        免去本入口的回车确认，完整模式按锁文件安装依赖。'
                 return 0 ;;
